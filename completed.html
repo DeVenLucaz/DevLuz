@@ -129,22 +129,23 @@
       <div class="research-card accent-green reveal reveal-delay-1">
         <span class="research-tag">Python</span>
         <span class="research-tag">AI/LLM</span>
-        <span class="research-tag">v0.10.0</span>
+        <span class="research-tag">v0.10.5</span>
         <h2 class="research-title">llamdrop 🦙</h2>
         <p class="research-question">Run AI on any device. No PC. No subscription. No struggle.</p>
         
         <div class="research-body">
           <p>
-            llamdrop is a free, open-source tool that lets anyone run a local AI model on whatever device they own — an Android phone via Termux, an old laptop, a Raspberry Pi, or a budget PC. It reads your hardware automatically, detects your exact chip, RAM, and GPU, finds AI models that fit your specs, downloads them, and runs them. 
+            llamdrop is a free, open-source tool that lets anyone run a local AI model on whatever device they own — an Android phone via Termux, an old laptop, a Raspberry Pi, or an embedded Linux board. It reads your hardware automatically, detects your chip, RAM/zram, and GPU, selects models that fit your tier, and runs inference cleanly. 
           </p>
           
-          <h4>Key Features (v0.10.0)</h4>
+          <h4>Key Features (v0.10.5)</h4>
           <ul>
-            <li><strong>Device Intelligence:</strong> Full device profiling with a 5-tier classification (Micro to High).</li>
-            <li><strong>Dynamic Backend Probing:</strong> Runs a 10-second micro-benchmark on first boot to guarantee the fastest and most stable backend (CPU vs GPU).</li>
-            <li><strong>Model Browser:</strong> Verified catalog curated for your specific hardware tier, plus live HuggingFace search.</li>
-            <li><strong>Auto-Healing Doctor:</strong> Repairs broken configs or corrupted binaries with a single keystroke.</li>
-            <li><strong>Focus:</strong> Dropped Desktop/macOS/Windows support to hyper-focus on Android, Linux, and SBCs.</li>
+            <li><strong>Device Intelligence:</strong> Full profiling across 5 RAM tiers (Micro &lt;2GB to High 12GB+) with big.LITTLE core awareness and <code>llamdrop specs</code> CLI.</li>
+            <li><strong>Dynamic Backend Probing:</strong> Runs a 10-second micro-benchmark on first boot to pick the fastest stable backend (CPU vs GPU) automatically.</li>
+            <li><strong>Model Browser:</strong> 26-model curated catalog with Category <code>[C]</code>, Provider <code>[P]</code>, and Unhide <code>[U]</code> filters, plus live HuggingFace search and direct GGUF URLs.</li>
+            <li><strong>Auto-Healing Doctor:</strong> <code>llamdrop doctor</code> checks install health, cleans partial downloads (<code>--cleanup</code>), and repairs broken setups with <code>[F]</code>.</li>
+            <li><strong>Release-Pinned &amp; Hardened (v0.10.4–v0.10.5):</strong> Installer and self-updater pull strictly from published GitHub Releases; centralized boundary validation, 58 automated tests, and Bandits/pip-audit/CodeQL CI gates.</li>
+            <li><strong>Focused Scope:</strong> Built specifically for Android (Termux), Linux (including WSL2), and Raspberry Pi / SBCs.</li>
           </ul>
 
           <a href="https://github.com/DeVenLucaz/llamdrop" target="_blank" class="btn-outline">GitHub Repository</a>

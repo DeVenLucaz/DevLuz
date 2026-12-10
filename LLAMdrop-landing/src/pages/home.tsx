@@ -1,4 +1,3 @@
-// 2features added/fixed major bugs
 import { useState, useEffect, useRef, useCallback } from "react";
 import {
   Check, Copy, TerminalSquare, Smartphone, Laptop, Cpu, Globe,
@@ -60,11 +59,11 @@ function TerminalBlock({ command, label }: { command: string; label: string }) {
 }
 
 const TIERS = [
-  { name: "Micro",       badge: "T0", ram: "< 1 GB avail",   ramGb: 0.9,  color: "text-blue-400",   borderColor: "border-blue-400/40",   bg: "bg-blue-400/5",   device: "Old Android phones, tiny SBCs",        models: ["SmolLM2 135M", "Qwen3 0.6B", "TinyLlama", "Gemma 3 1B"],                        backend: "llama.cpp (CPU)" },
-  { name: "Low",         badge: "T1", ram: "1–3 GB avail",   ramGb: 2.9,  color: "text-cyan-400",    borderColor: "border-cyan-400/40",    bg: "bg-cyan-400/5",   device: "Budget phones, Raspberry Pi 4",        models: ["Llama 3.2 1B", "DeepSeek R1 1.5B", "SmolLM2 1.7B", "Phi-4 Mini"],                  backend: "llama.cpp / Vulkan (mobile GPU)" },
-  { name: "Low-Mid",     badge: "T2", ram: "3–6 GB avail",   ramGb: 5.9,  color: "text-teal-400",    borderColor: "border-teal-400/40",    bg: "bg-teal-400/5",   device: "Mid-range phones, old laptops, Pi 5",  models: ["Mistral 7B", "Llama 3.1 8B", "DeepSeek R1 7B", "Llama 3.2 3B"],                  backend: "llama.cpp / Vulkan / Ollama" },
-  { name: "Mid",         badge: "T3", ram: "6–12 GB avail",  ramGb: 11.9, color: "text-primary",     borderColor: "border-primary/40",     bg: "bg-primary/5",    device: "Gaming PCs, modern laptops",           models: ["Gemma 3 12B", "Qwen3 8B", "DeepSeek R1 8B", "Mistral NeMo 12B"],                      backend: "CUDA / ROCm / Metal / Ollama" },
-  { name: "High",        badge: "T4", ram: "12–24 GB avail", ramGb: 23.9, color: "text-yellow-400",  borderColor: "border-yellow-400/40",  bg: "bg-yellow-400/5", device: "High-end desktops, ML workstations",   models: ["Gemma 3 27B", "Qwen3 32B", "DeepSeek R1 32B"],                                   backend: "CUDA / ROCm / Metal" },
+  { name: "Micro",       badge: "T0", ram: "< 2 GB RAM",    ramGb: 1.9,  color: "text-blue-400",   borderColor: "border-blue-400/40",   bg: "bg-blue-400/5",   device: "Entry-level Android phones, tiny VMs",  models: ["SmolLM2 135M", "SmolLM2 360M", "Gemma 3 1B", "Qwen3 0.6B"],                       backend: "llama.cpp (CPU)" },
+  { name: "Low",         badge: "T1", ram: "2–4 GB RAM",    ramGb: 3.9,  color: "text-cyan-400",   borderColor: "border-cyan-400/40",   bg: "bg-cyan-400/5",   device: "Budget Android phones, Raspberry Pi 4", models: ["Qwen2.5 1.5B", "DeepSeek R1 1.5B", "Qwen3 1.7B", "Phi-4 Mini 3.8B"],             backend: "llama.cpp CPU / Prober" },
+  { name: "Low-Mid",     badge: "T2", ram: "4–6 GB RAM",    ramGb: 5.9,  color: "text-teal-400",   borderColor: "border-teal-400/40",   bg: "bg-teal-400/5",   device: "Mid-range phones, old laptops, Pi 5",   models: ["SmolLM3 3B", "Llama 3.2 3B", "Qwen2.5 3B", "Mistral 7B v0.3"],                   backend: "llama.cpp / Vulkan / Ollama" },
+  { name: "Mid",         badge: "T3", ram: "6–12 GB RAM",   ramGb: 11.9, color: "text-primary",    borderColor: "border-primary/40",    bg: "bg-primary/5",    device: "8GB+ phones, Pi 5 8GB, Linux laptops",  models: ["Llama 3.1 8B", "Qwen2.5 7B", "Qwen3 8B", "Gemma 3 12B"],                         backend: "CUDA / ROCm / Vulkan / Ollama" },
+  { name: "High",        badge: "T4", ram: "12 GB+ RAM",    ramGb: 23.9, color: "text-yellow-400", borderColor: "border-yellow-400/40", bg: "bg-yellow-400/5", device: "Flagship phones, 12–24GB Linux systems", models: ["Mistral NeMo 12B", "Gemma 3 12B", "Qwen3 8B", "Qwen2.5 Coder 7B"],               backend: "CUDA / ROCm / Vulkan / Ollama" },
 ];
 
 interface DeviceSpecs {
@@ -146,7 +145,7 @@ function detectBackend(specs: DeviceSpecs): BackendResult {
   }
   if (os === 'iOS') {
     return { backend: 'llama.cpp (CPU only)', note: 'iOS — no native CLI backend' };
-  };
+  }
 
   if (/nvidia|geforce|quadro|rtx|gtx|tesla/i.test(gpuLow)) {
     return { backend: 'llama.cpp CUDA', note: 'NVIDIA GPU detected' };
@@ -164,14 +163,11 @@ function detectBackend(specs: DeviceSpecs): BackendResult {
 }
 
 const MANUAL_RAM = [
-  { label: "Under 1 GB",  value: 0.5 },
-  { label: "1 – 2 GB",    value: 1.5 },
+  { label: "Under 2 GB",  value: 1 },
   { label: "2 – 4 GB",    value: 3 },
-  { label: "4 – 8 GB",    value: 6 },
-  { label: "8 – 16 GB",   value: 10 },
-  { label: "16 – 32 GB",  value: 20 },
-  { label: "32 – 64 GB",  value: 48 },
-  { label: "64 GB+",      value: 100 },
+  { label: "4 – 6 GB",    value: 5 },
+  { label: "6 – 12 GB",   value: 8 },
+  { label: "12 – 24 GB",  value: 16 },
 ];
 
 // ─── Before / After Terminal ────────────────────────────────────────────────
@@ -199,12 +195,12 @@ const BEFORE_LINES = [
 ];
 
 const AFTER_LINES = [
-  { text: "$ curl -sL .../install.sh | bash", delay: 0 },
-  { text: "✓ llamdrop installed.", delay: 0, ok: true },
+  { text: "$ curl -fsSL .../releases/latest/download/install.sh | bash", delay: 0 },
+  { text: "✓ llamdrop v0.10.5 installed (release-pinned).", delay: 0, ok: true },
   { text: "", delay: 0 },
   { text: "$ llamdrop", delay: 80 },
   { text: "✓ Detected: Dimensity 800U · 2.5 GB free", delay: 0, ok: true },
-  { text: "✓ Tier: Low-Mid (T2)", delay: 0, ok: true },
+  { text: "✓ Tier: Mid (6–12 GB) · Dynamic Probe: CPU", delay: 0, ok: true },
   { text: "✓ Backend: llama.cpp CPU", delay: 0, ok: true },
   { text: "✓ Showing 8 models that fit your device", delay: 0, ok: true },
   { text: "→ [Selected: Gemma 3 1B · Q4_K_M · 0.7GB]", delay: 0, info: true },
@@ -398,7 +394,7 @@ function BeforeAfterTerminal() {
 }
 
 const MANUAL_STEPS = [
-  "Research which backend works for your chip (CUDA? ROCm? Vulkan? Metal?)",
+  "Research which backend works for your chip (CUDA? ROCm? Vulkan? CPU?)",
   "Build llama.cpp from source with the right CMake flags",
   "Find a model on HuggingFace (hundreds of variants)",
   "Figure out which quantization fits your RAM (Q4? Q5? IQ2? IQ3?)",
@@ -507,8 +503,8 @@ function FindMyTier() {
   const [showComparison, setShowComparison] = useState(false);
 
   const tier = specs
-    ? (specs.ramSupported ? getTierFromRam(specs.ram * 0.5) : null)
-    : (manualRam !== null ? getTierFromRam(manualRam * 0.5) : null);
+    ? (specs.ramSupported ? getTierFromRam(specs.ram) : null)
+    : (manualRam !== null ? getTierFromRam(manualRam) : null);
   const displayTier = phase === 'done' ? tier : (manualDone ? tier : null);
 
   const runScan = useCallback(async () => {
@@ -528,7 +524,7 @@ function FindMyTier() {
       { label: 'RAM',         value: detected.ramLabel,                             status: detected.ramSupported ? 'ok' : 'warn' },
       { label: 'Backend est.', value: detectedBackend.backend,                      status: 'info' },
       { label: 'Tier result', value: detected.ramSupported
-          ? `${getTierFromRam(detected.ram * 0.5).name} (${getTierFromRam(detected.ram * 0.5).badge})`
+          ? `${getTierFromRam(detected.ram).name} (${getTierFromRam(detected.ram).badge})`
           : 'Manual input needed — browser hides RAM', status: detected.ramSupported ? 'ok' : 'warn' },
     ];
 
@@ -743,7 +739,7 @@ function FindMyTier() {
                 ))}
               </div>
               {manualRam !== null && (() => {
-                const mt = getTierFromRam(manualRam * 0.5);
+                const mt = getTierFromRam(manualRam);
                 return (
                   <div className={`border p-4 ${mt.borderColor} ${mt.bg} mt-2`}>
                     <div className="flex items-center gap-3 mb-3 flex-wrap">
@@ -797,7 +793,7 @@ function FindMyTier() {
             Show my tier
           </button>
           {manualDone && manualRam !== null && (() => {
-            const mt = getTierFromRam(manualRam * 0.5);
+            const mt = getTierFromRam(manualRam);
             return (
               <div className={`border p-5 sm:p-6 ${mt.borderColor} ${mt.bg}`}>
                 <div className="flex items-center gap-3 mb-4 flex-wrap">
@@ -837,23 +833,23 @@ function FindMyTier() {
 }
 
 const INVISIBLE_WORK = [
-  { q: "Which backend should I use?",        a: "llamdrop auto-selects from llama.cpp, Ollama, CUDA, ROCm, Vulkan, Metal, or IPEX-LLM based on your exact chip and OS." },
-  { q: "What quantization level do I need?", a: "It reads your live available RAM at download time and picks the optimal Q4/Q2/Q5/IQ variant automatically." },
-  { q: "Will this model crash my device?",   a: "Only models confirmed to fit your available RAM appear in the list. If you see it, it runs." },
-  { q: "What flags and commands do I run?",  a: "None. llamdrop generates all llama.cpp flags (threads, context, GPU layers, mmap) internally based on your hardware profile." },
-  { q: "How do I install the right backend?", a: "The installer handles it. CUDA toolchains, Vulkan drivers, Ollama detection — all done for you." },
-  { q: "What model is right for my device?", a: "The model browser filters automatically to your tier. You see only what works. Everything else is hidden." },
+  { q: "Which backend should I use?",        a: "llamdrop selects from llama.cpp CPU, CUDA, ROCm, Vulkan, IPEX-LLM, or Ollama — and verifies CPU vs Vulkan with a 10-second Dynamic Prober micro-benchmark." },
+  { q: "What quantization level do I need?", a: "It reads your live available RAM at download time and picks the best Q8/Q6/Q5/Q4/Q3/IQ3/IQ2/Q2 variant automatically — disabling Vulkan for IQ quants." },
+  { q: "Will this model crash my device?",   a: "Only models fitted to your tier and live RAM appear by default, and a live RAM watcher trims middle history turns before OOM." },
+  { q: "What flags and commands do I run?",  a: "None. llamdrop builds threads, context, batch size, GPU layers, mmap, and flash attention automatically (with full overrides in Config)." },
+  { q: "Are updates and downloads safe?",    a: "Installs, self-updates, and doctor repairs are pinned strictly to published GitHub Releases, with centralized boundary validation blocking unsafe URLs and paths." },
+  { q: "What model is right for my device?", a: "The 26-model catalog filters automatically to your tier and live RAM, with [C] Category, [P] Provider, and [U] Unhide controls." },
 ];
 
 const FEATURES = [
-  { icon: Brain,          title: "Full device profiling",        desc: "Reads RAM, CPU model & flags (AVX2/AVX512/NEON), GPU vendor, big.LITTLE core layout, Android SoC/API level, and storage type. Runs once on first launch." },
-  { icon: Shield,         title: "Crash-safe model filtering",   desc: "Only shows models that fit your available RAM with the right quantization. If it's listed, it runs. No OOM errors, no guesswork." },
-  { icon: Layers,         title: "Auto quantization selection",  desc: "Reads live RAM at download time, picks the best Q4/Q2/Q5/IQ variant. IQ3_M / IQ2_M support for better quality at the same memory budget." },
-  { icon: Search,         title: "HuggingFace live search",      desc: "Browse any GGUF model on HuggingFace from inside the terminal UI. Live RAM estimates calculated from file size and quant type." },
-  { icon: Zap,            title: "7 inference backends",         desc: "Auto-selects from llama.cpp, Ollama, CUDA, ROCm, Vulkan, Metal, or IPEX-LLM. Android GPU safety built-in — never forces Vulkan on Mali (it's slower than CPU)." },
-  { icon: Download,       title: "Resilient downloader",         desc: "Auto-resumes on connection drops, retries automatically, SHA-256 verified. Partial downloads deleted on cancel — never shown as valid models." },
-  { icon: MonitorSpeaker, title: "Live RAM & battery monitor",   desc: "Colour-coded RAM bar (green/yellow/red) warns before you hit a crash. Per-inference battery drain tracking with configurable low threshold alerts." },
-  { icon: Database,       title: "Session save / load",          desc: "Save, load, and delete conversations. Auto-saves every 5 exchanges. Smart context trimming prevents OOM while always preserving your first exchange." },
+  { icon: Brain,          title: "Full device profiling",        desc: "Reads RAM + zram/swap, CPU flags (AVX2/AVX512/NEON), big.LITTLE cores, GPU, storage, and SoC metadata. Inspect anytime via `llamdrop specs`." },
+  { icon: Shield,         title: "Release-pinned & validated",   desc: "Installs and `llamdrop update` pull strictly from GitHub Releases; `modules/validation.py` blocks unsafe URLs, repos, filenames, and path traversal." },
+  { icon: Layers,         title: "Auto quant & IQ guard",        desc: "Reads live RAM at download time to pick Q8_0 down to IQ2_M / Q2_K, automatically disabling Vulkan offloading for IQ quants." },
+  { icon: Search,         title: "HF search & direct URLs",      desc: "Browse trending GGUF repos or paste a direct HuggingFace model URL from inside the TUI with instant RAM estimation." },
+  { icon: Zap,            title: "Dynamic Backend Probing",      desc: "Runs a 10-second micro-benchmark on first boot comparing CPU vs Vulkan, alongside CUDA, ROCm, IPEX-LLM, and Ollama auto-detection." },
+  { icon: Download,       title: "Resilient & auto-healing",     desc: "Range resume downloads with 5 retries, byte-size verification, partial cleanup (`--cleanup`), and single-key `[F]` auto-repair in `llamdrop doctor`." },
+  { icon: MonitorSpeaker, title: "Live RAM & battery guard",     desc: "Colour-coded RAM bar, background OOM watcher trimming middle turns, battery drain tracking, and `allow_thermal_melt` override." },
+  { icon: Database,       title: "Sessions, files & config",     desc: "Auto-saves every 5 exchanges, attaches PDFs/docs for focused chat, exports markdown via `/export`, and hot-reloads `~/.llamdrop/config.json`." },
 ];
 
 type ScreenId =
@@ -864,19 +860,19 @@ type ScreenId =
 const BROWSE_MODELS = [
   { icon: "●", name: "SmolLM2 135M",             type: "fast/chat",      quant: "Q4_K_M", size: "0.10GB", ram: "0.5GB",  fit: "Great",   fc: "text-green-400",  dl: false, bench: "" },
   { icon: "●", name: "SmolLM2 360M",             type: "fast/chat",      quant: "Q4_K_M", size: "0.25GB", ram: "0.8GB",  fit: "Great",   fc: "text-green-400",  dl: false, bench: "" },
-  { icon: "●", name: "TinyLlama 1.1B",           type: "fast/chat",      quant: "Q4_K_M", size: "0.67GB", ram: "1.2GB",  fit: "Great",   fc: "text-green-400",  dl: false, bench: "" },
-  { icon: "●", name: "Qwen3 0.6B",               type: "fast/chat",      quant: "Q4_K_M", size: "0.40GB", ram: "1.0GB",  fit: "Great",   fc: "text-green-400",  dl: false, bench: "" },
-  { icon: "●", name: "SmolLM2 1.7B",             type: "chat/coding",    quant: "Q4_K_M", size: "1.00GB", ram: "2.0GB",  fit: "Good",    fc: "text-cyan-400",   dl: false, bench: "" },
-  { icon: "●", name: "Qwen2.5 1.5B",             type: "chat/coding",    quant: "Q4_K_M", size: "1.00GB", ram: "2.0GB",  fit: "Good",    fc: "text-cyan-400",   dl: false, bench: "" },
+  { icon: "●", name: "Gemma 3 1B",               type: "chat/fast",      quant: "Q4_K_M", size: "0.75GB", ram: "0.9GB",  fit: "Great",   fc: "text-green-400",  dl: true,  bench: "⚡8t/s" },
+  { icon: "●", name: "Qwen3 0.6B",               type: "fast/reasoning", quant: "Q4_K_M", size: "0.45GB", ram: "1.0GB",  fit: "Great",   fc: "text-green-400",  dl: false, bench: "" },
+  { icon: "●", name: "Qwen3 1.7B",               type: "chat/fast",      quant: "Q4_K_M", size: "1.10GB", ram: "1.2GB",  fit: "Great",   fc: "text-green-400",  dl: false, bench: "" },
+  { icon: "●", name: "SmolLM2 1.7B",             type: "chat/fast",      quant: "Q4_K_M", size: "1.00GB", ram: "1.3GB",  fit: "Great",   fc: "text-green-400",  dl: false, bench: "" },
+  { icon: "●", name: "Qwen2.5 1.5B",             type: "chat/coding",    quant: "Q4_K_M", size: "1.00GB", ram: "1.5GB",  fit: "Good",    fc: "text-cyan-400",   dl: false, bench: "" },
   { icon: "●", name: "Qwen2.5 Coder 1.5B",       type: "coding",         quant: "Q4_K_M", size: "1.00GB", ram: "2.0GB",  fit: "Good",    fc: "text-cyan-400",   dl: false, bench: "" },
-  { icon: "●", name: "Llama 3.2 1B",             type: "chat/general",   quant: "Q4_K_M", size: "0.80GB", ram: "1.8GB",  fit: "Good",    fc: "text-cyan-400",   dl: false, bench: "" },
-  { icon: "●", name: "DeepSeek R1 1.5B",         type: "reasoning",      quant: "Q4_K_M", size: "1.10GB", ram: "2.0GB",  fit: "Good",    fc: "text-cyan-400",   dl: false, bench: "" },
-  { icon: "○", name: "Phi-4 Mini 3.8B",          type: "reasoning",      quant: "IQ2_M",  size: "1.20GB", ram: "2.0GB",  fit: "Good",    fc: "text-cyan-400",   dl: false, bench: "" },
-  { icon: "○", name: "Llama 3.2 3B",             type: "chat/reasoning", quant: "Q2_K",   size: "1.00GB", ram: "2.2GB",  fit: "Tight",   fc: "text-yellow-400", dl: false, bench: "" },
-  { icon: "○", name: "Gemma 2 2B",               type: "chat/reasoning", quant: "Q2_K",   size: "1.00GB", ram: "2.2GB",  fit: "Tight",   fc: "text-yellow-400", dl: false, bench: "" },
-  { icon: "○", name: "Qwen3 4B",                 type: "chat/reasoning", quant: "IQ2_M",  size: "1.65GB", ram: "2.1GB",  fit: "Tight",   fc: "text-yellow-400", dl: false, bench: "" },
-  { icon: "○", name: "Qwen3.5 4B",               type: "chat/reasoning", quant: "IQ2_M",  size: "1.70GB", ram: "2.1GB",  fit: "Tight",   fc: "text-yellow-400", dl: false, bench: "" },
-  { icon: "○", name: "SmolLM3 3B",               type: "chat/reasoning", quant: "IQ3_M",  size: "1.60GB", ram: "2.0GB",  fit: "Good",    fc: "text-cyan-400",   dl: false, bench: "" },
+  { icon: "●", name: "Llama 3.2 1B",             type: "chat/fast",      quant: "Q4_K_M", size: "0.80GB", ram: "1.0GB",  fit: "Great",   fc: "text-green-400",  dl: false, bench: "" },
+  { icon: "●", name: "DeepSeek R1 Distill 1.5B", type: "reasoning/math", quant: "Q4_K_M", size: "1.10GB", ram: "2.0GB",  fit: "Good",    fc: "text-cyan-400",   dl: false, bench: "" },
+  { icon: "○", name: "Phi-4 Mini 3.8B",          type: "reasoning/math", quant: "IQ2_M",  size: "1.20GB", ram: "2.0GB",  fit: "Good",    fc: "text-cyan-400",   dl: false, bench: "" },
+  { icon: "○", name: "Qwen3 4B",                 type: "chat/reasoning", quant: "IQ2_M",  size: "1.65GB", ram: "2.0GB",  fit: "Good",    fc: "text-cyan-400",   dl: false, bench: "" },
+  { icon: "○", name: "Gemma 3 4B",               type: "chat/reasoning", quant: "IQ2_M",  size: "1.70GB", ram: "2.1GB",  fit: "Tight",   fc: "text-yellow-400", dl: false, bench: "" },
+  { icon: "○", name: "SmolLM3 3B",               type: "chat/reasoning", quant: "IQ3_M",  size: "1.60GB", ram: "1.6GB",  fit: "Good",    fc: "text-cyan-400",   dl: false, bench: "" },
+  { icon: "○", name: "Aya Expanse 8B",           type: "multilingual",   quant: "Q2_K",   size: "3.10GB", ram: "3.8GB",  fit: "Tight",   fc: "text-yellow-400", dl: false, bench: "" },
 ];
 
 const HF_MODELS = [
@@ -941,16 +937,16 @@ function CliDemo() {
 
   const MENU_ITEMS: { id: ScreenId; sym: string; label: string; desc: string; highlight?: boolean }[] = [
     { id: 'start-chat',  sym: '🚀', label: 'Start chatting',       desc: 'Chat with a downloaded model',         highlight: true },
-    { id: 'browse',      sym: '📥', label: 'Browse & downLoad',    desc: 'Find models that work on your device' },
+    { id: 'browse',      sym: '📥', label: 'Browse & download',    desc: 'Find models that work on your device' },
     { id: 'hf-search',   sym: '🔍', label: 'Search HuggingFace',   desc: 'Search all GGUF models on HuggingFace' },
     { id: 'downloaded',  sym: '📁', label: 'My downloaded models', desc: 'See what you have installed' },
     { id: 'sessions',    sym: '💾', label: 'Resume saved session', desc: 'Continue a previous conversation' },
     { id: 'device-info', sym: '🔧', label: 'Device info',          desc: 'See your hardware specs' },
     { id: 'doctor',      sym: '🩺', label: 'Doctor',               desc: 'Auto-Healing: Repairs broken configs or corrupted binaries with a single keystroke' },
     { id: 'config',      sym: '⚙',  label: 'Config',               desc: 'View and edit your settings' },
-    { id: 'update',      sym: '⬆',  label: 'Update LLamdrop',      desc: 'Pull latest version from GitHub' },
+    { id: 'update',      sym: '⬆',  label: 'Update App',           desc: 'Pull latest published release from GitHub' },
     { id: 'language',    sym: '🌐', label: 'Language / भाषा',      desc: 'Change display language' },
-    { id: 'help',        sym: '❓', label: 'Help',                 desc: 'How to use LLamdrop' },
+    { id: 'help',        sym: '❓', label: 'Help',                 desc: 'How to use llamdrop' },
     { id: 'quit',        sym: '✖',  label: 'Quit',                 desc: '' },
   ];
 
@@ -979,9 +975,9 @@ function CliDemo() {
 
   const SubHdr = () => (
     <div className="px-3 py-1.5 border-b border-border/20 bg-black/60 font-mono text-[10px] leading-[1.55] flex-shrink-0">
-      <div className="text-primary font-bold">LLamdrop</div>
+      <div className="text-primary font-bold">llamdrop</div>
       <div className="text-muted-foreground/70">Run AI on any device. No PC. No subscription. No struggle.</div>
-      <div className="text-muted-foreground/50">v0.10.0 - Free forever - GPL v3 - github.com/DeVenLucaz/llamdrop<br />rop</div>
+      <div className="text-muted-foreground/50">v0.10.5 · Free forever · GPL v3 · github.com/DeVenLucaz/llamdrop</div>
       <div className="text-muted-foreground/30 mt-0.5">{'─'.repeat(52)}</div>
     </div>
   );
@@ -995,7 +991,7 @@ function CliDemo() {
 
   const statusBar = () => {
     if (screen === 'menu') return '↑↓ Navigate  Enter Select  Q Quit';
-    if (screen === 'browse' || screen === 'hf-results') return '↑↓ Navigate  Enter Select  C Filter  Q Quit';
+    if (screen === 'browse' || screen === 'hf-results') return '↑↓ Navigate  Enter Select  C Cat  P Prov  U Unhide  Q Quit';
     if (screen === 'quit') return '';
     return 'Enter to select  0 / ← back';
   };
@@ -1037,7 +1033,7 @@ function CliDemo() {
 
           <div className="mt-1">
             <div className="text-foreground font-bold">My downloaded models:</div>
-            <div className="text-muted-foreground/40 text-[9px] my-0.5">— LLamdrop managed ————————————————————</div>
+            <div className="text-muted-foreground/40 text-[9px] my-0.5">— llamdrop managed ————————————————————</div>
             <button
               onClick={() => { if (chatPhase === 0) setChatPhase(1); }}
               className={`flex gap-2 w-full text-left px-1 py-0.5 transition-colors
@@ -1160,10 +1156,10 @@ function CliDemo() {
           <div className="border-t border-border/30 mt-1 pt-1.5 px-1 space-y-0.5">
             <div className="text-foreground font-bold">{BROWSE_MODELS[selectedBrowse].name}</div>
             <div className="text-muted-foreground/55">
-              Best for: u, l, t, r, a, -, f, a, s, t,&nbsp;&nbsp;,r, e, s, p, o, n, s,
+              Best for: {BROWSE_MODELS[selectedBrowse].type} · fits in {BROWSE_MODELS[selectedBrowse].ram} RAM
             </div>
             <div className="text-muted-foreground/55">Languages: english</div>
-            <div className="text-muted-foreground/55">License: Apache 2.0</div>
+            <div className="text-muted-foreground/55">Filters: [C] Category · [P] Provider · [U] Unhide Unsupported</div>
           </div>
           <div className="mt-2 pt-1.5 border-t border-border/20">
             <button onClick={() => navigate('menu')} className="text-[10px] font-mono text-muted-foreground/40 hover:text-primary transition-colors">
@@ -1249,7 +1245,7 @@ function CliDemo() {
           <div className="text-muted-foreground/70">done</div>
           <div className="mt-1">
             <div className="text-foreground font-bold">My downloaded models:</div>
-            <div className="text-muted-foreground/40 text-[9px] my-0.5">— LLamdrop managed ————————————————————</div>
+            <div className="text-muted-foreground/40 text-[9px] my-0.5">— llamdrop managed ————————————————————</div>
             <div className="flex gap-2 px-1 py-0.5 text-foreground">
               <span className="text-muted-foreground/60">[1]</span>
               <span>google_gemma-3-1b-it-Q4_K_M.gguf</span>
@@ -1340,7 +1336,7 @@ function CliDemo() {
           {[
             { label: "Storage",       items: ["Free : 16.4 GB", "Total : 107.5 GB", "Models : 1 downloaded (0.75 GB)", "✓ Storage OK"] },
             { label: "Install dirs",  items: ["✓ ~/.llamdrop", "✓ ~/.llamdrop/models", "✓ ~/.llamdrop/sessions", "✓ ~/.llamdrop/bin"] },
-            { label: "Model catalog", items: ["✓ models.json valid — v0.10.0, 30 models, updated 2026-06-20"] },
+            { label: "Model catalog", items: ["✓ models.json valid — 26 models, v0.10.5 (release-pinned)"] },
             { label: "Network",       items: ["✓ GitHub reachable", "✓ HuggingFace API reachable"] },
             { label: "Python",        items: ["✓ Python 3.13.3", "✓ curses module available"] },
             { label: "Benchmarks",    items: ["⚡ 8 t/s — google_gemma-3-1b-it-Q4_K_M", "5 runs avg · Last: 2026-04-29 18:43"] },
@@ -1367,10 +1363,9 @@ function CliDemo() {
       case 'config': return (
         <div className="font-mono text-[9px] sm:text-[10px] space-y-2">
           <div>
-            <span className="text-foreground font-bold">LLamdrop config</span>
-            <span className="text-muted-foreground/40 ml-1">(/data/data/com.termux/files/home/.LLamdrop/con</span>
+            <span className="text-foreground font-bold">llamdrop config</span>
+            <span className="text-muted-foreground/40 ml-1">(~/.llamdrop/config.json)</span>
           </div>
-          <div className="text-muted-foreground/40">fig.json)</div>
           <div className="space-y-[2px] pt-1">
             {[
               ["threads",            "auto-detected", "(auto)"],
@@ -1381,6 +1376,8 @@ function CliDemo() {
               ["system_prompt",      "auto-detected", "(auto)"],
               ["auto_save_sessions", "True",          ""],
               ["warn_battery_below", "15",            "(auto)"],
+              ["backend",            "auto",          "(probed)"],
+              ["allow_thermal_melt", "False",         "(safe)"],
             ].map(([k, v, note]) => (
               <div key={k} className="flex gap-2">
                 <span className="text-cyan-400 w-28 sm:w-36 flex-shrink-0">{k}</span>
@@ -1390,9 +1387,8 @@ function CliDemo() {
             ))}
           </div>
           <div className="text-muted-foreground/50 pt-1 space-y-0.5 leading-[1.6]">
-            <div>Edit /data/data/com.termux/files/home/.LLamdrop/config.json to</div>
-            <div>hange settings.</div>
-            <div>Delete a key to let LLamdrop auto-detect it.</div>
+            <div>Type a setting number to edit, "auto" to reset one, or [R] defaults.</div>
+            <div>Changes hot-reload automatically via mtime tracking.</div>
           </div>
           <BackBtn />
         </div>
@@ -1401,14 +1397,14 @@ function CliDemo() {
       /* ─── UPDATE ───────────────────────────────────────────── */
       case 'update': return (
         <div className="font-mono text-[10px] sm:text-xs space-y-1.5">
-          <div className="text-foreground font-bold">Update LLamdrop</div>
+          <div className="text-foreground font-bold">Update llamdrop</div>
           <div className="mt-1 space-y-0.5">
-            <div className="text-foreground font-bold">LLamdrop self-update</div>
-            <div className="text-muted-foreground/70 mt-1">Checking GitHub for latest version...</div>
-            <div className="text-muted-foreground/70">Installed : <span className="text-foreground">v0.10.0</span></div>
-            <div className="text-muted-foreground/70">Available : <span className="text-foreground">v0.10.0</span></div>
+            <div className="text-foreground font-bold">llamdrop release-pinned update</div>
+            <div className="text-muted-foreground/70 mt-1">Checking GitHub Releases (/releases/latest)...</div>
+            <div className="text-muted-foreground/70">Installed : <span className="text-foreground">v0.10.5</span></div>
+            <div className="text-muted-foreground/70">Available : <span className="text-foreground">v0.10.5</span></div>
           </div>
-          <div className="text-green-400 font-bold mt-1">✓ Already up to date!</div>
+          <div className="text-green-400 font-bold mt-1">✓ Already on the latest published release!</div>
           <BackBtn />
         </div>
       );
@@ -1458,11 +1454,12 @@ function CliDemo() {
           <div>
             <div className="text-foreground font-bold">Chat commands:</div>
             {[
-              ["/save",  "save this conversation"],
-              ["/clear", "clear conversation history"],
-              ["/ram",   "show current RAM usage"],
-              ["/trim",  "manually trim old context to free RAM"],
-              ["/quit",  "exit chat"],
+              ["/save",   "save this conversation"],
+              ["/export", "export chat to markdown in Downloads"],
+              ["/clear",  "clear conversation history"],
+              ["/ram",    "show current RAM usage"],
+              ["/trim",   "manually trim old context to free RAM"],
+              ["/quit",   "exit chat"],
             ].map(([cmd, desc]) => (
               <div key={cmd} className="flex gap-2 text-muted-foreground/70">
                 <span className="text-foreground/90 w-12 flex-shrink-0">{cmd}</span>
@@ -1475,7 +1472,7 @@ function CliDemo() {
             <div className="space-y-0.5 text-muted-foreground/60 leading-[1.65]">
               <div>- Close other apps before chatting to free up RAM</div>
               <div>- If the model crashes, try a smaller one or Tier 1</div>
-              <div>- LLamdrop auto-saves every 5 exchanges (10 messages)</div>
+              <div>- llamdrop auto-saves every 5 exchanges (10 messages)</div>
               <div>- Context is trimmed automatically when RAM gets low</div>
               <div>- Use "My downloaded models" to find GGUFs already on your phone</div>
             </div>
@@ -1489,7 +1486,7 @@ function CliDemo() {
         <div className="font-mono text-[10px] sm:text-xs space-y-1 py-3">
           <div className="text-muted-foreground/60">Saving session state...</div>
           <div className="text-green-400">✓ Session saved.</div>
-          <div className="mt-2 text-foreground">Goodbye. Thank you for using <span className="text-primary font-bold">LLamdrop</span>.</div>
+          <div className="mt-2 text-foreground">Goodbye. Thank you for using <span className="text-primary font-bold">llamdrop</span>.</div>
           <div className="text-muted-foreground/50">Run AI on any device. Free forever. GPL v3.</div>
           <div className="mt-3 text-muted-foreground/40 text-[9px] animate-pulse">Exiting...</div>
         </div>
@@ -1539,7 +1536,7 @@ function CliDemo() {
         <div className="flex items-center justify-between px-3 py-1 border-t border-border/20 bg-black/60 text-[9px] sm:text-[10px] font-mono text-muted-foreground/40 flex-shrink-0">
           <span className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-            llamdrop v0.10.0
+            llamdrop v0.10.5
           </span>
           <span>{statusBar()}</span>
         </div>
@@ -1570,17 +1567,19 @@ export default function Home() {
             <TerminalSquare className="w-5 h-5 text-primary" />
             llamdrop
           </div>
-          <a
-            href="https://github.com/DeVenLucaz/llamdrop"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm font-mono border border-border px-4 py-2 hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all"
-          >
-            <Github className="w-4 h-4" />
-            GitHub
-          </a>
-        
-				<a href="activity" className="flex items-center gap-2 text-sm font-mono border border-border px-4 py-2 hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all">Activity</a></div>
+          <div className="flex items-center gap-2">
+            <a
+              href="https://github.com/DeVenLucaz/llamdrop"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-sm font-mono border border-border px-4 py-2 hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all"
+            >
+              <Github className="w-4 h-4" />
+              GitHub
+            </a>
+            <a href="activity" className="flex items-center gap-2 text-sm font-mono border border-border px-4 py-2 hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all">Activity</a>
+          </div>
+        </div>
       </nav>
 
       {/* Hero */}
@@ -1596,8 +1595,8 @@ export default function Home() {
             <span className="border border-primary text-primary px-3 py-1 text-xs font-mono font-bold uppercase tracking-wider bg-primary/10">
               Open Source • GPL v3 • Free Forever
             </span>
-            <span className="border border-border text-muted-foreground px-3 py-1 text-xs font-mono uppercase tracking-wider">v0.10.0</span>
-            <span className="border border-border text-muted-foreground px-3 py-1 text-xs font-mono uppercase tracking-wider">Terminal Tool</span>
+            <span className="border border-border text-muted-foreground px-3 py-1 text-xs font-mono uppercase tracking-wider">v0.10.5</span>
+            <span className="border border-border text-muted-foreground px-3 py-1 text-xs font-mono uppercase tracking-wider">Release-Pinned · 58 Tests</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tighter leading-[1.05] mb-6 sm:mb-8">
@@ -1607,11 +1606,11 @@ export default function Home() {
           </h1>
 
           <p className="text-lg sm:text-xl md:text-2xl text-muted-foreground max-w-2xl mb-5 sm:mb-6 leading-relaxed">
-            You shouldn't need to know what quantization is, which backend to install, or which model fits your RAM. llamdrop figures all of that out — silently, automatically, for any device from a phone to a workstation.
+            You shouldn't need to know what quantization is, which backend to install, or which model fits your RAM. llamdrop figures all of that out — silently, automatically, on Android phones, Linux laptops, and Raspberry Pis.
           </p>
 
           <div className="flex flex-wrap gap-3 sm:gap-5 mb-10 sm:mb-14 text-xs sm:text-sm font-mono text-muted-foreground">
-            {["5 device tiers", "30 verified models", "HuggingFace live search", "Dynamic Backend Probing", "No configuration"].map((s) => (
+            {["5 device tiers", "26 curated models", "Release-pinned installs", "Dynamic Backend Probing", "No configuration"].map((s) => (
               <span key={s} className="flex items-center gap-1.5">
                 <ChevronRight className="w-3.5 h-3.5 text-primary" />{s}
               </span>
@@ -1619,8 +1618,8 @@ export default function Home() {
           </div>
 
           <div className="max-w-4xl border border-border p-4 sm:p-6 bg-card/60 backdrop-blur space-y-5 sm:space-y-6">
-            <div className="grid md:grid-cols-2 gap-6">
-              <TerminalBlock label="Linux / Android (Termux) / SBCs" command="curl -sL https://raw.githubusercontent.com/DeVenLucaz/llamdrop/main/install.sh | bash" />
+            <div className="grid md:grid-cols-1 gap-6">
+              <TerminalBlock label="Android (Termux) / Linux / Raspberry Pi — Latest Stable Release" command="curl -fsSL https://github.com/DeVenLucaz/llamdrop/releases/latest/download/install.sh | bash" />
             </div>
             <div className="pt-4 border-t border-dashed border-border">
               <TerminalBlock label="Then just run" command="llamdrop" />
@@ -1696,9 +1695,9 @@ export default function Home() {
       <FadeIn className="py-14 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto">
         <div className="mb-10">
           <p className="text-xs font-mono text-primary uppercase tracking-widest mb-3">5 Device Tiers</p>
-          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4">Works on everything.<br />From Termux to workstations.</h2>
+          <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4">Works everywhere.<br />From Termux phones to Linux laptops.</h2>
           <p className="text-lg text-muted-foreground max-w-2xl">
-            llamdrop supports 7 hardware tiers. Select your RAM below to see which tier you land in and which models would run — this is exactly what llamdrop does automatically when you launch it.
+            llamdrop classifies your hardware into 5 focused tiers (Micro &lt;2 GB through High 12 GB+). Select your RAM below to see which tier you land in and which models run cleanly.
           </p>
         </div>
         <FindMyTier />
@@ -1709,25 +1708,25 @@ export default function Home() {
         <div className="max-w-6xl mx-auto">
           <div className="mb-12">
             <p className="text-xs font-mono text-primary uppercase tracking-widest mb-3">Model Browser</p>
-            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4">30 verified models.<br />The entire HuggingFace GGUF library.</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold mb-4">26 curated models.<br />Plus all of HuggingFace GGUF.</h2>
             <p className="text-lg text-muted-foreground max-w-2xl">
-              Two layers — a curated catalog for safe out-of-box experience, and a live HuggingFace search for when you want to go further.
+              Two layers — a curated catalog filtered with [C] Category, [P] Provider, and [U] Unhide toggles, plus live HuggingFace search or direct GGUF URL pasting.
             </p>
           </div>
           <div className="grid lg:grid-cols-2 gap-8">
             <div className="border border-primary/40 bg-primary/5 p-5 sm:p-8 relative overflow-hidden">
               <div className="absolute top-4 right-4 opacity-20"><Star className="w-5 h-5 text-primary" /></div>
-              <p className="text-xs font-mono text-primary uppercase tracking-widest mb-4">Layer 1 — Verified Catalog</p>
-              <h3 className="text-2xl font-bold mb-4">Curated. Community-confirmed. Crash-proof.</h3>
+              <p className="text-xs font-mono text-primary uppercase tracking-widest mb-4">Layer 1 — Curated Catalog</p>
+              <h3 className="text-2xl font-bold mb-4">Curated. Tier-filtered. Crash-safe.</h3>
               <p className="text-muted-foreground mb-6 leading-relaxed">
-                30 models with confirmed performance data from users across platforms — Reddit, Discord, GitHub issues, and community testing. Every entry has validated RAM requirements and proven quantization settings for each tier.
+                26 open-weight models across 5 device tiers with observed RAM requirements, prompt template tags, and verified quantization tables — refreshed from published releases.
               </p>
               <ul className="space-y-2 font-mono text-sm">
                 {[
-                  "Filtered to your exact device tier automatically",
-                  "Quantization picked at download time from live RAM",
-                  "SHA-256 verified. Benchmark scores tracked (rolling avg, last 5 runs)",
-                  "Llama 3, Qwen3, DeepSeek R1, Gemma 3, Phi-4, Mistral, and more",
+                  "Filtered automatically to your exact tier and live RAM",
+                  "Quantization picked at download time (Q8_0 down to IQ2_M / Q2_K)",
+                  "Byte-size verified downloads & rolling t/s benchmarks (last 5 runs)",
+                  "Llama 3.1/3.2, Qwen3, Qwen2.5, DeepSeek R1, Gemma 3, Phi-4 Mini, SmolLM3, Mistral, Aya",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2 text-muted-foreground">
                     <Check className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />{item}
@@ -1797,9 +1796,9 @@ export default function Home() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
               { icon: Smartphone,     label: "Android via Termux",          note: "Primary test platform — built and tested here first. CPU-only, GPU-safe." },
-              { icon: Laptop,         label: "Linux (any distro)",           note: "x86_64 or ARM64. Vulkan, CUDA, ROCm, and Ollama all auto-detected." },
-              { icon: Cpu,            label: "Raspberry Pi 4 / 5",          note: "Full ARM64 support. SBCs, Orange Pi, and embedded Linux boards." },
-              { icon: Server,         label: "Servers & Workstations",       note: "Linux servers, NAS nodes, research clusters, multi-GPU rigs." },
+              { icon: Laptop,         label: "Linux (any distro)",           note: "x86_64 or ARM64. Vulkan, CUDA, ROCm, IPEX-LLM, and Ollama auto-detected." },
+              { icon: Cpu,            label: "Raspberry Pi & SBCs",          note: "Pi 4/5 ARM64, Orange Pi, Chromebook (Linux mode), and embedded boards." },
+              { icon: Server,         label: "Windows via WSL2",             note: "Supported inside WSL2 Linux mode with dedicated Platform.WSL detection." },
             ].map((item) => (
               <div key={item.label} className="border border-border p-5 flex items-start gap-4 bg-background hover:border-primary/50 transition-colors">
                 <item.icon className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
@@ -1853,7 +1852,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <TerminalSquare className="w-4 h-4 text-primary" />
-            <span>llamdrop v0.10.0 &copy; {new Date().getFullYear()}</span>
+            <span>llamdrop v0.10.5 &copy; {new Date().getFullYear()}</span>
           </div>
           <div className="flex items-center gap-4">
             <span>GPL v3 Licensed</span>

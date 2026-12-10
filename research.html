@@ -205,7 +205,7 @@ if membrane[j] >= vThresh → spike, reset to vRest</code></pre>
             <div class="stat-panel">
               <p><strong>The 5-tier classification system:</strong><br>llamdrop reads <code>/proc/meminfo</code> directly, applying a weighted contribution from swap/zram (capped at 1.5GB, weighted 0.6× since compressed memory is slower). It classifies devices into: Micro (&lt;2GB), Low (2–4GB), Low-Mid (4–6GB), Mid (6–12GB), and High (12–24GB). The model catalog is then filtered — if you're on Micro you never see a 7B model.</p>
               <p><strong>The GPU decision (Dynamic Probing):</strong><br>This is the most important call llamdrop makes, and it goes against what most guides say.</p>
-              <p>Instead of guessing if a GPU will be faster, llamdrop v0.10.0 runs a 10-second micro-benchmark on first boot (the <strong>Dynamic Hardware Prober</strong>). It literally tests CPU vs Vulkan on your specific chip and locks in the winner.</p>
+              <p>Instead of guessing if a GPU will be faster, since v0.10.0 (now v0.10.5) llamdrop runs a 10-second micro-benchmark on first boot (the <strong>Dynamic Hardware Prober</strong>). It literally tests CPU vs Vulkan on your specific chip and locks in the winner.</p>
               <p>Because llamdrop dropped macOS and Windows to hyper-focus on Android, Linux, and SBCs, it optimizes specifically for these constrained environments. The backend decision is proof-based, not just "do you have a GPU."</p>
               <p><strong>big.LITTLE thread selection:</strong><br>Standard tools use all available cores. llamdrop maintains a hardcoded lookup table of 30+ chips mapping each to its big-core count. The Dimensity 800U has 2 big cores — llamdrop uses 2 threads, not 8. The Snapdragon 888 has 4 big cores — 4 threads. Unknown ARM chips get <code>max(1, cores // 2)</code> as a conservative fallback.</p>
               <p>The measured result: performance-core-only threading gives 20–40% speed improvement with no quality loss on big.LITTLE devices.</p>
@@ -214,7 +214,7 @@ if membrane[j] >= vThresh → spike, reset to vRest</code></pre>
                 <li>Swap contribution discounted 0.6× (compressed memory is slower during inference)</li>
                 <li>mmap disabled by default on Termux (unreliable on some Android kernels)</li>
                 <li>Context window sized from effective RAM (physical + weighted zram), not total RAM</li>
-                <li>Flash attention only enabled for CUDA/Metal, not Vulkan</li>
+                <li>Flash attention only enabled for CUDA backends, not Vulkan (macOS Metal was dropped in v0.10.0)</li>
               </ul>
               <p><strong>What was surprising:</strong><br>The biggest performance gains weren't from model selection or quantization. They were from thread count. The difference between "use all cores" and "use only big cores" was larger than the difference between Q4 and Q5 quantization on the same model.</p>
             </div>
@@ -361,7 +361,7 @@ Level 21+:   mineRate=0.60, timerSpeed=3.5,  obstacleFreq=1.0</code></pre>
   <!-- ========== Footer ========== -->
   <footer id="footer">
     <div class="footer-content">
-      <div class="footer-left">© 2025 DeVenLucaz</div>
+      <div class="footer-left">© 2026 DeVenLucaz</div>
       <div class="footer-center">Built entirely on an Android phone. No PC.</div>
       <div class="footer-right">
         <a href="https://github.com/DeVenLucaz" target="_blank" rel="noopener noreferrer">
