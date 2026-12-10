@@ -1,5 +1,12 @@
 <!DOCTYPE html>
 <script>
-sessionStorage.redirect = location.href;
-location = location.pathname.split('/').slice(0,2).join('/') + '/';
+  (function () {
+    var m = window.location.pathname.match(/^(.*\/llamdrop)(\/.*)?$/i);
+    var base = m ? m[1] : '';
+    var sub = m ? (m[2] || '/') : window.location.pathname;
+    try {
+      sessionStorage.setItem('llamdrop_spa_redirect', sub + window.location.search + window.location.hash);
+    } catch (e) {}
+    window.location.replace(base + '/');
+  })();
 </script>

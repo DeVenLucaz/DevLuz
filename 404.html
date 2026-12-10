@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — DeVenLucaz</title>
+  <link rel="stylesheet" href="/DevLuz/style.css" />
+  <script>
+    (function () {
+      var p = window.location.pathname;
+      var m = p.match(/^(.*\/llamdrop)(\/.*)?$/i);
+      if (m) {
+        var sub = (m[2] && m[2] !== '/') ? m[2] : '/';
+        try {
+          sessionStorage.setItem('llamdrop_spa_redirect', sub + window.location.search + window.location.hash);
+        } catch (e) {}
+        window.location.replace(m[1] + '/');
+      }
+    })();
+  </script>
+</head>
+<body style="display:flex;align-items:center;justify-content:center;min-height:100vh;padding:2rem;text-align:center;">
+  <main style="max-width:480px;">
+    <p class="section-label" style="margin-bottom:0.75rem;">ERROR 404</p>
+    <h1 class="section-title" style="margin-bottom:1rem;">Page not found</h1>
+    <p style="color:var(--text-dim);margin-bottom:2rem;">That route doesn't exist here.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="/DevLuz/" class="btn-primary">Back to Portfolio</a>
+      <a href="/DevLuz/llamdrop/" class="btn-outline">llamdrop Site</a>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
+import { Link } from "wouter";
 import {
   Check, Copy, TerminalSquare, Smartphone, Laptop, Cpu, Globe,
   Shield, Zap, Database, Search, Download, MonitorSpeaker,
@@ -1577,7 +1578,7 @@ export default function Home() {
               <Github className="w-4 h-4" />
               GitHub
             </a>
-            <a href="activity" className="flex items-center gap-2 text-sm font-mono border border-border px-4 py-2 hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all">Activity</a>
+            <Link href="/activity" className="flex items-center gap-2 text-sm font-mono border border-border px-4 py-2 hover:bg-primary hover:text-primary-foreground hover:border-primary transition-all">Activity</Link>
           </div>
         </div>
       </nav>
