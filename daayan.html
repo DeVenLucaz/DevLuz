@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DAAYAN बंधन — A Novel by DeVenLucaz</title>
-  <meta name="description" content="DAAYAN बंधन — a bilingual surrealist novel by DeVenLucaz. Read both the Myth and Realistic versions of this literary journey through dreams, doors, and the spaces between worlds." />
+  <meta name="description" content="DAAYAN बंधन — a complete bilingual surrealist novel by DeVenLucaz in both Myth and Realistic editions. Read the full books online." />
   <meta name="author" content="DeVenLucaz" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -78,6 +78,10 @@
       --blockquote-bg: rgba(212, 149, 106, 0.03);
     }
 
+    :root {
+      --reader-scale: 1;
+    }
+
     /* ═══════════════════════════════════════════════
        BODY & TRANSITIONS
        ═══════════════════════════════════════════════ */
@@ -90,6 +94,10 @@
       overflow-x: hidden;
       min-height: 100vh;
       transition: background-color 0.8s ease, color 0.8s ease;
+    }
+
+    body.drawer-open {
+      overflow: hidden;
     }
 
     /* ═══════════════════════════════════════════════
@@ -128,6 +136,14 @@
       transition: background 0.8s ease, border-color 0.8s ease;
     }
 
+    .top-bar-left,
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
     .back-link {
       display: flex;
       align-items: center;
@@ -140,6 +156,7 @@
       letter-spacing: 0.05em;
       text-transform: uppercase;
       transition: color 0.3s ease;
+      white-space: nowrap;
     }
     .back-link:hover { color: var(--accent); }
     .back-link .arrow {
@@ -147,6 +164,31 @@
       transition: transform 0.3s ease;
     }
     .back-link:hover .arrow { transform: translateX(-3px); }
+
+    .top-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-dim);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      white-space: nowrap;
+    }
+    .top-icon-btn:hover,
+    .top-icon-btn[aria-expanded='true'] {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
 
     /* ── Version Toggle ── */
     .toggle-wrapper {
@@ -195,7 +237,37 @@
       transform: translateX(26px);
     }
 
-    /* ── Reading Info ── */
+    /* ── Font Controls & Reading Info ── */
+    .font-controls {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .font-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 5px 8px;
+      cursor: pointer;
+      transition: color 0.25s ease, background 0.25s ease;
+    }
+    .font-btn + .font-btn {
+      border-left: 1px solid var(--border);
+    }
+    .font-btn:hover:not(:disabled) {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .font-btn:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
     .reading-info {
       font-family: 'Syne', sans-serif;
       font-size: 0.7rem;
@@ -204,8 +276,157 @@
       text-transform: uppercase;
       color: var(--text-dim);
       transition: color 0.8s ease;
-      min-width: 100px;
+      min-width: 78px;
       text-align: right;
+      white-space: nowrap;
+    }
+
+    /* ═══════════════════════════════════════════════
+       CHAPTER DRAWER (MOBILE + DESKTOP)
+       ═══════════════════════════════════════════════ */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 290;
+      background: rgba(0, 0, 0, 0.58);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .chapter-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(340px, 86vw);
+      z-index: 300;
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border-strong);
+      box-shadow: 16px 0 48px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background 0.8s ease, border-color 0.8s ease;
+    }
+    .chapter-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .drawer-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .drawer-edition {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      font-style: italic;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+    .drawer-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-dim);
+      width: 32px;
+      height: 32px;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+    .drawer-close:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .drawer-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 12px 32px;
+    }
+    .drawer-section-link {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-left: 2px solid transparent;
+      padding: 10px 12px;
+      border-radius: 0 6px 6px 0;
+      cursor: pointer;
+      color: var(--text);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .drawer-section-link:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .drawer-section-link.active {
+      background: var(--accent-soft);
+      border-left-color: var(--accent);
+      color: var(--accent);
+    }
+    .drawer-sec-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .drawer-sec-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.9rem;
+      color: var(--text-dim);
+      margin-top: 2px;
+    }
+
+    .drawer-sublist {
+      margin: 2px 0 8px 14px;
+      padding-left: 10px;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .drawer-sub-link {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 5px 8px;
+      border-radius: 4px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.92rem;
+      color: var(--text-dim);
+      cursor: pointer;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    .drawer-sub-link:hover {
+      color: var(--text);
+      background: var(--accent-soft);
     }
 
     /* ═══════════════════════════════════════════════
@@ -366,8 +587,45 @@
       padding: 6px 20px;
       border: 1px solid var(--border);
       border-radius: 20px;
+      display: inline-block;
       transition: color 0.8s ease, border-color 0.8s ease;
       opacity: 0;
+    }
+
+    .cover-meta {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.98rem;
+      font-style: italic;
+      color: var(--text-dim);
+      margin-top: 14px;
+      opacity: 0;
+      transition: opacity 0.6s ease, color 0.8s ease;
+    }
+
+    .resume-pill {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      color: var(--accent);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .resume-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+    .resume-pill[hidden] {
+      display: none;
     }
 
     .scroll-hint {
@@ -385,6 +643,9 @@
       letter-spacing: 0.15em;
       text-transform: uppercase;
       opacity: 0;
+      cursor: pointer;
+      background: transparent;
+      border: none;
       animation: scrollFade 2.5s ease-in-out infinite;
       animation-delay: 2s;
       transition: color 0.8s ease;
@@ -483,6 +744,7 @@
     /* ── Section: About / Characters / Note ── */
     .book-section {
       margin-bottom: 80px;
+      scroll-margin-top: 76px;
     }
 
     .section-label {
@@ -497,7 +759,7 @@
     }
 
     .section-text {
-      font-size: 1.15rem;
+      font-size: calc(1.15rem * var(--reader-scale, 1));
       line-height: 2;
       color: var(--text);
       transition: color 0.8s ease;
@@ -517,11 +779,22 @@
       font-style: italic;
     }
 
+    .author-note p {
+      text-indent: 0;
+    }
+    .author-note .note-signature {
+      margin-top: 1.8em;
+      text-indent: 0;
+      text-align: right;
+      font-style: italic;
+      color: var(--accent);
+    }
+
     /* ── Chapter Headings ── */
     .chapter-heading {
-      margin-top: 100px;
+      margin-top: 72px;
       margin-bottom: 12px;
-      padding-top: 40px;
+      padding-top: 24px;
       font-family: 'Syne', sans-serif;
       font-size: clamp(1.3rem, 3vw, 1.8rem);
       font-weight: 700;
@@ -576,7 +849,7 @@
 
     /* ── Chapter Prose ── */
     .chapter-prose {
-      font-size: 1.15rem;
+      font-size: calc(1.15rem * var(--reader-scale, 1));
       line-height: 2;
       color: var(--text);
       transition: color 0.8s ease;
@@ -606,13 +879,13 @@
       transition: color 0.8s ease, text-shadow 0.8s ease;
     }
 
-    /* ── Blockquotes ── */
+    /* ── Blockquotes & Special Literary Blocks ── */
     .chapter-prose blockquote {
-      margin: 2em 0;
-      padding: 1.2em 1.5em;
+      margin: 2.2em 0;
+      padding: 1.25em 1.5em;
       border-left: 3px solid var(--blockquote-border);
       background: var(--blockquote-bg);
-      border-radius: 0 6px 6px 0;
+      border-radius: 0 8px 8px 0;
       font-style: italic;
       color: var(--text);
       transition: border-color 0.8s ease, background 0.8s ease, color 0.8s ease;
@@ -620,9 +893,81 @@
 
     .chapter-prose blockquote p {
       text-indent: 0;
-      margin-bottom: 0.5em;
+      margin-bottom: 0.55em;
     }
     .chapter-prose blockquote p:last-child { margin-bottom: 0; }
+
+    .quote-sigil {
+      font-family: 'Syne', sans-serif;
+      font-style: normal;
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      color: var(--accent);
+      margin-bottom: 0.85em;
+      opacity: 0.9;
+    }
+
+    .chapter-prose blockquote.recap-quote {
+      margin: 2.6em 0;
+      padding: 1.45em 1.65em;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      background: var(--accent-soft);
+      font-style: normal;
+    }
+    .chapter-prose blockquote.recap-quote .quote-sigil {
+      text-align: center;
+      margin-bottom: 1em;
+    }
+
+    .chapter-prose aside.daayan-pov {
+      margin: 2.8em 0;
+      padding: 1.75em 1.75em 1.5em;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: linear-gradient(180deg, var(--blockquote-bg), var(--accent-soft));
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+    }
+    .daayan-pov-header {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-align: center;
+      color: var(--accent);
+      margin-bottom: 1.4em;
+      padding-bottom: 0.85em;
+      border-bottom: 1px solid var(--border);
+    }
+    .chapter-prose aside.daayan-pov p {
+      text-indent: 0;
+      font-style: italic;
+      margin-bottom: 1.05em;
+    }
+    .chapter-prose aside.daayan-pov p:last-child {
+      margin-bottom: 0;
+    }
+
+    .chapter-prose blockquote.closing-couplet {
+      margin: 3.2em 0 1.5em;
+      padding: 2em 1.5em;
+      border-left: none;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+      border-radius: 0;
+      background: transparent;
+      text-align: center;
+    }
+    .chapter-prose blockquote.closing-couplet .couplet-sig {
+      margin-top: 1.1em;
+      font-style: normal;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
 
     /* ── Hindi text ── */
     .hindi {
@@ -637,14 +982,17 @@
       letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--text-dim);
-      margin: 60px 0 32px;
+      margin: 56px 0 32px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
       text-align: center;
-      transition: color 0.8s ease;
+      scroll-margin-top: 84px;
+      transition: color 0.8s ease, border-color 0.8s ease;
     }
 
     /* ── Character Cards ── */
     .character-card {
-      margin-bottom: 40px;
+      margin-bottom: 32px;
       padding: 28px;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -669,33 +1017,34 @@
       transition: color 0.8s ease;
     }
     .character-desc {
-      font-size: 1rem;
-      line-height: 1.8;
+      font-size: calc(1.02rem * var(--reader-scale, 1));
+      line-height: 1.85;
       color: var(--text);
       transition: color 0.8s ease;
     }
+    .character-desc p {
+      margin-bottom: 0.9em;
+    }
+    .character-desc p:last-child {
+      margin-bottom: 0;
+    }
 
-    /* ── Continue Reading ── */
-    .continue-reading {
-      text-align: center;
-      margin-top: 80px;
-      padding: 40px 0;
-    }
-    .continue-reading p {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.3rem;
-      font-style: italic;
-      color: var(--text-dim);
-      transition: color 0.8s ease;
-    }
-    .continue-reading .coming-soon {
-      font-family: 'Syne', sans-serif;
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
+    /* ── Book End Mark ── */
+    .book-end-mark {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 64px 0 20px;
+      padding: 28px 0;
       color: var(--accent);
-      margin-top: 12px;
-      transition: color 0.8s ease;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    .book-end-mark .end-ornament {
+      opacity: 0.65;
     }
 
     /* ═══════════════════════════════════════════════
@@ -803,11 +1152,29 @@
 
       .top-bar {
         height: 48px;
-        padding: 0 12px;
+        padding: 0 10px;
+      }
+
+      .top-bar-left,
+      .top-bar-right {
+        gap: 6px;
+      }
+
+      .back-link span:not(.arrow),
+      .top-icon-btn span {
+        display: none;
+      }
+      .top-icon-btn {
+        padding: 5px 7px;
       }
 
       .reading-info { display: none; }
+      .font-btn {
+        padding: 4px 6px;
+        font-size: 0.62rem;
+      }
 
+      .toggle-wrapper { gap: 7px; }
       .toggle-label { font-size: 0.6rem; }
       .toggle-label .icon { display: none; }
 
@@ -827,7 +1194,15 @@
         padding: 24px 18px 100px;
       }
 
-      .chapter-prose { font-size: 1.05rem; line-height: 1.85; }
+      .section-text,
+      .chapter-prose {
+        font-size: calc(1.05rem * var(--reader-scale, 1));
+        line-height: 1.85;
+      }
+
+      .chapter-prose aside.daayan-pov {
+        padding: 1.35em 1.2em;
+      }
 
       .chapter-prose .first-para::first-letter {
         font-size: 2.8em;
@@ -867,10 +1242,20 @@
        TOP BAR
        ══════════════════════════════════════════════ -->
   <nav class="top-bar" role="navigation" aria-label="Book navigation">
-    <a href="index.html" class="back-link" id="back-link">
-      <span class="arrow">←</span>
-      <span>Portfolio</span>
-    </a>
+    <div class="top-bar-left">
+      <a href="index.html" class="back-link" id="back-link" title="Back to Portfolio">
+        <span class="arrow">←</span>
+        <span>Portfolio</span>
+      </a>
+      <button type="button" class="top-icon-btn" id="drawer-toggle" aria-expanded="false" aria-controls="chapter-drawer" aria-label="Open chapter index">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <line x1="2" y1="4" x2="14" y2="4"></line>
+          <line x1="2" y1="8" x2="14" y2="8"></line>
+          <line x1="2" y1="12" x2="10" y2="12"></line>
+        </svg>
+        <span>Chapters</span>
+      </button>
+    </div>
 
     <div class="toggle-wrapper">
       <span class="toggle-label active" id="label-myth" data-version="myth">
@@ -882,10 +1267,31 @@
       </span>
     </div>
 
-    <div class="reading-info" id="reading-info">
-      <span id="reading-percent">0%</span> read
+    <div class="top-bar-right">
+      <div class="font-controls" role="group" aria-label="Text size">
+        <button type="button" class="font-btn" id="font-dec" aria-label="Decrease text size" title="Decrease text size">A-</button>
+        <button type="button" class="font-btn" id="font-inc" aria-label="Increase text size" title="Increase text size">A+</button>
+      </div>
+      <div class="reading-info" id="reading-info">
+        <span id="reading-percent">0%</span> read
+      </div>
     </div>
   </nav>
+
+  <!-- ══════════════════════════════════════════════
+       CHAPTER SELECTOR DRAWER
+       ══════════════════════════════════════════════ -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="chapter-drawer" id="chapter-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-title" id="drawer-title">Contents</div>
+        <div class="drawer-edition" id="drawer-edition">Myth Version</div>
+      </div>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Close chapters">×</button>
+    </div>
+    <nav class="drawer-list" id="drawer-list" aria-label="Book table of contents"></nav>
+  </aside>
 
   <!-- ══════════════════════════════════════════════
        CHAPTER NAV (SIDE)
@@ -907,12 +1313,18 @@
 
       <div class="cover-author" id="cover-author">A Novel by DeVenLucaz</div>
       <div class="cover-version-hint" id="cover-version-hint">Currently Reading: Myth Version</div>
+      <div class="cover-meta" id="cover-meta">Complete Dual Edition &nbsp;·&nbsp; Both Full Books</div>
+      <div>
+        <button type="button" class="resume-pill" id="resume-pill" hidden>
+          Continue Reading →
+        </button>
+      </div>
     </div>
 
-    <div class="scroll-hint" id="scroll-hint">
+    <button type="button" class="scroll-hint" id="scroll-hint" aria-label="Begin reading">
       <span>Begin Reading</span>
       <div class="scroll-arrow"></div>
-    </div>
+    </button>
   </header>
 
   <!-- ══════════════════════════════════════════════
@@ -921,108 +1333,830 @@
   <main id="myth-content" class="book-content">
 
     <!-- ── About This Book ── -->
-    <section class="book-section" id="myth-about">
+    <section class="book-section" id="myth-about" data-toc-label="About This Book">
       <div class="section-label">About This Book</div>
       <div class="section-text">
         <p>He woke up in a garden that should not exist.</p>
-        <p>Five doors. Five worlds. Each one shaped like someone he thought he knew — a mother, a lover, a stranger, a god, a self he never chose to become. Behind every door, a woman waits. Not a woman in the ordinary sense. Something older. Something that wears the shape of a woman the way water wears the shape of whatever holds it.</p>
-        <p>This is the myth version of the story — where the boundaries between dream and waking have dissolved entirely, and the protagonist must navigate a garden of impossible architecture, each path leading deeper into the mythology of desire, guilt, and transformation.</p>
-        <p>The Hindi word <em class="hindi">दायन</em> means witch, but not the kind that Western fairy tales give you. A daayan is a spirit of unfinished longing. She does not haunt because she is evil. She haunts because something was never completed — a love, a life, a sentence left mid-word. <em class="hindi">बंधन</em> means binding, bondage, the ties that hold a soul in place.</p>
-        <p>This novel is about the space between being bound and choosing to stay.</p>
+        <p>Five doors. Five worlds. Each one shaped like someone he thought he knew. The mist was silver at the edges and warm at the centre, and it smelled like a memory he had not finished making yet. He did not remember arriving. He told himself this was her doing.</p>
+        <p>He was wrong.</p>
+        <p>DAAYAN: बंधन is a novel about obsession and mythology and the worlds we build around people who never asked to live in them. It follows Pruthvi through five dreamworld zones — a misty garden, a corridor of mirrors, a flooded basement, an impossible dinner table, a golden gate — each one revealing more of a truth he has spent years refusing to see.</p>
+        <p>Daayan is five years older and a thousand years wiser, and she has been standing in the middle of his architecture since the beginning, tired, waiting, looking for a door he never built.</p>
+        <p>Read carefully. The second time you read this book, every sentence will mean something different.</p>
       </div>
     </section>
 
     <div class="section-divider"><span class="dot"></span></div>
 
-    <!-- ── Characters ── -->
-    <section class="book-section" id="myth-characters">
-      <div class="section-label">Characters</div>
-
+    <!-- ── The People of This Story ── -->
+    <section class="book-section" id="myth-characters" data-toc-label="The People of This Story">
+      <div class="section-label">The People of This Story</div>
       <div class="character-card">
-        <div class="character-name">PRUTHVI</div>
+        <div class="character-name">Pruthvi</div>
         <div class="character-name-hindi hindi">पृथ्वी</div>
         <div class="character-desc">
-          A man who wakes in a garden he cannot explain. He carries no memory of how he arrived, only the certainty that he has been here before. In the Myth version, Pruthvi is not entirely human — he is something between a pilgrim and a question mark, moving through spaces that reshape themselves around his fears. The garden responds to him. The doors know his name. He is not the hero of this story. He is its territory.
+          <p>He is in his late twenties. Dark jeans. Dark shirt. Clean-shaven in the way that means he is trying to look like he is not trying. His eyes are tired in a specific way — not from sleeplessness, but from spending too long watching someone who was not watching back.</p>
+          <p>He is brilliant and he knows it, which is part of the problem. He carries a ring in his pocket — given to him once, kept as proof. He narrates this book in the first person. Every word of his narration is true as he believes it. Very little of it is accurate.</p>
         </div>
       </div>
-
       <div class="character-card">
-        <div class="character-name">DAAYAN</div>
+        <div class="character-name">Daayan</div>
         <div class="character-name-hindi hindi">दायन</div>
         <div class="character-desc">
-          She has many faces and none of them are lies. In this version, the Daayan is not one woman but a presence that fractures across five doors — mother, lover, destroyer, creator, mirror. She speaks in riddles not because she is cryptic but because truth, at certain depths, becomes non-linear. She has been waiting in this garden longer than the garden has existed. She is the garden.
+          <p>She is five years older. Dark saree — always the same dark saree. Gold eyes. A red bindi. Bare feet. Bangles that sound like punctuation — they ring when she moves and are silent when she wants to disappear.</p>
+          <p>She is not supernatural. The dreamworld has made her supernatural — has taken her particular way of moving through life and blown it into mythology — but the woman herself is simply a woman who lives at a specific angle to the world.</p>
+          <p>She is not the villain of this story. She has read the villain version of herself and she finds it sad. Like someone built a haunted house out of the fact that she simply existed near them.</p>
         </div>
       </div>
     </section>
 
     <div class="section-divider"><span class="dot"></span></div>
 
-    <!-- ── Author's Note ── -->
-    <section class="book-section" id="myth-note">
-      <div class="section-label">Author's Note</div>
-      <div class="section-text">
-        <p>I did not set out to write two versions of the same story. The novel began as one thing — a surrealist fable about a man in a garden — and somewhere during the third rewrite, it fractured. Not broke. Fractured, the way light fractures through a prism: same source, different spectrums.</p>
-        <p>The Myth version is the dream. It is what happens when you stop asking "is this real?" and start asking "what does this mean?" Every garden, every door, every woman behind every door — they are all metaphors, but they are also all <em>real</em> within the logic of the text. This version does not care about realism. It cares about emotional precision.</p>
-        <p>Read whichever version calls to you. They are the same story. They are not the same story at all.</p>
+    <!-- ── A Note From The Author ── -->
+    <section class="book-section" id="myth-note" data-toc-label="A Note From The Author">
+      <div class="section-label">A Note From The Author</div>
+      <div class="section-text author-note">
+        <p>I started writing this story because I needed to understand something and I could not understand it as myself.</p>
+        <p>There is a specific kind of certainty that feels like love. The certainty that someone is yours in some irreducible way. That you have left a mark on them that time cannot fully clear.</p>
+        <p>This story is true. The names are not. The feelings are exact.</p>
+        <p>If you recognise yourself in Pruthvi, that is not a coincidence.</p>
+        <p>If you recognise yourself in Daayan, I am sorry that someone built a world around you without asking if you wanted to live in it.</p>
+        <p>Read to the end. The last pages are for the reader who has finished, not the one who has just begun.</p>
+        <p class="note-signature">— DeVenLucaz</p>
       </div>
     </section>
 
     <div class="section-divider"><span class="dot"></span></div>
 
     <!-- ── PROLOGUE ── -->
-    <section class="book-section" id="myth-prologue">
-      <h2 class="chapter-heading" data-chapter="prologue">Prologue</h2>
+    <section class="book-section" id="myth-prologue" data-toc-label="Prologue" data-toc-sub="बीज (The Seed)">
+      <h2 class="chapter-heading">PROLOGUE</h2>
       <div class="chapter-subtitle hindi">बीज</div>
-      <div class="chapter-english-subtitle">The Seed</div>
-
+      <div class="chapter-english-subtitle">(The Seed)</div>
       <div class="chapter-prose">
         <p class="first-para">I did not arrive here.</p>
-
         <p>This is the first thing I can tell you with any certainty: I did not arrive at this garden the way people arrive at places. There was no journey. There was no door I chose to open. One moment there was the ordinary dark behind my eyes, and then there was this — silver mist at knee height, grass so cold it felt like intention, and a sky that had too many stars to be accidental.</p>
-
         <p>I was lying on my back. I remember that.</p>
-
         <p>The mist moved the way water moves when something large has just disturbed it — settling slowly, as though whatever had been displaced was still deciding where to rest.</p>
-
-        <p>The garden was vast. Not vast in the way fields are vast, where you can see the edge if you squint. Vast in the way that certain silences are vast — you know there is more of it than you can perceive, and the parts you cannot perceive are watching you perceive the parts you can.</p>
-
-        <p>I sat up. The mist parted around my waist like a curtain being drawn by invisible hands. My clothes were not mine. Or rather — they were mine, but from a version of myself I did not remember being. Linen. Off-white. The kind of fabric that suggests a decision was made on your behalf, and the decision was <em>simplicity</em>.</p>
-
-        <p>Five paths. That was the next thing I noticed. Five paths radiating outward from where I sat, each one made of a different material — one of crushed silver stone, one of dark wet earth, one of wooden planks that smelled of rain, one of something that looked like solidified moonlight, and one that was just… absence. A gap in the grass. A suggestion of direction.</p>
-
-        <p>At the end of each path, barely visible through the mist, a door. Five doors. Each a different color, a different shape, standing alone in the garden with no walls on either side, no buildings behind them. Just doors. Frames and hinges and the promise of elsewhere.</p>
-
-        <p>I should have been afraid. I understand this now — retrospectively, with the kind of clarity that only comes after you have walked through all five and come back to the center changed in ways you cannot undo. I should have felt the animal panic of displacement, the vertigo of waking in a place that does not match any coordinate your body knows.</p>
-
-        <p>But I felt none of that. What I felt was recognition. Not the sharp recognition of "I have been here before," but the slow, subterranean recognition of a dream remembering itself. As though this garden had always existed somewhere in the architecture of my sleep, and I had simply, finally, fallen deep enough to reach it.</p>
-
-        <p>The stars above me were not stars. I understood this slowly. They were too bright, too deliberate in their arrangement. Constellations that formed not animals or mythological figures but <em>words</em> — Hindi words, Devanagari script written in light across a sky that was more concept than atmosphere. I could not read them. The letters were familiar but the language they spoke was older than the script that carried them.</p>
-
-        <p>A wind came. Not from any direction — from the ground up, as though the earth itself was exhaling. It carried a sound. Not music, not voice. Something between the two. A frequency that my ears received as melody but my chest received as pressure. A hum. A name being spoken by something that did not have a mouth.</p>
-
-        <p>I stood. The mist rearranged itself around my ankles, forming patterns I would later recognize as maps — maps of the five worlds behind the five doors, drawn in vapor and erased by the next breath of that upward wind.</p>
-
-        <p>I did not choose a door. Not that first time. That first time, I stood in the center and let the garden look at me, the way you let a strange animal approach you — motionless, unbreathing, aware that the wrong movement would end something before it began.</p>
-
-        <blockquote>
-          <p>The garden breathed.</p>
-          <p>The doors waited.</p>
-          <p>And somewhere behind the farthest one — the one made of absence, the one that was less a door than a wound in the air — something that was not a woman and not a goddess and not a memory but all three at once…</p>
-          <p>She opened her eyes.</p>
+        <p>There were five doors. I could not see them yet — the mist was too thick — but I knew they were there the way you know certain things in dreams: not because you have seen them, but because the knowing arrived with you.</p>
+        <p>I sat up. My head was lighter than I could remember it being in months. Somewhere in the middle distance a voice was singing — a woman&#x27;s voice, low and unhurried, the feeling of a song rather than the song itself. It stopped the moment I noticed it.</p>
+        <p>I should have been afraid. I was not afraid. I was the opposite of afraid.</p>
+        <p>I should have been more suspicious of that feeling.</p>
+        <p>I got to my feet. The mist swirled around my knees. A diya was burning somewhere to my left — I could smell it before I could see it, that particular warmth of oil and wick that is older than memory.</p>
+        <p>The garden began where the mist thinned. Stone walls and old vines and a swing hanging from a tree so dark it seemed made of the night itself. A red cloth on the swing, moving gently in the absence of wind.</p>
+        <p>And five doors, just as I had known.</p>
+        <p>I thought: she brought me here. I thought this with complete confidence.</p>
+        <p>I was wrong about almost everything, but I was most wrong about this.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>The seed does not know it is a garden yet.</p>
+          <p>It only knows it is in the dark, and the dark is familiar, and it has been here before.</p>
         </blockquote>
-
-        <p>That was the beginning. Or rather — that was where I began to notice that something had begun long before I woke up in the mist with stars writing unreadable scripture above me and five paths asking five different versions of the same question:</p>
-
-        <p><em>Which version of the truth can you survive?</em></p>
       </div>
     </section>
 
     <div class="section-divider"><span class="dot"></span></div>
 
-    <!-- ── Continue ── -->
-    <div class="continue-reading">
-      <p>Continue reading…</p>
-      <div class="coming-soon">Full novel coming soon</div>
+    <!-- ── CHAPTER ONE ── -->
+    <section class="book-section" id="myth-chapter-one" data-toc-label="Chapter One" data-toc-sub="देहलीज़ (The Threshold)">
+      <h2 class="chapter-heading">CHAPTER ONE</h2>
+      <div class="chapter-subtitle hindi">देहलीज़</div>
+      <div class="chapter-english-subtitle">(The Threshold)</div>
+      <div class="chapter-prose">
+        <h3 class="sub-section-heading" id="myth-s-1-1" data-sub-label="1.1 — The Garden That Should Not Exist">1.1 — The Garden That Should Not Exist</h3>
+        <p class="first-para">The garden did not follow the rules of gardens.</p>
+        <p>I recognised this immediately but filed it under the general strangeness of the situation. This was a habit of mine — recognising that something was wrong and then organising the wrongness into a category labelled later, to be retrieved at a more convenient time.</p>
+        <p>The paths looped. I noticed this after perhaps ten minutes of walking. I had walked in what I was certain was a straight line toward the nearest wall, and arrived back at the diya. The flame had not moved. The oil had not diminished.</p>
+        <p>I tried again. I chose the path to the right. I walked. I counted my steps. I got to forty-seven before the counting felt absurd, and when I stopped I was back at the diya.</p>
+        <p>The third time I did not choose a direction. I simply walked, letting my feet decide. I arrived back at the diya in what felt like four steps.</p>
+        <p>I sat down on the flat stone nearest the diya and looked at the garden properly.</p>
+        <p>It was beautiful — the first honest thought I had about it. Not beautiful in a comfortable way. Beautiful in the way certain things are beautiful precisely because they are not for you.</p>
+        <p>It smelled like something I had forgotten on purpose.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>A garden that brings you back to its centre no matter where you walk</p>
+          <p>is not a garden. It is a decision made by someone else, dressed up in grass.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-1-2" data-sub-label="1.2 — The Swing">1.2 — The Swing</h3>
+        <p>The swing was significant. I knew this the way you know certain objects are significant in dreams — not because they have done anything yet, but because they are carrying weight they have not yet been asked to put down.</p>
+        <p>The swing moved. I had been watching it since I sat down by the diya and it had been still — there was no wind — and then, with no preliminary and no creak of rope to announce it, the swing moved.</p>
+        <p>A slow, unhurried arc. Forward and back. As though someone had just gotten off it.</p>
+        <p>I crossed to the swing faster than I had meant to. I put my hand on the rope. It was warm — the specific temperature of something that has been held by a person recently.</p>
+        <p>She likes swings. This was a thing I knew about her — she had mentioned it once, in the way she mentioned things she considered small, the specific peace of sitting on something that was also moving, the way motion and stillness could coexist in that particular way and in almost no other.</p>
+        <p>I had filed this under things about her. The drawer was full. It had been full for a while.</p>
+        <p>From somewhere in the garden, the singing began again. Closer this time.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>He sat in the seat she had just left and called it closeness.</p>
+          <p>The warmth was already gone from the rope. He held it anyway.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-1-3" data-sub-label="1.3 — The Diya">1.3 — The Diya</h3>
+        <p>I went back to the diya because I had been thinking about the fact that it was still burning.</p>
+        <p>Oil lamps go out. This is the fundamental truth of oil lamps. The diya I was looking at had been burning since before I arrived and showed no sign of diminishing. The oil in its small clay bowl was exactly as present as when I first saw it. The flame was exactly the same height.</p>
+        <p>I crouched beside it. In its light, I saw the path — cut into the grass in a line that began at the base of the diya and ran east, toward the stone wall at the garden&#x27;s edge.</p>
+        <p>The flame leaned east. The path ran east.</p>
+        <p>I thought: she lit this for me. I thought this with the certainty of someone who has already decided what they want the evidence to mean and is now working backward from the conclusion.</p>
+        <p>I stood up. I went east, along the path.</p>
+        <p>Behind me, the diya continued burning. It would still be burning when I came back. It was burning regardless of whether I came back — for its own reasons, in its own direction.</p>
+        <p>The flame did not lean toward me. The flame leaned east. I happened to be standing to the east.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>He looked at the light and decided it was meant for him.</p>
+          <p>All fires lean away from the cold. He was standing in the cold, so he called it warmth.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-1-4" data-sub-label="1.4 — The Riddle on the Wall">1.4 — The Riddle on the Wall</h3>
+        <p>The stone wall had writing on it. Hindi script, carved deep and filled with gold — not painted, filled, as though molten gold had been poured into letters that had been waiting for it.</p>
+        <p>The inscription read:</p>
+        <p>Teen cheezein hain is baag mein jo dikhti hain par hain nahin.</p>
+        <p>Pehli — woh dastan jo tune khud apne aap ko sunayi.</p>
+        <p>Doosri — woh wajah jo tune uski wapsi ke peeche dhundhi.</p>
+        <p>Teesri —</p>
+        <p>The third line was empty. Not damaged. Not worn away. Empty — the space was there, the indentation was there, but whatever had been carved into it had been removed with such precision that even the depth of the cut remained.</p>
+        <p>Three things in this garden that can be seen but do not exist.</p>
+        <p>The first: the story you told yourself.</p>
+        <p>The second: the reason you looked for behind her returning.</p>
+        <p>The third: blank.</p>
+        <p>I read the inscription four times. The fourth time I understood the first two.</p>
+        <p>The third thing — I stood at the wall for a long time, looking at the blank space where the third line should have been.</p>
+        <p>I did not know what the third thing was. I know now. But this is the beginning of the book, not the end.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>The riddle had three parts. He understood two of them immediately.</p>
+          <p>The third was standing right behind him, reading over his shoulder.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-1-5" data-sub-label="1.5 — The White Flower">1.5 — The White Flower</h3>
+        <p>It was lying on the stone path just past the wall. A single white flower, already picked — no stem attached to earth, no roots, no indication of where it had come from.</p>
+        <p>Three options presented themselves. I could hold it — the gesture of someone claiming something. I could smell it — looking for information the object carried. Or I could set it back down and keep walking.</p>
+        <p>I stood over it and thought about what each choice said about me.</p>
+        <p>I made my choice. I picked it up. The flower was cold in my hands — kept out of warmth deliberately. It had nothing to tell me by smell, so I did not try to make it tell me something.</p>
+        <p>I set it down.</p>
+        <p>I kept walking.</p>
+        <p>Behind me, I heard something — not a sound exactly, more the absence of a sound I had expected. Like something settling. Like a breath released.</p>
+        <p>Later, I would understand what each choice with the flower was worth. Later is the currency this garden runs on.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>The flower had no instructions. He gave it some anyway.</p>
+          <p>He set it down and called it wisdom. The garden noted what he chose.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-1-6" data-sub-label="1.6 — The Gate">1.6 — The Gate</h3>
+        <p>She was standing at the gate.</p>
+        <p>Not standing the way people stand when they are waiting. Standing the way people stand when they have been in a place long enough that the place has organised itself around their presence.</p>
+        <p>The gate was iron — old iron, the kind that has been through enough weather that the rust and the metal have become indistinguishable. Not locked. The latch was up. The gate was slightly open.</p>
+        <p>She was facing away from me. Dark purple saree. Her hair in a high ponytail — very still. Everything about her was very still.</p>
+        <p>Then she spoke. She spoke to the gate, or to the mist beyond it, without turning.</p>
+        <p>&quot;Aagaye aakhir.&quot;</p>
+        <p>You came, finally.</p>
+        <p>Not surprised. Not warm. Not cold either — delivered the way you say something you have been saying for years, so many times that the emotion of the original saying has been used up.</p>
+        <p>She turned. Gold eyes. Red bindi. Bare feet on cold stone. Bangles that rang once with the motion of turning and then were silent.</p>
+        <p>&quot;Bhool gaye kya,&quot; she said. Did you forget.</p>
+        <p>Not a question. An observation from someone who already knows the answer.</p>
+        <p>&quot;No,&quot; I said. &quot;I didn&#x27;t forget.&quot;</p>
+        <p>&quot;Mera bharosa karo,&quot; she said. Trust me.</p>
+        <p>&quot;Always,&quot; I said, and I meant it completely, and she heard me say it and looked back at the mist — and I had the specific feeling of having answered a question that was not the question she was asking.</p>
+        <p>She began walking. I followed. Of course I followed.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>She said: trust me. He said: always.</p>
+          <p>She was asking if he trusted himself. He had not heard that part.</p>
+        </blockquote>
+        <blockquote class="recap-quote">
+          <div class="quote-sigil" aria-hidden="true">✦ &nbsp; ✦ &nbsp; ✦</div>
+          <p>A garden where every path returns to the same flame.</p>
+          <p>A swing still warm from someone who just left.</p>
+          <p>An inscription with one line missing — the third thing, unnameable.</p>
+          <p>A woman at a gate that was never locked.</p>
+          <p>This is how it begins — not with arrival, but with the certainty that you were expected.</p>
+        </blockquote>
+        <aside class="daayan-pov">
+          <div class="daayan-pov-header">~ ~ ~ DAAYAN ~ ~ ~</div>
+          <p>She had been in the garden before he arrived.</p>
+          <p>The garden was his, though she had not told him this yet. She could feel the architecture of it — the paths that returned to the diya, the mist that thickened where truth threatened to become visible.</p>
+          <p>She was tired. Not dramatically. Quietly tired, in the way of someone who has been standing in someone else&#x27;s painting long enough to wonder if they are the painting or the painter.</p>
+          <p>She had not brought him here.</p>
+          <p>She wanted to say this. She wanted to turn when he arrived and say: I did not build this. I did not invite you. This world you are walking through is the inside of your own certainty about me.</p>
+          <p>She said instead: aagaye aakhir. Because she had been here a long time, and at least that part was true.</p>
+          <p>She said: trust me. She meant: trust yourself, just once, enough to ask the question you keep not asking.</p>
+          <p>He said: always.</p>
+          <p>These were not the same thing.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="section-divider"><span class="dot"></span></div>
+
+    <!-- ── CHAPTER TWO ── -->
+    <section class="book-section" id="myth-chapter-two" data-toc-label="Chapter Two" data-toc-sub="आईना (The Mirror)">
+      <h2 class="chapter-heading">CHAPTER TWO</h2>
+      <div class="chapter-subtitle hindi">आईना</div>
+      <div class="chapter-english-subtitle">(The Mirror)</div>
+      <div class="chapter-prose">
+        <h3 class="sub-section-heading" id="myth-s-2-1" data-sub-label="2.1 — The Library of Him">2.1 — The Library of Him</h3>
+        <p class="first-para">The second door opened onto a library.</p>
+        <p>Not a library someone else had built — a library constructed from my own material. The books on the shelves were not books I had read. They were memories arranged to resemble books. Each spine carried a date rather than a title.</p>
+        <p>The shelves ran floor to ceiling, and the ceiling was higher than ceilings are permitted to be. The light was deep purple — the purple of very late evening in winter, the colour that light turns when it has almost given up but has not quite.</p>
+        <p>Between each shelf there was a gilt-framed mirror, and in each mirror the library reflected back at a slight angle — not wrong enough to be alarming, just wrong enough to notice.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>A library of his own making, with mirrors at every interval.</p>
+          <p>He walked through it looking for her. She was in every reflection. So was he.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-2-2" data-sub-label="2.2 — The Phone">2.2 — The Phone</h3>
+        <p>The screen showed a conversation. Her messages were there. His were not.</p>
+        <p>This is the specific horror of looking at a conversation with one side removed: you understand immediately that the side you cannot see was the problem.</p>
+        <p>Okay. I see. You&#x27;ve said this before. I&#x27;m not doing this right now. I said I&#x27;m not doing this. I need some space. Please.</p>
+        <p>These were her messages. I had deleted his. Not out of guilt, I had told myself — out of tidiness.</p>
+        <p>On the back of the phone, a note in her handwriting:</p>
+        <p>&quot;Jo bujhta nahi... woh pyaar hai ya adat?&quot;</p>
+        <p>What does not go out — is it love or is it habit?</p>
+        <p>The third time I read it, I understood: she was not asking about my feelings for her. She was asking me to examine whether the thing that had not gone out was a living thing or a trained behaviour. Whether I loved her or had simply learned to reach for her so many times that the reaching had become automatic.</p>
+        <p>I put the phone in my pocket. I did not have an answer.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>He found the conversation. One side only, because he had removed the other.</p>
+          <p>He already knew what he had said. He just could not read it in her face anymore.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-2-3" data-sub-label="2.3 — The Reflection That Moved">2.3 — The Reflection That Moved</h3>
+        <p>The mirror at the end of the corridor had a problem.</p>
+        <p>It was showing me correctly — but about half a second ahead of where I actually was. Not behind. Ahead. The reflection had already made the movement I was about to make.</p>
+        <p>She was standing at the entrance to the corridor. Not the way she had been at the gate. Here she was a visitor — standing with the posture of someone who knows they are in a room made of another person&#x27;s material and is being careful about what they touch.</p>
+        <p>&quot;Your reflection has been having a much more honest time of it than you have,&quot; she said.</p>
+        <p>Seven versions of this conversation happened in the mirrors around us, each slightly offset.</p>
+        <p>&quot;In every mirror in this room,&quot; she said, &quot;you are a different person. All of them are you.&quot; She paused. &quot;You have spent a great deal of time being very certain about which one is the real one.&quot;</p>
+        <p>In the furthest mirror — the smallest one — she was already facing the door.</p>
+        <p>&quot;Which one do you prefer?&quot; I asked.</p>
+        <p>She looked at the mirror where she was facing the door. &quot;The one where I can see the exit,&quot; she said. Not unkindly. Just accurately.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>The reflection knew before he did. The reflection was not kinder — only faster.</p>
+          <p>She stood in a room of seven versions of him and looked for the one with a door.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-2-4" data-sub-label="2.4 — The Book With No Title">2.4 — The Book With No Title</h3>
+        <p>One book on the shelves had no date, no title, no marking of any kind. It sat between two dated volumes like a gap filled with something that refused to be named.</p>
+        <p>I opened it. The pages were damaged in the sense that something had been removed carefully — not torn, not burned, but excised. I could see the impressions of sentences. Long sentences. The kind people write when trying to explain themselves to someone who is not asking for an explanation.</p>
+        <p>&quot;That one is from before,&quot; she said from behind me.</p>
+        <p>&quot;Before what?&quot;</p>
+        <p>&quot;Before you decided what story you were telling about it.&quot;</p>
+        <p>&quot;What kind of story was it?&quot; I asked.</p>
+        <p>She was quiet for a moment. Then: &quot;The kind where one person is very loud and very present and the other person is trying to figure out whether the loudness means anything or whether it is simply what loudness does.&quot;</p>
+        <p>She turned and walked back toward the corridor of mirrors.</p>
+        <p>I closed the book. I put it back. It sat on the shelf, still proud of its neighbours, still uninscribed — still carrying the shape of something that had been said very thoroughly and then removed.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>The book with no title was the one he had written most carefully.</p>
+          <p>He had removed the words. The shape of the sentences stayed. It always stays.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-2-5" data-sub-label="2.5 — The Willpower Mirror">2.5 — The Willpower Mirror</h3>
+        <p>At the end of the longest corridor there was a mirror unlike the others. Plain iron framing. Darker glass. It showed — instead of the room reflected — a single fixed scene.</p>
+        <p>In the mirror: she was standing at a door. Her back to me. Her hand on the door handle. To her right, barely in frame, the shape of a hand — my hand — reaching out. Not grabbing. Just extended. Just there.</p>
+        <p>She had not turned. She was in the process of leaving, or had always been in the process of leaving.</p>
+        <p>I stood in front of it for a long time.</p>
+        <p>This is the thing about certain truths: they are not new information. You have had the information for a long time, arranged around you like furniture — present, functional, navigated around daily.</p>
+        <p>I looked at the hand in the mirror — the particular quality of the reaching. Hopeful, yes, but also certain. The hand of someone who expected to be taken.</p>
+        <p>I looked at her in the mirror. At the set of her shoulders. At the hand on the door handle. She was not angry. She was not dramatic. She was simply leaving, with the specific tiredness of someone who has been trying to leave for a long time.</p>
+        <p>I did not look away. This was the most honest thing I did in the library.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>The mirror showed her leaving and his hand extended behind her.</p>
+          <p>He looked at it until he understood: the hand was not making her stay. It was reaching into empty space.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-2-6" data-sub-label="2.6 — What The Mirror Actually Showed">2.6 — What The Mirror Actually Showed</h3>
+        <p>She found me still standing at the dark mirror.</p>
+        <p>&quot;You watched it,&quot; she said.</p>
+        <p>&quot;Yes.&quot;</p>
+        <p>&quot;Most people look away.&quot;</p>
+        <p>&quot;I know. I&#x27;ve been looking away for a long time. I&#x27;m tired of not seeing things.&quot;</p>
+        <p>&quot;What do you see?&quot; she asked.</p>
+        <p>I told her everything — the hand and the reaching and the quality of the certainty in it. The tiredness in her shoulders. The door handle. All of it.</p>
+        <p>She listened. She did not interrupt. When I finished she looked at the mirror once more, then at me.</p>
+        <p>&quot;Raat ko achi neend aaye?&quot; she said. Did you sleep well at night.</p>
+        <p>&quot;No,&quot; I said. &quot;Not for a long time.&quot;</p>
+        <p>&quot;Hm.&quot; She paused. &quot;Main nahi layi tujhe yahan. Tu khud aaya.&quot;</p>
+        <p>I did not bring you here. You came yourself.</p>
+        <p>It landed in my chest with the feeling of something true that you are not ready to do anything about yet.</p>
+        <p>&quot;I know,&quot; I said. I did not know. But I was beginning to.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>She asked if he slept well. It was the kindest thing she knew how to say to someone she had outgrown.</p>
+          <p>He said no. For once, the answer fit the question.</p>
+        </blockquote>
+        <blockquote class="recap-quote">
+          <div class="quote-sigil" aria-hidden="true">✦ &nbsp; ✦ &nbsp; ✦</div>
+          <p>A library built from his memories, shelved in her order.</p>
+          <p>A phone with one side of the conversation missing — the side he removed.</p>
+          <p>Seven versions of him in seven mirrors, and she looked for the one with a door.</p>
+          <p>A mirror that showed the truth he had arranged his whole life not to see.</p>
+          <p>He looked at it anyway. He stayed until it went dark.</p>
+        </blockquote>
+        <aside class="daayan-pov">
+          <div class="daayan-pov-header">~ ~ ~ DAAYAN ~ ~ ~</div>
+          <p>She had been in the library longer than he knew.</p>
+          <p>The books were his but the organisation was hers, in the way that people we love end up arranging parts of themselves inside us without our full consent. She had not meant to become a library.</p>
+          <p>The phone was the thing that made her tired most specifically. She had said please. She did not say please often. She had said it to him in the specific register of someone not asking for a favour but for recognition — please, see what this is doing.</p>
+          <p>He had kept sending messages anyway. Not angry ones. That was the difficult part. They were earnest messages. Careful messages. Messages that explained themselves at length, meant everything they said, and would not stop.</p>
+          <p>She had been walking through this world for long enough that she had begun to know where the walls were.</p>
+          <p>She was very tired of the walls.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="section-divider"><span class="dot"></span></div>
+
+    <!-- ── CHAPTER TWO AND A HALF ── -->
+    <section class="book-section" id="myth-chapter-two-and-a-half" data-toc-label="Chapter 2.5" data-toc-sub="ओढ़नी (The Blanket)">
+      <h2 class="chapter-heading">CHAPTER TWO AND A HALF</h2>
+      <div class="chapter-subtitle hindi">ओढ़नी</div>
+      <div class="chapter-english-subtitle">(The Blanket)</div>
+      <div class="chapter-prose">
+        <p class="first-para">This is not a zone. There are no doors here, no riddles, no mirrors with independent opinions. This is a memory — the warmest one, the one that explains more about what came before and after than anything in the five zones.</p>
+        <p>I am setting it down here, between the library and the dinner table, because this is where it belongs.</p>
+        <h3 class="sub-section-heading" id="myth-s-2-5-1" data-sub-label="2.5.1 — That Night">2.5.1 — That Night</h3>
+        <p>Whenever she ran out of things to say, she asked: ab kya. What now.</p>
+        <p>She could not tolerate the silence that came after a conversation had exhausted itself. Not because she was afraid of silence — but the specific silence of two people who had been talking and had stopped was, to her, a kind of ending she preferred not to let arrive.</p>
+        <p>So she said: ab kya. What now. And this was my invitation.</p>
+        <p>I always had something. I said: close your eyes.</p>
+        <p>This is the story I told her. Not once. Many times. Same opening every time: close your eyes and think it&#x27;s cold weather.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>She asked: what now. He always had an answer.</p>
+          <p>The answer was always a door into a smaller, warmer world.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-2-5-2" data-sub-label="2.5.2 — The Lawn">2.5.2 — The Lawn</h3>
+        <p>Cold weather. A lawn — short grass that holds the cold the way certain fabrics hold cold, each blade a small conductor of the night&#x27;s temperature.</p>
+        <p>We are lying on our backs. The sky above us is fully starred. Moon at the edge of it, crescent. Our breath is visible — each exhale rising and dissipating, each breath its own small cloud with a lifespan of seconds.</p>
+        <p>We are both shivering. This too I was always specific about: the cold is real in this story. It is not comfortable.</p>
+        <p>She said, at this point every time: &quot;Thand lag rahi hai.&quot; It&#x27;s cold.</p>
+        <p>&quot;Main jaanta hoon,&quot; I always said. I know.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>He always made sure the cold was real in the telling. He thought this was honesty.</p>
+          <p>He was honest about the cold. He was not honest about why the story always ended the same way.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-2-5-3" data-sub-label="2.5.3 — The Blanket">2.5.3 — The Blanket</h3>
+        <p>And then, in the story: one blanket.</p>
+        <p>Someone had left it nearby, folded. Large enough for two people if two people were close enough to each other.</p>
+        <p>The world of the story got smaller here. This was deliberate. I gave it room in the early part — the lawn vast, the sky enormous. And then the blanket arrived and the world closed down to the size of two people on cold grass under a full sky.</p>
+        <p>Hot inside the blanket. Cold everywhere outside. The stars above, still, because the blanket did not change the stars.</p>
+        <p>She knew what I was doing. She always knew what I was doing.</p>
+        <p>She knew every time where the story was going and she listened anyway.</p>
+        <p>She let me make the world very small and warm. She let me be in it with her. She let me be very specific and slow about it.</p>
+        <p>And she waited until the moment I thought I had finally reached the part of the story where she would not stop me.</p>
+        <p>She always stopped me.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>He made the world very small. Two people, one blanket, cold everywhere else.</p>
+          <p>She let him make it small. She stopped him anyway. This is its own kind of tenderness.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-2-5-4" data-sub-label="2.5.4 — Daayan Stops Him">2.5.4 — Daayan Stops Him</h3>
+        <p>She always stopped me here. Not with anger — with a smile that contained a great deal of information, the smile of someone who has understood the mechanism of a magic trick so completely that they cannot un-see it and yet still find the performance charming.</p>
+        <p>&quot;Main jaanti hoon,&quot; she said. I know. Every time. I know, Pruthvi.</p>
+        <p>And then she would open her eyes and look at whatever was above us — and she would not leave.</p>
+        <p>She stopped the story every time. And every time she stopped it, she stayed.</p>
+        <p>I told myself this meant the story was working. I was wrong.</p>
+        <p>She was not staying because the story was working.</p>
+        <p>She was staying because she liked me — when I was not being this specific person. She did not want to leave right after stopping something; it felt like a punishment, and she was not trying to punish me.</p>
+        <p>&quot;Main jaanti thi,&quot; she would say. I always knew.</p>
+        <p>&quot;Main phir bhi sunti rahi.&quot; I kept listening anyway.</p>
+        <p>This, too, is its own kind of tenderness.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>She said: I always knew. She kept listening anyway.</p>
+          <p>He heard this as encouragement. It was her particular form of generosity. He mistook it for permission.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-2-5-5" data-sub-label="2.5.5 — What He Never Said Out Loud">2.5.5 — What He Never Said Out Loud</h3>
+        <p>She always knew. She always stopped it. She never left while I was telling it.</p>
+        <p>I told myself that meant something. I built a case around it.</p>
+        <p>What I did not ask was: what was she staying for?</p>
+        <p>Not for the blanket story. She stayed despite the story. Not because of it.</p>
+        <p>I have been building worlds with words since I was old enough to understand that words could build things. The blanket story was a small world. The dreamworld is a larger one. The architecture is identical.</p>
+        <p>I kept building. She kept looking for the door I forgot to put in.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>He built an entire world on what her staying meant.</p>
+          <p>The dreamworld is just a bigger blanket story. She is looking for the exit he forgot to build.</p>
+        </blockquote>
+        <blockquote class="recap-quote">
+          <div class="quote-sigil" aria-hidden="true">✦ &nbsp; ✦ &nbsp; ✦</div>
+          <p>Cold grass. One blanket. Her voice saying: I know.</p>
+          <p>He made the world small enough to hold her. She stopped him at the threshold every time.</p>
+          <p>She stayed anyway — not for the story, but despite it.</p>
+          <p>He called it hope. It was her kindness.</p>
+          <p>He built a world on the difference.</p>
+        </blockquote>
+        <aside class="daayan-pov">
+          <div class="daayan-pov-header">~ ~ ~ DAAYAN ~ ~ ~</div>
+          <p>She remembers the blanket story.</p>
+          <p>She has thought about it in the years since and landed, with some difficulty, on: it was the thing he did when he wanted to feel close to her without asking to be close to her.</p>
+          <p>What she has thought about more is what it meant that she kept listening.</p>
+          <p>She liked the story. Not the place it was going — but the part before that. The cold grass and the stars and the breath made visible. She liked being inside his imagination. It was a compelling place to be.</p>
+          <p>She stopped the story every time because the ending he was building was not one she wanted to walk into. But she listened every time because the beginning was genuine.</p>
+          <p>She wishes he had known how to stay in the beginning.</p>
+          <p>She thinks they would have been fine if he had known how to stay in the beginning.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="section-divider"><span class="dot"></span></div>
+
+    <!-- ── CHAPTER THREE ── -->
+    <section class="book-section" id="myth-chapter-three" data-toc-label="Chapter Three" data-toc-sub="नियम (The Rules)">
+      <h2 class="chapter-heading">CHAPTER THREE</h2>
+      <div class="chapter-subtitle hindi">नियम</div>
+      <div class="chapter-english-subtitle">(The Rules)</div>
+      <div class="chapter-prose">
+        <h3 class="sub-section-heading" id="myth-s-3-1" data-sub-label="3.1 — The Table Set For Two">3.1 — The Table Set For Two</h3>
+        <p class="first-para">The third door opened onto a dinner table.</p>
+        <p>Not a room with a dinner table in it. A dinner table that was also all the room there was — as far as I could see in any direction, the table continued. White cloth, gold place settings, candles, flowers. Two chairs: one at this end, one at the other — further away than a dinner table had any right to allow.</p>
+        <p>The chair at the far end was pulled slightly back. Not pushed in. Pulled back at an angle that suggested someone had just stood up, or was about to sit down, or had gotten up to get something from a room that had no elsewhere.</p>
+        <p>The atmosphere was warm in a way that was wrong. Decaying gold — everything warm and gilded and in the first stages of not being that anymore.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>He arrived at a table set for two. One chair empty, pulled back.</p>
+          <p>He sat in his chair and looked at hers and told himself she was coming back.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-3-2" data-sub-label="3.2 — The Seven Rules">3.2 — The Seven Rules</h3>
+        <p>The rulebook was between the place settings. Leather-bound, worn at the corners. NIYAM embossed in gold that had mostly rubbed off.</p>
+        <p>Inside, seven rules. Below each rule, in smaller writing, the real reason:</p>
+        <p>Do not look for a door. — Because if I look for a door I might find it.</p>
+        <p>Do not pick up what is on the table. — Because if I touch it, the illusion will end.</p>
+        <p>If a flower falls, do not put it back. — Because some things are meant to fall and I always put them back.</p>
+        <p>If you hear my voice, stop walking. — Because her voice is the only reason I have been moving.</p>
+        <p>Do not look in any mirror. — Because mirrors have been honest with me and I am not ready.</p>
+        <p>Do not think about a way out. — Because I do not actually want a way out.</p>
+        <p>Forget the word exit. — Because the word is a door in itself and I have sealed it.</p>
+        <p>I read them. Then I looked at the handwriting again — properly.</p>
+        <p>I had looked at this handwriting in mirrors. I had written in this handwriting on backs of receipts and in margins of books.</p>
+        <p>The rules were in my handwriting. I had written the rules.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>He read the rules and found, beneath each one, the reason.</p>
+          <p>The rules were his. The reasons were honest. The handwriting was unmistakable.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-3-3" data-sub-label="3.3 — The Handwriting">3.3 — The Handwriting</h3>
+        <p>If the rules were in my handwriting — if I had written them — then the rules were not hers.</p>
+        <p>I had written: do not look for a door, because if I look for a door I might find it. I had written: forget the word exit, because the word is a door in itself and I have sealed it.</p>
+        <p>I had sealed the exits.</p>
+        <p>She was here without having built it. She was inside a world she had not made, navigating rules she had not written, in an architecture entirely of my construction.</p>
+        <p>She had not brought me here.</p>
+        <p>I had built a world and she was in it — not because she had chosen it, but because the world had been built around her specific frequency, and things built around a frequency will find what they are tuned to regardless of whether the frequency wants to be found.</p>
+        <p>From somewhere far down the table, past where the flowers were wilting, she spoke:</p>
+        <p>&quot;Wapas aana.&quot; Come back.</p>
+        <p>I heard it as an invitation. Later I would understand it was something else — me, saying it to her in my own internal monologue for so long that her voice and mine had become indistinguishable.</p>
+        <p>I had mistaken my own words for her promise.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>He recognised the handwriting. He had hoped he wouldn&#x27;t.</p>
+          <p>Come back — he had said it to her for years in his own head. He had learned to hear it in her voice.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-3-4" data-sub-label="3.4 — The Memory She Tried To Rewrite">3.4 — The Memory She Tried To Rewrite</h3>
+        <p>There was a second notebook on the table. Hers. Her handwriting: economic, precise.</p>
+        <p>Inside: the same seven events I had recorded in the rulebook. The same dates. But written from the outside — from the perspective of someone watching rather than inhabiting.</p>
+        <p>The night of the blanket story was there. She had written: he tells me the same story again. I stopped him again. He looked at me afterwards as though the stopping was a setback and not a decision.</p>
+        <p>I do not know how to say to him that the story is the problem. That the story is always trying to be something and I am always trying to just be here, without the something.</p>
+        <p>I read this three times. The third time I put the notebook down and looked at the table.</p>
+        <p>The flowers at the far end had wilted further. Time moved honestly at the far end of the table, while my end was running slightly behind reality.</p>
+        <p>Her margin note at the bottom, written very small:</p>
+        <p>&quot;He thinks I am rewriting the memory. I am writing the memory. He is the one who rewrote it.&quot;</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>Her notebook told the same story in a different language.</p>
+          <p>He had called it her version. It was simply the version. He had been writing the other one.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-3-5" data-sub-label="3.5 — The Garden Wilting">3.5 — The Garden Wilting</h3>
+        <p>I broke a rule.</p>
+        <p>Rule One: do not look for a door. I stood up from the table. I walked to the edge of the room. I looked for a door.</p>
+        <p>There was no door. The rule had been accurate about the possibility, not the certainty. I had written it because I was afraid — not because the door was guaranteed to exist.</p>
+        <p>I had been afraid of the door.</p>
+        <p>Through a gap in the zone&#x27;s architecture: the original garden, visible. Wilting. The swing still. The diya burning lower. The white flowers bent at their stems.</p>
+        <p>I had done this. By staying, by not looking for the door, by writing rules that sealed the exits — I had done this to the garden too.</p>
+        <p>She appeared beside me. We both looked at the wilting garden.</p>
+        <p>&quot;You wrote the rules,&quot; I said.</p>
+        <p>&quot;No,&quot; she said.</p>
+        <p>&quot;The handwriting —&quot;</p>
+        <p>&quot;Is yours.&quot; She said it gently, which was worse than if she had said it sharply. &quot;Tu hamesha khud aata hai.&quot; You always come yourself.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>He broke rule one and looked for the door. There was no door.</p>
+          <p>He had written the rule because he was afraid of the possibility, not the certainty.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-3-6" data-sub-label="3.6 — Three Keyholes">3.6 — Three Keyholes</h3>
+        <p>Three keyholes in the wall at the room&#x27;s far edge. Each a different shape — a traditional keyhole, a question mark, and a circle.</p>
+        <p>Through the traditional keyhole: the flooded basement, dark water, a shaft of light from somewhere above.</p>
+        <p>Through the question mark: this room, from the other side — seeing it as she saw it.</p>
+        <p>Through the circle: gold. Just gold. Warm and complete and not yet reachable.</p>
+        <p>I had no key. Then I put my hand in my pocket and found one.</p>
+        <p>She stood beside me at the keyholes. She looked through the one shaped like a question mark.</p>
+        <p>&quot;What do you see?&quot; I asked. &quot;The same table. From a different end.&quot;</p>
+        <p>&quot;Which chair is empty from your end?&quot;</p>
+        <p>She turned to look at me — the first time in the dreamworld she had looked at me with something other than the patience she had been maintaining.</p>
+        <p>&quot;Neither,&quot; she said. &quot;From my end, both chairs are occupied. The question is which one you&#x27;re sitting in.&quot;</p>
+        <p>&quot;Wapas aana,&quot; she said. This time I heard it differently. Not calling me from far away. Just: come back to the chair you&#x27;re not sitting in.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>Three keyholes. Through the question mark: the room from her side.</p>
+          <p>From her end, neither chair was empty. The question was which one he was sitting in.</p>
+        </blockquote>
+        <blockquote class="recap-quote">
+          <div class="quote-sigil" aria-hidden="true">✦ &nbsp; ✦ &nbsp; ✦</div>
+          <p>A table set for two, with one chair perpetually empty.</p>
+          <p>Rules written in his own handwriting, with his own reasons underneath them.</p>
+          <p>A memory she had written from the outside — gently, accurately.</p>
+          <p>A garden wilting because he had sealed the exits.</p>
+          <p>This chapter is the inside of a decision made so long ago it had started to look like fate.</p>
+        </blockquote>
+        <aside class="daayan-pov">
+          <div class="daayan-pov-header">~ ~ ~ DAAYAN ~ ~ ~</div>
+          <p>The dinner table was one of the harder rooms to be in.</p>
+          <p>She had seen the rules before — not in writing, but in behaviour. She had watched him not look for the door for years. She had watched him hear her voice and stop moving.</p>
+          <p>What the rules did not account for was what happened to the person inside them without having agreed to be. She had not agreed to be the reason someone forgot the word exit.</p>
+          <p>She wanted to go home.</p>
+          <p>Not dramatically. In the simple, physical way of someone who has been away long enough that home has started to feel like something she might be allowed to return to.</p>
+          <p>He had looked for the door. He had found the keyholes. He had the key in his pocket.</p>
+          <p>He was beginning to ask the right questions.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="section-divider"><span class="dot"></span></div>
+
+    <!-- ── CHAPTER FOUR ── -->
+    <section class="book-section" id="myth-chapter-four" data-toc-label="Chapter Four" data-toc-sub="ज़ख्म (The Wound)">
+      <h2 class="chapter-heading">CHAPTER FOUR</h2>
+      <div class="chapter-subtitle hindi">ज़ख्म</div>
+      <div class="chapter-english-subtitle">(The Wound)</div>
+      <div class="chapter-prose">
+        <h3 class="sub-section-heading" id="myth-s-4-1" data-sub-label="4.1 — The Flooded Basement">4.1 — The Flooded Basement</h3>
+        <p class="first-para">The fourth door opened downward.</p>
+        <p>I descended stairs I could not see the bottom of — not because the stairs were long, but because the dark at the bottom was water. I descended until my feet found it, cold through the leather of my shoes.</p>
+        <p>The basement. Black water. Grey stone walls. A single shaft of light from above, cutting down into the water and making a column of visibility in the otherwise absolute dark.</p>
+        <p>Carved into the stone floor, visible through the water: a name. Just a name. Hers.</p>
+        <p>Her name was on the floor of my basement. Not as an accusation. As a fact. Carved there before the water came — which meant I had carved it.</p>
+        <p>The water was rising.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>Her name carved in the foundation, underwater.</p>
+          <p>He built the basement. He carved the name. He was surprised to find it there.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-4-2" data-sub-label="4.2 — The Childhood Room">4.2 — The Childhood Room</h3>
+        <p>The room was built from the fragments she had mentioned — she had described her childhood in the way people describe it to people they are becoming close to: not as a narrative, but as an atmosphere.</p>
+        <p>Small bed. Drawings on the walls in crayon. A window letting in grey light. A small bookshelf with books held together by habit rather than binding.</p>
+        <p>The lock was on the outside of the door.</p>
+        <p>This was the thing that stopped me: I had come through the door, and when I looked at it from the inside I saw the lock on the outside. A simple lock. Turned.</p>
+        <p>I went to the door. I opened it from the inside — the lock on the outside was not engaged from in here. But it was there. On the outside. Placed by someone who wanted the option.</p>
+        <p>&quot;Main kahin nahi jaati,&quot; she said from the dark outside. &quot;Main bas hoti hoon.&quot;</p>
+        <p>I don&#x27;t go anywhere. I just exist.</p>
+        <p>I stood at the open door and looked at the lock. I had put it there. I had not examined why until now.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>He built her childhood room from fragments she had mentioned.</p>
+          <p>He put the lock on the outside. He had not examined why until now.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-4-3" data-sub-label="4.3 — The List On The Wall">4.3 — The List On The Wall</h3>
+        <p>A child&#x27;s list on the grey wall. Written in the large, unsteady handwriting of a child still learning the relationship between the hand and the letter.</p>
+        <p>Woh door ho gayi kyunki... She went away because...</p>
+        <p>Eight reasons. Each one a sentence a child might write when trying to explain why a person has not come back. Each one accurate in the way children&#x27;s explanations sometimes are — without the sophisticated defences of adult reasoning.</p>
+        <p>I read seven of them. The eighth was blank — a line drawn for a reason, space left for it, nothing written there.</p>
+        <p>I understood immediately what was missing.</p>
+        <p>The eighth reason was: because I would not let her.</p>
+        <p>Not because I had tried to prevent her from leaving in the physical sense. But in the architectural sense. I had built a world so thoroughly around her presence that leaving it required her to push against something, to assert against the gravity of what I had made.</p>
+        <p>I had not chained her. I had built a gravity well and called it love.</p>
+        <p>I picked up the crayon from the floor. I wrote the eighth reason.</p>
+        <p>The water from the basement was coming under the door.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>Eight reasons. Seven written. The eighth space was left blank.</p>
+          <p>He knew what belonged there. He had always known. He picked up the crayon.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-4-4" data-sub-label="4.4 — The Drawing">4.4 — The Drawing</h3>
+        <p>On the wall adjacent to the list: a drawing made by someone kneeling or sitting on the floor.</p>
+        <p>Two figures. One larger, extending a small circle to the smaller one. A ring. Between the two hands: the object in motion, in transit, neither given nor received — permanently in the space between.</p>
+        <p>The ring was in my pocket. It had been there since before I arrived at the first door.</p>
+        <p>She had given me the ring once. I had kept it not because I thought she would want it back, but because I thought it meant I could not be fully released. That it constituted a claim.</p>
+        <p>She appeared in a doorway that had not been there before.</p>
+        <p>&quot;Tu samajhta hai ab,&quot; she said. You understand now.</p>
+        <p>&quot;I&#x27;m beginning to.&quot;</p>
+        <p>&quot;That you gave it to me at a specific moment,&quot; I said slowly. &quot;And I decided what that moment meant. And I kept deciding, for a very long time, without asking you if I was right.&quot;</p>
+        <p>She was quiet. The water was at the door now. Rising.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>Two figures. One object in transit, between two hands, permanently.</p>
+          <p>He had called it a claim. It had been a moment. He had decided what the moment meant.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-4-5" data-sub-label="4.5 — The Void Room">4.5 — The Void Room</h3>
+        <p>Between the fourth door and the fifth there was a room that was not supposed to be there.</p>
+        <p>No floor. No ceiling. No walls. Just a space cleared of everything so thoroughly that the clearing itself was the room.</p>
+        <p>She was there. Not dramatically. She appeared the way she appeared in real life — without announcement. And for the first time in the dreamworld, she was not the supernatural version. She was the actual version: a woman who was tired in the specific way of someone who has been carrying something that did not belong to her.</p>
+        <p>&quot;Tune isme itna gehraai kyun dhundhi?&quot; she asked. Why did you search for such depth in it.</p>
+        <p>&quot;Because depth seemed like the point,&quot; I said. &quot;The point of anything that matters.&quot;</p>
+        <p>&quot;Main toh bas iski qaidi thi,&quot; she said. I was just its prisoner.</p>
+        <p>&quot;Kyunki jaana meri fitrat hai,&quot; she said. Because going is my nature. &quot;Tujhse nahi.&quot; Not from you.</p>
+        <p>&quot;Main kahin nahi jaati. Main bas hoti hoon.&quot; I don&#x27;t go anywhere. I just exist.</p>
+        <p>I sat down in the void. She sat down across from me.</p>
+        <p>&quot;Pata tha tu dhundhega. Isliye main ruki.&quot; I knew you would search. That is why I stayed.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>She said: going is my nature — not away from you.</p>
+          <p>She said: I knew you would look. That is why I stayed. This was the most generous thing she had ever given him.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-4-6" data-sub-label="4.6 — The Photograph">4.6 — The Photograph</h3>
+        <p>On the floor of the void: a photograph. Face-down.</p>
+        <p>I reached for it. My hand hovered. This was a different kind of choice from the flower — not about what I was carrying, but about what I was willing to see.</p>
+        <p>I picked it up. I turned it over.</p>
+        <p>Two people. A specific moment. Both present in the way people are present in photographs taken before they knew they were being photographed.</p>
+        <p>The moment I had cited most frequently in the internal argument I had been having with myself for years.</p>
+        <p>She looked tired in the photograph. Not dramatically. Just: a person who was tired, and had been willing to be in this moment anyway.</p>
+        <p>I looked at my own face. I was not tired. I was building something. You could see it in the quality of my attention — not the attention of someone present, but of someone cataloguing.</p>
+        <p>&quot;Theek hai,&quot; she said from somewhere. &quot;Khyaal rakhna apna.&quot; Take care of yourself.</p>
+        <p>Not to me. To the version of me in the photograph. To the person who had been too busy building the evidence to be in the moment the evidence was made of.</p>
+        <p>I held the photograph for a long time. Then I put it carefully in my pocket.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>He found the photograph — the one he had cited as proof for years.</p>
+          <p>In it, she was tired and present. He was present and building. He finally saw the difference.</p>
+        </blockquote>
+        <blockquote class="recap-quote">
+          <div class="quote-sigil" aria-hidden="true">✦ &nbsp; ✦ &nbsp; ✦</div>
+          <p>Her name carved in the foundation he had laid.</p>
+          <p>A childhood room built from fragments she mentioned once.</p>
+          <p>The eighth reason, finally written.</p>
+          <p>In the void: her voice, telling him her nature was not abandonment.</p>
+          <p>A photograph of a moment he had been using as evidence.</p>
+          <p>He saw it finally.</p>
+        </blockquote>
+        <aside class="daayan-pov">
+          <div class="daayan-pov-header">~ ~ ~ DAAYAN ~ ~ ~</div>
+          <p>The void room was the closest thing to hers in the entire dreamworld.</p>
+          <p>Not because she had built it. Because the void was what she returned to between one identity and the next — genuinely empty, genuinely quiet.</p>
+          <p>She had told him her nature. Going is my nature, not from you — this was as clearly as she knew how to say: your interpretation of what I do is not the same as what I do.</p>
+          <p>But he had sat down. In the void. Just sat. Without arguing, without immediately reframing, without building another case from the new evidence.</p>
+          <p>He had just sat in the void and been in it.</p>
+          <p>This was new.</p>
+          <p>She stayed longer than she needed to. Sitting across from someone in a void and not needing to be anything was its own kind of rest.</p>
+          <p>She had not rested in this dreamworld since the beginning.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="section-divider"><span class="dot"></span></div>
+
+    <!-- ── CHAPTER FIVE ── -->
+    <section class="book-section" id="myth-chapter-five" data-toc-label="Chapter Five" data-toc-sub="सच (The Truth)">
+      <h2 class="chapter-heading">CHAPTER FIVE</h2>
+      <div class="chapter-subtitle hindi">सच</div>
+      <div class="chapter-english-subtitle">(The Truth)</div>
+      <div class="chapter-prose">
+        <h3 class="sub-section-heading" id="myth-s-5-1" data-sub-label="5.1 — The Garden Transformed">5.1 — The Garden Transformed</h3>
+        <p class="first-para">The fifth door opened onto the first garden.</p>
+        <p>I recognised it immediately — the stone walls, the old tree, the path I had walked in loops on the first night. But the garden was different. The mist was gold instead of silver. The flowers fully open. The diya burning with a flame larger than before and perfectly still — no lean, no suggestion of wind, just burning in all directions equally.</p>
+        <p>The air was different. Warmer. But also different in the way that air is different when it has been cleared — when the thing pressing on it has been removed.</p>
+        <p>From somewhere — from everywhere, from the quality of the gold light itself — her voice. All of them. All the Hindi lines, spoken quietly, simultaneously, like a composition summarising its own themes.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>The garden was the same garden. Gold instead of silver. Open instead of closed.</p>
+          <p>He had not changed the garden. He had changed what he was bringing to it.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-5-2" data-sub-label="5.2 — The Memory Assembly">5.2 — The Memory Assembly</h3>
+        <p>They came together the way things come together before understanding — all at once, without hierarchy.</p>
+        <p>The phone. The library. The dark mirror and the reaching hand. The rulebook. Her notebook. The drawing in transit. The name on the foundation. The eighth reason, written. The photograph.</p>
+        <p>And between them: every time I had heard her voice and called it confirmation. Every time I had continued the blanket story&#x27;s architecture in a new form. Every time I had been building with her rather than being with her.</p>
+        <p>I had never just been with her.</p>
+        <p>She appeared at the gate — the same gate, slightly open, never locked.</p>
+        <p>&quot;Tu yahan aaya kyunki tu yahan rehna chahta tha,&quot; she said. You came here because you wanted to be here.</p>
+        <p>&quot;Yeh duniya tune banayi.&quot; You built this world.</p>
+        <p>&quot;Main toh bas iski qaidi thi.&quot; I was just its prisoner.</p>
+        <p>The truth. Delivered in the voice of someone who has been waiting to say it — not impatiently, in the way you finally say the true thing when the person in front of you has arrived at the place where it can be heard.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>You built this world. She said it and he finally heard it.</p>
+          <p>Not because the words were new. Because he had finally stopped building long enough to listen.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-5-3" data-sub-label="5.3 — The Revelation">5.3 — The Revelation</h3>
+        <p>I sat down in the golden garden.</p>
+        <p>&quot;Was any of it real?&quot; I asked. The question beneath the rulebook and the evidence drawer and the blanket story and the library. The actual question.</p>
+        <p>She was quiet. Not the quiet of someone considering their answer — the quiet of someone who already has it.</p>
+        <p>&quot;Tujhe kya lagta hai?&quot; she said. What do you think.</p>
+        <p>Not evasion. The question turned back with the precision of someone who knows the answer is mine to arrive at, not theirs to give.</p>
+        <p>I thought: yes, some of it was real. The parts where I wasn&#x27;t building — those were real. The cold grass and the stars and the breath made visible. The void room, sitting across from each other in nothing.</p>
+        <p>&quot;Some of it,&quot; I said. &quot;The parts where I wasn&#x27;t building. Those were real.&quot;</p>
+        <p>&quot;Haan,&quot; she said. Just yes.</p>
+        <p>The golden garden was very still. I reached into my pocket. I found the ring. I held it in my palm and looked at it.</p>
+        <p>Three choices. She stood at the gate and waited and did not press.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>Was any of it real? She said: what do you think.</p>
+          <p>This was not evasion. It was the only honest way to give him the answer he needed.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-5-4" data-sub-label="5.4 — The Ring">5.4 — The Ring</h3>
+        <p>I stood up. I crossed the garden. She did not move from the gate.</p>
+        <p>When I reached her I stopped. The same distance as always — not intimate and not cold. The specific distance of two people who know each other well and have never fully resolved what that knowing means.</p>
+        <p>I held out my hand. The ring in my palm.</p>
+        <p>She looked at it. She looked at me.</p>
+        <p>&quot;Ab ja,&quot; she said softly. Now go.</p>
+        <p>Not an instruction to leave. Permission. You can go. The exit you built rules to prevent — you can take it.</p>
+        <p>She reached out. She took the ring from my palm.</p>
+        <p>Not gently and not roughly. The way you take back something that was yours — given out of a moment and then held too long by someone who had turned the moment into a contract.</p>
+        <p>The garden exhaled.</p>
+        <p>The gold light shifted slightly. The mist at the edges relaxed. The diya&#x27;s flame straightened, and for one moment burned in all directions equally — then settled back into its natural lean. East.</p>
+        <p>&quot;Theek hai,&quot; I said. Fine. It was all I had.</p>
+        <p>She turned. She walked through the gate — not the walk of someone navigating someone else&#x27;s construction, but the walk of someone finally walking for themselves.</p>
+        <p>She did not look back.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>She took the ring. The garden exhaled.</p>
+          <p>The gate was never locked. He just had to stop building around it.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="myth-s-5-5" data-sub-label="5.5 — The Last Line">5.5 — The Last Line</h3>
+        <p>I stood at the gate for a long time after she was gone.</p>
+        <p>The dreamworld did not dissolve dramatically. It simply became less insistent. The gold began to soften at the edges. The diya continued to burn because diyas burn until they do not, regardless of the emotional significance of the moment.</p>
+        <p>I thought about the word she had not said. The word I had been waiting for through all five zones. She had not said it. And that was right.</p>
+        <p>The last thing she said — from very far away, from the direction the garden opened onto when it finally opened onto something real:</p>
+        <p>&quot;Ab ja.&quot;</p>
+        <p>Now go.</p>
+        <p>I went.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>The dreamworld did not end dramatically. It simply became less insistent.</p>
+          <p>He had been inside a thought. He had finished thinking it. He went.</p>
+        </blockquote>
+        <blockquote class="recap-quote">
+          <div class="quote-sigil" aria-hidden="true">✦ &nbsp; ✦ &nbsp; ✦</div>
+          <p>The same garden, golden now, pressure gone.</p>
+          <p>All the memories assembling into one true shape.</p>
+          <p>She said: you built this. He finally heard it.</p>
+          <p>A ring given back. A gate walked through.</p>
+          <p>No ceremony in the ending.</p>
+          <p>Just: now go. Just: he went.</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <div class="section-divider"><span class="dot"></span></div>
+
+    <!-- ── EPILOGUE ── -->
+    <section class="book-section" id="myth-epilogue" data-toc-label="Epilogue" data-toc-sub="तुम्हारा बंधन (Your Bond)">
+      <h2 class="chapter-heading">EPILOGUE</h2>
+      <div class="chapter-subtitle hindi">तुम्हारा बंधन</div>
+      <div class="chapter-english-subtitle">(Your Bond)</div>
+      <div class="chapter-prose">
+        <p class="first-para">What I carry out of the dreamworld:</p>
+        <p>The phone, with the messages restored. I read them before I left — his messages, present and visible, as they actually were. Not angry. Earnest. Repetitive. I read them and understood why she had said please.</p>
+        <p>The photograph. I keep it not as evidence but as a record — not of what she felt, but of what I was doing in that moment, visible in my own face if you know how to look.</p>
+        <p>The memory of the void room. Two people in a space cleared of everything. This is the memory I return to most often. Not because it was the most beautiful moment — but because it was the most honest.</p>
+        <p>What I do not carry:</p>
+        <p>The certainty. The specific certainty that she had been pulled back by what I left in her, that my mark on her was the reason for the returning.</p>
+        <p>This certainty was very comfortable. I had arranged my interior life around its load-bearing qualities.</p>
+        <p>Without it, there is a structural adjustment required.</p>
+        <p>I am in the process of that adjustment.</p>
+        <p>She is not here. She walked through the gate and did not look back.</p>
+        <p>I do not know where she went. She went wherever she goes, according to her own nature, in patterns I do not have access to and never did.</p>
+        <p>I hope she got there quickly.</p>
+        <p>I hope she is resting.</p>
+        <p>A note on the bond:</p>
+        <p>Bandhan means the bond between two people — both holding and held. The tie that is also the trap. The thing you place on someone else that, in the placing, also goes around your own wrists.</p>
+        <p>I had been measuring my bandhan without measuring what it was doing to me.</p>
+        <p>Jo bandhan tune dusron par daala — woh pehle tujhe hi baandh leta hai.</p>
+        <p>The bond you place on others — it ties you first.</p>
+        <p>This is what I know now.</p>
+        <p>It will have to be enough.</p>
+      </div>
+    </section>
+
+    <div class="section-divider"><span class="dot"></span></div>
+
+    <!-- ── FOR THE READER WHO HAS FINISHED ── -->
+    <section class="book-section" id="myth-for-the-reader-who-has-finished" data-toc-label="For The Reader" data-toc-sub="पढ़ने वाले के लिए (Read this last. Not before.)">
+      <h2 class="chapter-heading">FOR THE READER WHO HAS FINISHED</h2>
+      <div class="chapter-subtitle hindi">पढ़ने वाले के लिए</div>
+      <div class="chapter-english-subtitle">(Read this last. Not before.)</div>
+      <div class="chapter-prose">
+        <p class="first-para">Now that you have finished, I can tell you what the book was about.</p>
+        <p>The dreamworld was never hers.</p>
+        <p>डायन did not build the garden or the library or the flooded basement or the dinner table with its rules. She did not summon Pruthvi. She did not trap him.</p>
+        <p>He arrived because he built the world and then walked into it — and found himself inside his own construction, unable to identify whose architecture it was. Because it is always difficult to recognise the inside of something you built from the outside.</p>
+        <p>The five zones are not Daayan&#x27;s psychology. They are Pruthvi&#x27;s perception of her — filtered through his certainty, his evidence drawer, his particular way of deciding what her actions meant.</p>
+        <p>She was trapped in his aura. His certainty. His belief in the permanence of his mark on her life.</p>
+        <p>She was not the villain.</p>
+        <p>She was a person who existed near someone who loved too loudly — who built too thoroughly — who mistook the architecture of his feeling for evidence of hers.</p>
+        <p>She was simply a person, in someone else&#x27;s mythology, trying to go home.</p>
+        <p>If you read this book and recognised yourself in Pruthvi: the recognition is not an accusation. It is an invitation.</p>
+        <p>The eighth reason on the wall is always available to be written.</p>
+        <p>The void room is always available to sit in.</p>
+        <p>The gate has never been locked.</p>
+        <p>If you read this book and recognised yourself in Daayan:</p>
+        <p>I hope the door was there this time.</p>
+        <p>I hope you found it quickly.</p>
+        <blockquote class="closing-couplet">
+          <p>Jo bandhan tune dusron par daala —</p>
+          <p>woh pehle tujhe hi baandh leta hai.</p>
+          <p>The bond you place on others —</p>
+          <p>it ties you first.</p>
+          <p class="couplet-sig">— DeVenLucaz</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <div class="book-end-mark" aria-label="End of novel">
+      <span class="end-ornament">✦</span>
+      <span class="end-label hindi">अंत &nbsp;·&nbsp; Complete Novel</span>
+      <span class="end-ornament">✦</span>
     </div>
   </main>
 
@@ -1032,119 +2166,774 @@
   <main id="realistic-content" class="book-content" style="display: none;">
 
     <!-- ── About This Book ── -->
-    <section class="book-section" id="real-about">
+    <section class="book-section" id="real-about" data-toc-label="About This Book">
       <div class="section-label">About This Book</div>
       <div class="section-text">
         <p>He did not plan any of it.</p>
-        <p>Not the first night. Not the years that followed. Not the women — though calling them "the women" makes it sound like there was a pattern, and there was no pattern. There was Pruthvi, and there was Pune at 4 AM, and there was the particular kind of loneliness that does not announce itself as loneliness but as <em>curiosity</em>.</p>
-        <p>This is the realistic version. No gardens, no silver mist, no mythology. Just a man working the night shift in a city that transforms after midnight. The women he meets are not spirits or goddesses — they are people, as complicated and contradictory as people actually are. The magic, if there is any, is in the spaces between conversations. In the things that go unsaid at 3 AM in an office corridor. In the specific sound of an autorickshaw engine at 4:30 AM when the streets are empty and the sky is that particular shade of pre-dawn gray that makes everything feel provisional.</p>
-        <p>The word <em class="hindi">दायन</em> here does not mean witch. It means the woman who stays in your head after she has left the room. The one whose absence is louder than anyone else's presence. <em class="hindi">बंधन</em> is still binding — but the ropes are made of habit, nostalgia, and the specific gravity of shared silence.</p>
-        <p>This novel is about the ordinary ways we haunt each other.</p>
+        <p>Not the first night. Not the years that followed. Not the part where he became someone he did not recognise, and not the part where he walked away from everything he had built — with three thousand rupees in his pocket and sandals on his feet, into a city he had never been to.</p>
+        <p>He did not plan to meet her on the back of a bike at 4 AM. He did not plan to need her. He certainly did not plan to spend years mistaking the shape of what he felt for something it was not.</p>
+        <p>DAAYAN: बंधन is a story set in Pune — in its office corridors and late-night tea stalls, in the sealed world of the night shift, in the specific silence of a city at 4 AM when the roads belong to nobody. It follows Pruthvi through five chapters of one relationship that was never simple enough to be named and never distant enough to be forgotten.</p>
+        <p>Daayan is five years older. She is not the villain of this story.</p>
+        <p>She never was.</p>
+        <p>This is not a love story. It is something harder to explain and longer to leave.</p>
+        <p>Some bonds do not break. They just change what they are holding.</p>
       </div>
     </section>
 
     <div class="section-divider"><span class="dot"></span></div>
 
-    <!-- ── Characters ── -->
-    <section class="book-section" id="real-characters">
-      <div class="section-label">Characters</div>
-
+    <!-- ── The People of This Story ── -->
+    <section class="book-section" id="real-characters" data-toc-label="The People of This Story">
+      <div class="section-label">The People of This Story</div>
       <div class="character-card">
-        <div class="character-name">PRUTHVI</div>
+        <div class="character-name">Pruthvi</div>
         <div class="character-name-hindi hindi">पृथ्वी</div>
         <div class="character-desc">
-          Twenty-six years old. Works the night shift at a tech company in Hinjewadi, Pune. Drinks too much tea and not enough water. Has the particular kind of intelligence that is excellent at solving problems that do not matter and terrible at solving the ones that do. Grew up in a family that communicated through silence and is now trying, badly, to learn how to say things out loud. He is not special. That is the point.
+          <p>Mid-twenties. Night shift. The kind of person who is always slightly more present than the situation requires — more attentive, more intense, more certain. He is not cruel. He is someone who loves without knowing how to hold what he loves without squeezing.</p>
+          <p>He has two versions of himself — the one his office gang sees, and the one that only exists around her. He has spent years making sure these two versions never meet.</p>
+          <p>He narrates parts of this book himself. When he does, he is honest. But honesty and accuracy are not always the same thing.</p>
         </div>
       </div>
-
       <div class="character-card">
-        <div class="character-name">DAAYAN</div>
+        <div class="character-name">Daayan</div>
         <div class="character-name-hindi hindi">दायन</div>
         <div class="character-desc">
-          Not one woman. In this version, Daayan is a title Pruthvi gives — privately, never out loud — to the women who change the texture of his nights. A colleague who smokes on the fire escape at 2 AM. A stranger at a tea stall who quotes Faiz. A friend's girlfriend who understands him better than the friend does. They are all real, all flawed, all eventually gone. The "binding" is what remains after they leave.
+          <p>Five years older. Dark saree, always. A specific way of going quiet when something is wrong that people who do not know her miss entirely. She does not explain herself often. She has learned that explanations become ammunition.</p>
+          <p>She is not supernatural. She is simply someone who exists at a frequency that certain people cannot stop tuning into — even years later, even from other cities, even when they are trying very hard not to.</p>
         </div>
       </div>
     </section>
 
     <div class="section-divider"><span class="dot"></span></div>
 
-    <!-- ── Author's Note ── -->
-    <section class="book-section" id="real-note">
-      <div class="section-label">Author's Note</div>
-      <div class="section-text">
-        <p>The Realistic version is the one that happened. Or close enough to what happened that the distance between fiction and memory has become academic.</p>
-        <p>I wrote this version because the Myth version, for all its beauty, is a translation. This is the source text. These are the actual 4 AM corridors, the actual tea stalls, the actual silences that I later dressed up in mist and metaphor. Every surreal garden is, at bottom, an office parking lot at 3 AM. Every five-doored mystery is, at bottom, a series of conversations with people who mattered more than they should have.</p>
-        <p>This version is less beautiful. It is more true. Whether that is a worthwhile trade is for you to decide.</p>
+    <!-- ── A Note ── -->
+    <section class="book-section" id="real-note" data-toc-label="A Note">
+      <div class="section-label">A Note</div>
+      <div class="section-text author-note">
+        <p>This story is true.</p>
+        <p>The city is real. The office building is real. The night shift is real. The corridor where two people stood at a strange angle to each other and took the best photograph of their lives — that is real.</p>
+        <p>The names are not.</p>
+        <p>Everything you feel while reading this — that is also real. If you recognise the shape of it from your own life, that is not a coincidence. Some things are universal precisely because they are never spoken out loud.</p>
+        <p>Read it the way you read things that are true.</p>
+        <p class="note-signature">— DeVenLucaz</p>
       </div>
     </section>
 
     <div class="section-divider"><span class="dot"></span></div>
 
     <!-- ── CHAPTER ONE ── -->
-    <section class="book-section" id="real-chapter-1">
-      <h2 class="chapter-heading" data-chapter="chapter-1">Chapter One</h2>
+    <section class="book-section" id="real-chapter-one" data-toc-label="Chapter One" data-toc-sub="पहली बार (The First Time)">
+      <h2 class="chapter-heading">CHAPTER ONE</h2>
       <div class="chapter-subtitle hindi">पहली बार</div>
-      <div class="chapter-english-subtitle">The First Time</div>
-
-      <div class="sub-section-heading">— 1.1 — The Igloo and the Night —</div>
-
+      <div class="chapter-english-subtitle">(The First Time)</div>
       <div class="chapter-prose">
+        <h3 class="sub-section-heading" id="real-s-1-1" data-sub-label="1.1 — The Igloo and the Night">1.1 — The Igloo and the Night</h3>
         <p class="first-para">There is a version of Pune that most people never see.</p>
-
-        <p>Not because it is hidden — it is right there, on the same roads, in the same buildings. But it only exists between 1 AM and 5 AM, and most people are asleep for it. The Night Pune. The one where the autorickshaws run on meter without argument because there is no traffic to justify surge pricing and no other passengers to poach. The one where the chai tapris that close at midnight reopen at 3:30 AM for the cab drivers and the security guards and the specific category of IT workers who have made the night shift their permanent address.</p>
-
-        <p>Pruthvi had been working nights for eleven months. Not by choice — the project demanded US-hours overlap, and he was junior enough that his preferences occupied negative space in the team's planning spreadsheet. But somewhere around month four, the resentment had curdled into something else. Not affection, exactly. Familiarity. The way you stop noticing a scar after enough years.</p>
-
-        <p>The office was called The Igloo. Not officially — officially it was Building 7B, Zensar Complex, Hinjewadi Phase II. But someone had cranked the air conditioning to arctic levels during the monsoon of 2019 and never turned it back down, and the name had fossilized into fact. You could see your breath in the server room. People kept blankets at their desks. The security guard at the lobby entrance wore a muffler in July.</p>
-
-        <p>At 2:47 AM on a Wednesday in October, Pruthvi was sitting in the cafeteria on the third floor, eating Maggi that the night-shift cook had made with a criminal amount of butter, when he heard a sound that did not belong to the building's usual nocturnal vocabulary.</p>
-
-        <p>Laughter. Actual laughter — not the performative laugh-track that accompanied conference calls with American clients, but the unguarded, involuntary kind. The kind that means someone has been genuinely surprised by joy.</p>
-
-        <p>It was coming from the fire escape.</p>
-
-        <p>He should not have followed it. He was not a person who followed sounds. He was a person who noticed sounds, catalogued them privately, and returned to his Maggi. But the laughter had a quality to it — a specific frequency — that his body responded to before his mind could file an objection. He was standing up. He was walking toward the fire escape door. He was pushing it open.</p>
-
-        <p>She was sitting on the concrete steps, three flights up from where he stood, with a cigarette in one hand and a phone in the other. The phone was playing something — not music, but what sounded like a stand-up comedy clip in Hindi. She was laughing at it alone, in a stairwell, at nearly 3 AM, and the laughter echoed off the concrete walls and multiplied until it sounded like a small audience.</p>
-
-        <p>She noticed him before he could decide whether to speak or retreat.</p>
-
-        <blockquote>
-          <p>"You're the Maggi guy," she said. Not a question.</p>
-          <p>"I— what?"</p>
-          <p>"Third floor cafeteria. You eat Maggi every night at the same time. The cook knows your order. I've seen you."</p>
+        <p>Not because it is hidden — it is right there, on the same roads, in the same buildings. But it only exists between 1 AM and 5 AM, and most people are asleep for it.</p>
+        <p>The office floor at 3 AM is its own universe. Outside, the city has gone quiet — the last autos have found their final fares, the tea stalls have pulled their shutters, even the stray dogs have settled into their corners. But inside this floor, everything is awake. The hum of servers. The cold of the AC set too high because nobody senior is around to complain. The specific intimacy of people who share a version of the world that the daytime does not know about.</p>
+        <p>Pruthvi has worked nights long enough that the daytime feels like a rumour.</p>
+        <p>He knows this floor the way you know a place you have lived in long enough that your body navigates it without instruction. He knows which chair has the wobbly leg. He knows which corner of the break room gets signal. He knows the sound the lift makes at 4 AM when it is the only thing moving in the building.</p>
+        <p>He knows the people here the way you know people when the performance of the day has gone to sleep along with everyone else. Night shift does this — strips away the version people maintain for office hours and leaves something more honest underneath.</p>
+        <p>He knows her as hi-bye. A face on the same floor. A name attached to a desk he passes on the way to his own.</p>
+        <p>This is about to change.</p>
+        <p>It is a Fun Friday — the thing offices do when they want their employees to feel like the walls are optional. A turf somewhere, organised by HR, attendance technically voluntary and therefore mandatory in the way that voluntary things always are when your manager is watching.</p>
+        <p>Pruthvi goes. He is sociable enough to enjoy these things and self-aware enough to know that being seen at them matters.</p>
+        <p>He does not own a bike. This has never been a problem before tonight.</p>
+        <p>Someone in the group — it will later be impossible to remember exactly who — says: she lives on your route. Take him.</p>
+        <p>She is Daayan. She has a bike. She lives on his route.</p>
+        <p>These are the only facts that matter at 4 AM when the event winds down and Pune is doing its slow exhale into almost-morning.</p>
+        <p>They leave together.</p>
+        <h3 class="sub-section-heading" id="real-s-1-2" data-sub-label="1.2 — The Hair Clutcher">1.2 — The Hair Clutcher</h3>
+        <p>The first half of the ride is silent.</p>
+        <p>Not awkward-silent. Just the silence of two people who are hi-bye colleagues and have not yet found the reason to be more. The city moves past them — empty roads, orange streetlights, the occasional truck making its way somewhere important. Her bike cuts through the 4 AM air with the ease of someone who has ridden these roads enough times to stop thinking about them.</p>
+        <p>Then it starts.</p>
+        <p>Her hair is open under her jacket, and the wind has other ideas. It begins pulling strands loose — first a few, then more — until they are blowing directly into his face. Not gently. With the specific enthusiasm of hair that has been freed from containment and is making the most of it.</p>
+        <p>He endures it for a moment. Then another.</p>
+        <p>Then: &quot;Yaar — your hair is literally attacking me.&quot;</p>
+        <p>She does not slow down. She does not look back. But he can see, from the slight shift of her shoulders, that she is trying not to laugh.</p>
+        <p>&quot;Left pocket of my jacket,&quot; she says. &quot;There&#x27;s a clutcher.&quot;</p>
+        <p>He finds it. A small hair clutcher, the kind that lives in jacket pockets of people who have learned to always have one. He holds it for a moment — this small domestic object that he has been handed without ceremony — and then, carefully, reaches forward.</p>
+        <p>It is not a simple thing to tie someone&#x27;s hair while they are riding a bike at 4 AM on an empty Pune road. It requires both hands. It requires proximity. It requires a specific careful attention that has nothing to do with the task and everything to do with who you are paying it to.</p>
+        <p>He manages it, eventually. Not perfectly. But enough.</p>
+        <p>&quot;Done,&quot; he says.</p>
+        <p>&quot;Thank you.&quot; A pause. Then: &quot;You took forever.&quot;</p>
+        <p>&quot;I was being careful.&quot;</p>
+        <p>&quot;Of what?&quot;</p>
+        <p>He does not have an answer for this. But something in the not-having-an-answer is where the conversation starts.</p>
+        <p>They talk. About nothing important — the office, the people at the event, some piece of gossip that one of them has been holding onto since Tuesday. He is talkative, she is talkative, and they discover this about each other in the way you discover things about people at 4 AM: all at once, without the usual filters.</p>
+        <p>They miss his stop.</p>
+        <p>Not dramatically. Not even noticeably, at first. One moment they are on the road that leads to his building, and then somehow they are not, because neither of them suggested slowing down and so the bike did not slow down and the conversation did not slow down and his building fell behind them in the dark.</p>
+        <p>She realises first. She circles back without making it a thing.</p>
+        <p>Outside his society gate, she stops.</p>
+        <p>They sit there for five minutes — barely five minutes — talking about nothing and everything, the way conversations go when they have found their rhythm and the rhythm does not want to stop.</p>
+        <p>Then: &quot;Okay. Good night.&quot;</p>
+        <p>&quot;Good night.&quot;</p>
+        <p>She leaves. He goes upstairs.</p>
+        <p>He does not think about her again that night.</p>
+        <p>This is the last time that will be true.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>Every beginning feels ordinary from inside it.</p>
+          <p>It is only later, looking back, that you find</p>
+          <p>the exact moment the door opened.</p>
         </blockquote>
-
-        <p>He stood there, holding the fire escape door open with one hand, the fluorescent light from the corridor cutting a rectangle of cold white across the concrete steps. She was maybe twenty-four. Dark hair pulled back in what had probably started the shift as a neat ponytail and was now closer to a suggestion. Company ID badge clipped to a kurta that was too nice for a night shift — the kind of kurta you wear when you have somewhere to go after work, or when you have just come from somewhere you don't want to explain.</p>
-
-        <p>"I'm Pruthvi," he said, because it was the only thing he was certain of.</p>
-
-        <p>"I know," she said. "Your name is on the Maggi order. The cook writes names on the packets." She took a drag of her cigarette. "I'm Anya. And before you ask — no, I am not from your team. I'm from the design floor. Fourth. We never overlap except in stairwells and vending machine queues."</p>
-
-        <p>That was how it started. Not with a door. Not with a garden. With Maggi, and a fire escape, and a woman who already knew his name from a packet label. The most ordinary beginning to the least ordinary year of his life.</p>
-
-        <p>They talked for forty-seven minutes. He would later know this because his manager would ping him at 3:34 AM asking about a deployment, and the timestamp would become a fossil in his memory — the exact minute the conversation was interrupted. They talked about nothing important and everything that mattered: why the night shift makes you philosophical, whether Pune was a city or a collection of neighborhoods pretending to be a city, the specific loneliness of being awake when everyone you love is asleep.</p>
-
-        <p>She said a thing that stayed.</p>
-
-        <blockquote>
-          <p>"The night shift doesn't just change your schedule. It changes your species. You become nocturnal, and nocturnal people think differently. Daylight people think in straight lines — cause, effect, conclusion. Night people think in circles. You end up where you started, but the scenery is different."</p>
+        <h3 class="sub-section-heading" id="real-s-1-3" data-sub-label="1.3 — Okay Fine, I&#x27;ll Come">1.3 — Okay Fine, I&#x27;ll Come</h3>
+        <p>She texted first.</p>
+        <p>Saturday afternoon. I was doing what I did on weekend afternoons — nothing, specifically and deliberately. The night shift had a way of inverting the body&#x27;s relationship with time, and weekends were when I tried to remind myself that the sun existed.</p>
+        <p>Her message: I&#x27;m going out somewhere. If you want you can come.</p>
+        <p>I read it. I put the phone down. My body and my bed were in complete agreement about the correct response to this invitation.</p>
+        <p>I did not reply.</p>
+        <p>She called. I let it ring.</p>
+        <p>She called again. I picked up. &quot;Yaar I&#x27;m tired, some other time —&quot;</p>
+        <p>&quot;It&#x27;ll be fun. Just come.&quot;</p>
+        <p>&quot;I&#x27;m literally horizontal right now.&quot;</p>
+        <p>&quot;So get vertical. I&#x27;m coming to pick you up in twenty minutes.&quot;</p>
+        <p>She hung up.</p>
+        <p>I stared at my ceiling for thirty seconds, then got up.</p>
+        <p>This is how it started. Not with a decision. With a girl who did not take no for an answer and a boy who was too lazy to argue.</p>
+        <p>She took me to a mall on the other side of the city. One of the big ones — the kind that becomes its own ecosystem on weekends, with events running on the ground floor and people sitting in cafes on the upper levels watching the events from above.</p>
+        <p>We walked. We sat. We got coffee at one place, quick bites at another, and then just sat on a regular bench in the middle of the crowd like two people who had nowhere to be and were fine about it.</p>
+        <p>She lied to me about smoking.</p>
+        <p>I found this out at the smoking corner. I had stepped out for a cigarette and she came with me, lit up, and smoked with the specific confidence of someone who had been doing it for years. I said nothing. Later — much later — I found out she did not smoke at all. Had never smoked. Had simply decided, at that moment, that she wanted to stay in the conversation and the conversation was happening at the smoking corner.</p>
+        <p>I found this out and I laughed for a long time.</p>
+        <p>Then I thought about what it meant — that she had stood in the cold, inhaling something she did not want, just to stay beside me.</p>
+        <p>I filed it away. I had already started a drawer for things about her.</p>
+        <p>We were there from early evening until past eleven.</p>
+        <p>When we finally came out the city had shifted into its late-night version — quieter, more honest, the kind of Pune that only shows itself after the crowds have gone home. We sat outside for a while longer, near her society entrance, talking about things I cannot fully reconstruct now.</p>
+        <p>Memories, mostly. Her past, my past, the specific pleasure of telling your life to someone who is hearing it for the first time. She was a good talker. She was not a good listener — she had too many of her own thoughts to let someone else&#x27;s sit undisturbed for long. But she was the right kind of not-good-listener, the kind who interrupts because they are interested rather than because they are waiting for their turn.</p>
+        <p>She dropped me home close to midnight.</p>
+        <p>I went upstairs. I fell asleep almost immediately.</p>
+        <p>Something had started. I did not know what to call it yet.</p>
+        <p>I would spend a long time not knowing what to call it.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>She lied about smoking to stay beside him.</p>
+          <p>He found out years later and understood immediately.</p>
+          <p>The drawer of things about her was already full.</p>
+          <p>He just had not looked at what was in it.</p>
         </blockquote>
-
-        <p>He went back to his desk. She went back to hers. The building hummed its mechanical lullaby — air conditioning, server fans, the distant thrum of generators that kept The Igloo frozen even when the power grid flickered. And Pruthvi sat in front of his monitor, the deployment waiting for his attention, and realized that something had shifted. Not dramatically — no thunderbolt, no cinematic revelation. Just a small recalibration. Like adjusting the focus on a camera lens you didn't know was blurry.</p>
-
-        <p>He would see her again the next night. And the night after. And the sixty-three nights after that, until she transferred to the Bangalore office and left behind nothing but a half-empty pack of Gold Flake Kings on the fire escape and a silence so specific it had a shape.</p>
-
-        <p>But that was later. That first night, all he knew was this: there was a woman in a stairwell who laughed like the sound was a gift she was giving to the concrete, and the concrete, for once, was grateful.</p>
+        <h3 class="sub-section-heading" id="real-s-1-4" data-sub-label="1.4 — Max Noticed First">1.4 — Max Noticed First</h3>
+        <p>Max had been watching.</p>
+        <p>This was his nature — he was the kind of person whose attention was a precision instrument, and he had pointed it at Pruthvi and Daayan and arrived at conclusions that Pruthvi had not yet arrived at himself.</p>
+        <p>On the Monday after the mall night, he appeared beside Pruthvi&#x27;s desk with the expression of someone who has been waiting to say something and is now choosing his moment.</p>
+        <p>&quot;So,&quot; Max said.</p>
+        <p>&quot;So,&quot; Pruthvi said.</p>
+        <p>&quot;How was the weekend?&quot;</p>
+        <p>&quot;Fine.&quot;</p>
+        <p>A pause. Max&#x27;s version of a pause was not like other people&#x27;s pauses. It had weight.</p>
+        <p>&quot;You should go home with her after shift,&quot; he said. &quot;On her bike.&quot;</p>
+        <p>&quot;She goes that way anyway.&quot;</p>
+        <p>&quot;I know. That&#x27;s why I said it.&quot;</p>
+        <p>Pruthvi looked at him. Max looked back with the specific neutrality of someone who has made his point and is content to let it do its work.</p>
+        <p>The next day, at end of shift, Pruthvi found himself at the bike parking with no particular plan.</p>
+        <p>She was already there. She looked up. He made a gesture that meant nothing specific but communicated clearly: I don&#x27;t have a way home.</p>
+        <p>She made a gesture back that meant: obviously, get on.</p>
+        <p>That was how it started — not with a conversation or a decision but with two gestures in a parking lot at the end of a night shift.</p>
+        <p>After that the routine assembled itself without being arranged. He came home on her bike. When he got late the next day and could not find transport, he called her and she came. This became the assumption — not discussed, not named, just: this is how it is now.</p>
+        <p>In the office everything was together. Every break, every smoke break, every slow hour of the night shift when the work had quieted down and the floor belonged to them and the handful of other people who lived in this sealed nocturnal world.</p>
+        <p>Not like a couple. This distinction mattered to both of them, though neither said it. Like besties — the specific closeness of two people who have chosen each other&#x27;s company above all available alternatives and are doing so loudly enough that everyone on the floor has noticed.</p>
+        <p>The fire had caught. It was not yet what it would become.</p>
+        <p>That came later.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>Max noticed before either of them did.</p>
+          <p>This is how it usually goes — the outside eye</p>
+          <p>sees the shape of things before the people inside them</p>
+          <p>have stopped moving long enough to look.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="real-s-1-5" data-sub-label="1.5 — The Week at Rohan&#x27;s">1.5 — The Week at Rohan&#x27;s</h3>
+        <p>My friend Rohan&#x27;s wife was going to her hometown for a week.</p>
+        <p>He called it a bro week. Made it sound like an event. I said yes without thinking much about it — it was a week, it was Rohan, it was the kind of casual plan that friends make without ceremony.</p>
+        <p>I told Daayan.</p>
+        <p>I told her as information. Not as a question, not as something I was seeking her opinion on. We were friends. Friends inform each other of things.</p>
+        <p>She went quiet.</p>
+        <p>Her specific quiet — the one where the temperature drops a few degrees and you feel it before you understand it.</p>
+        <p>&quot;Don&#x27;t go,&quot; she said.</p>
+        <p>&quot;It&#x27;s just a week.&quot;</p>
+        <p>&quot;I know. Don&#x27;t go.&quot;</p>
+        <p>I remember being confused by this. We were friends. I had friends. Friends had other friends. This was not complicated.</p>
+        <p>&quot;I&#x27;ll be back in a week,&quot; I said. &quot;It&#x27;s fine.&quot;</p>
+        <p>She did not argue further. She went quiet in a different way — the way of someone who has said what they wanted to say and is now waiting to see what you do with it.</p>
+        <p>I went to Rohan&#x27;s.</p>
+        <p>The second day was the office function. Traditional dress day — one of those HR events that everyone complains about and then secretly enjoys. The building was full of colour and noise and the specific energy of people who have been given permission to be less professional for an afternoon.</p>
+        <p>I got there and found the floor.</p>
+        <p>She was in the corridor with her colleagues. Taking pictures. Laughing at something on someone&#x27;s phone. The group was animated, the light in the corridor was good, everyone was doing the thing you do at office functions which is performing enjoyment whether or not you feel it.</p>
+        <p>I went toward her.</p>
+        <p>She looked up. She saw me. She looked back down.</p>
+        <p>I thought: okay, she&#x27;s busy.</p>
+        <p>I tried again ten minutes later. Same thing.</p>
+        <p>And again. Same thing.</p>
+        <p>Now something shifted in me — not hurt exactly, not yet, more like confusion with an edge to it. We had spent every free minute together for weeks. We had a language. And she was using that language right now to say something I did not know how to read.</p>
+        <h3 class="sub-section-heading" id="real-s-1-6" data-sub-label="1.6 — The Corridor and The Photograph">1.6 — The Corridor and The Photograph</h3>
+        <p>He found her in a corner corridor.</p>
+        <p>The building was a pentagon — one of those corporate structures that prioritised geometry over practicality, full of angled corridors that led to unexpected corners. The corner he found her in was one of those — open to the air on one side, private enough that the sound of the function did not quite reach.</p>
+        <p>He took her hand.</p>
+        <p>Not gently. Not forcefully. Just — took it, the way you take someone&#x27;s hand when you have decided that the conversation you need to have requires their full attention.</p>
+        <p>&quot;What is happening,&quot; he said. Not a question. A statement handed to her.</p>
+        <p>She looked at him. Her eyes were full in the way of someone who has been holding something carefully for several days and is now very close to the limit of what careful can do.</p>
+        <p>&quot;It&#x27;s been a long time we are always together,&quot; she said. &quot;And you made this decision without asking me. I didn&#x27;t like it.&quot;</p>
+        <p>Pruthvi stood very still.</p>
+        <p>Inside: a feeling he had no name for. Not guilt — he had felt guilt before and this was different. Not love — he had felt that too, or believed he had, and this was also different. It was more like the moment you realise you are standing in a room you did not know you had walked into. The door is behind you. The room is warm. You have been here long enough that leaving would require an effort you are not sure you want to make.</p>
+        <p>Outside: calm. Measured. The version of himself he had learned to deploy when something was happening that he did not fully understand — present, steady, not showing the inside.</p>
+        <p>&quot;I&#x27;ll come back tomorrow,&quot; he said. &quot;First thing.&quot;</p>
+        <p>She nodded. Not fully satisfied. But she nodded.</p>
+        <p>He was back at Rohan&#x27;s that evening to pack.</p>
+        <p>He was back in Pune the next morning.</p>
+        <p>He had packed in eight minutes. He did not examine the speed.</p>
+        <p>After everything was said, they moved to the main entrance corridor — the one facing the office door, the only stretch of space that felt like theirs right now, where the function noise receded to the background.</p>
+        <p>She took out her phone.</p>
+        <p>She held it out to him. A wordless instruction.</p>
+        <p>He took it. She stepped beside him. Her hand found his waist — easy, natural, without announcement. He put his arm around her shoulder, gently, the way you hold something you have just realised you do not want to drop.</p>
+        <p>He pressed the shutter.</p>
+        <p>The function was happening somewhere behind them. The corridor light was ordinary. Neither of them looked like they were trying to look like anything.</p>
+        <p>It was the best picture of theirs.</p>
+        <p>He still has it. He knows exactly where it is. His phone wallpaper is a different picture — a fun moment, both of them laughing at something — but the corridor photograph exists in its own folder, in its own category of things that are kept without needing to be looked at.</p>
+        <p>Some photographs are not for looking. They are for knowing they exist.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>He came back the next morning. Eight minutes to pack.</p>
+          <p>She had asked him not to go.</p>
+          <p>He had gone anyway, and come back anyway.</p>
+          <p>Neither of them talked about what this meant.</p>
+          <p>The photograph existed. That was enough, for now.</p>
+        </blockquote>
+        <blockquote class="recap-quote">
+          <div class="quote-sigil" aria-hidden="true">✦ &nbsp; ✦ &nbsp; ✦</div>
+          <p>A 4 AM city and a bike and a hair clutcher in a jacket pocket.</p>
+          <p>A mall and a lie about smoking and a conversation that ran past midnight.</p>
+          <p>Max&#x27;s knowing pause. Two gestures in a parking lot.</p>
+          <p>A function day and a pentagon corridor and a hand taken without ceremony.</p>
+          <p>A promise. A photograph.</p>
+          <p>This is how it begins — not with a decision</p>
+          <p>but with a series of small moments</p>
+          <p>that are only visible as a beginning from the other side of them.</p>
+        </blockquote>
+        <aside class="daayan-pov">
+          <div class="daayan-pov-header">~ ~ ~ DAAYAN ~ ~ ~</div>
+          <p>She knew, when she said don&#x27;t go, that she had no right to say it.</p>
+          <p>They were friends. She understood this completely and said it anyway.</p>
+          <p>What she could not explain was that his absence felt like a test she had not agreed to take. They had built something in those weeks — something with a specific texture and warmth. And he had walked away from it as if it were furniture rather than architecture.</p>
+          <p>When he came back the next morning she felt something she did not let herself name.</p>
+          <p>She took out her phone and asked him to take a picture. This was the most honest thing she knew how to do with what she was feeling.</p>
+          <p>She looked at the picture afterwards. She looked good in it. So did he.</p>
+          <p>She saved it and said nothing.</p>
+        </aside>
       </div>
     </section>
 
     <div class="section-divider"><span class="dot"></span></div>
 
-    <!-- ── Continue ── -->
-    <div class="continue-reading">
-      <p>Continue reading…</p>
-      <div class="coming-soon">Full novel coming soon</div>
+    <!-- ── CHAPTER TWO ── -->
+    <section class="book-section" id="real-chapter-two" data-toc-label="Chapter Two" data-toc-sub="हमारा वक्त (Our Time)">
+      <h2 class="chapter-heading">CHAPTER TWO</h2>
+      <div class="chapter-subtitle hindi">हमारा वक्त</div>
+      <div class="chapter-english-subtitle">(Our Time)</div>
+      <div class="chapter-prose">
+        <h3 class="sub-section-heading" id="real-s-2-1" data-sub-label="2.1 — Two Worlds, One Schedule">2.1 — Two Worlds, One Schedule</h3>
+        <p class="first-para">Night shift has its own logic.</p>
+        <p>The world outside runs on a schedule that night shift workers observe from a distance, like watching a film in a language you understand but do not speak. Meetings happen in the morning. Decisions get made in afternoons. The city&#x27;s official life — traffic, commerce, the visible performance of productivity — runs its course while the night shift is asleep.</p>
+        <p>And then at 9 PM the igloo opens.</p>
+        <p>This is what Pruthvi called it, privately. The igloo. A sealed world with its own temperature, its own population, its own rules. The floor at 3 AM was genuinely different from the floor at 3 PM — quieter and louder at the same time, the quiet of fewer people and the loud of no one watching, the specific freedom of a workplace after the management has gone home.</p>
+        <p>He had been living in the igloo long enough that the daytime felt borrowed. His real hours were these.</p>
+        <p>She had been in the igloo too. Different department, same hours, same sealed world.</p>
+        <p>Now she was leaving it.</p>
+        <p>They absconded together.</p>
+        <p>One day they looked at each other and a four-minute conversation produced a decision that changed several things. They did not go in the next morning.</p>
+        <p>The phones started immediately. Alstern, Paige, Samuel, Max — the inner circle, the people Pruthvi had built relationships with carefully and maintained well, the people who knew him as reliable, dependable, the version of himself he presented during business hours.</p>
+        <p>They knew, of course, that the two of them had left together. An office is a closed system. Information travels at the speed of observation.</p>
+        <p>By that day they had convinced him to return. He went back.</p>
+        <p>She did not.</p>
+        <p>He filed this difference away. He was building a habit of filing things.</p>
+        <p>He returned to the office. She returned to her flat and to the specific freedom of having no schedule. Different departments, different choices, different versions of the same decision.</p>
+        <p>Pruthvi went back to the igloo. He maintained his office gang — Alstern who had become something like a mentor, Paige who he had started calling didi in the way you give someone a title that means something, Samuel the admin who knew everything about everyone, Max who noticed things.</p>
+        <p>He maintained these relationships carefully. He maintained Daayan carefully.</p>
+        <p>He had learned, without being taught, to keep his worlds from touching.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>He went back. She didn&#x27;t.</p>
+          <p>He told himself this was just different choices.</p>
+          <p>He did not examine what it meant that he always returned</p>
+          <p>and she always found a way to leave.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="real-s-2-2" data-sub-label="2.2 — Fevi Quick">2.2 — Fevi Quick</h3>
+        <p>What followed was the fevi quick phase.</p>
+        <p>This was Daayan&#x27;s word for it — fevi quick, the adhesive, the one that bonds permanently. She said it as a joke during one of their early morning conversations, after his shift ended and she had come to pick him up and they had ended up sitting on the stairs of her building for two hours instead of going inside.</p>
+        <p>She was jobless. Her schedule was entirely free. Her friend lived downstairs in the same building — a constant presence who would come up or be gone at various hours — and other than that her days were hers to arrange as she chose.</p>
+        <p>She chose them around him.</p>
+        <p>His night shift ended at the hour when Pune was just beginning to wake up. The milkmen had been. The first autos were on the road. The sky was the specific colour it turns when the night has finished but the day has not fully committed. This was when he called her. This was when she came.</p>
+        <p>Nobody else existed at this hour. Not really.</p>
+        <p>They had no single place they went. This was the thing about those months — they were known everywhere and tied to nowhere. Multiple tea stalls across the neighbourhood, and at each one the owner had learned their order without being asked. A table that was understood to be theirs when they arrived. A gesture of recognition that required no words.</p>
+        <p>The neighbourhood knew them the way neighbourhoods know people who appear together consistently — not as a category, just as a fact. Those two. Always around.</p>
+        <p>His flat. Her flat. The building stairs. The road between. The tea stalls. The random walls and steps and corners of a city that becomes intimate when you have spent enough late nights in it.</p>
+        <p>She was also struggling financially — the gap between one job and the next is longer than it looks from the outside, and Pune does not reduce its cost of living out of sympathy. He helped. Rent. Daily expenses. The practical scaffold of staying afloat.</p>
+        <p>He did not think of it as anything except what you do for someone who matters to you.</p>
+        <p>She accepted it the way you accept things from someone you trust completely — without ceremony, without keeping score.</p>
+        <p>Neither of them was keeping score. This would matter later.</p>
+        <p>Her flat felt like trust made physical.</p>
+        <p>It was not large. Rented spaces in Pune rarely are. But it had the quality of a place that has been lived in honestly — things where they were put down, not where they were supposed to go. A kitchen that was used. A balcony that served as an extra room. The specific warmth of a space where the performance of living has been dropped.</p>
+        <p>He was comfortable there in a way he was comfortable very few places.</p>
+        <p>She was comfortable with him there in a way she was comfortable with very few people.</p>
+        <p>They talked about everything. Office gossip — the endless supply of it that a workplace provides, the small dramas and alliances and the ones who were definitely going to get fired. Their pasts — her life before this city, his life before this job, the specific pleasure of telling your history to someone who is hearing it for the first time.</p>
+        <p>She was not a good listener. She had too many of her own thoughts to let someone else&#x27;s sit undisturbed for long. But she was the right kind of not-good-listener.</p>
+        <p>He talked anyway. He told her things he did not tell Alstern or Max or anyone in the office gang.</p>
+        <p>The two worlds were still separate. But the Daayan world was the real one.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>She called it fevi quick — the adhesive that bonds permanently.</p>
+          <p>She said it as a joke.</p>
+          <p>Neither of them laughed for very long.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="real-s-2-3" data-sub-label="2.3 — She Got a Job and Disappeared">2.3 — She Got a Job and Disappeared</h3>
+        <p>She got a job.</p>
+        <p>Day shift. A different company, a different building, a different rhythm. The logical next step. The right outcome. I was pleased for her.</p>
+        <p>Then she disappeared.</p>
+        <p>Not dramatically. No fight, no final message. The replies just got slower. Then occasional. Then the specific silence of someone who is present in the world but absent from yours.</p>
+        <p>Three weeks.</p>
+        <p>I know the exact length because I counted in the way you count things you are trying not to count. Her Instagram showed her at her new office, at a movie with colleagues, at a rooftop somewhere on a Saturday evening, laughing at something I was not part of.</p>
+        <p>I watched. I did not text.</p>
+        <p>This cost me something I did not fully account for at the time — the discipline of not reaching, of giving space I had not been asked to give, of performing the kind of friendship that does not need constant confirmation.</p>
+        <p>I was very good at it on the outside.</p>
+        <p>On the inside I was running the particular loop that runs when someone you have gotten used to suddenly stops being available. The checking. The interpreting. The specific mental exercise of deciding what silence means.</p>
+        <p>She called after three weeks.</p>
+        <p>I picked up.</p>
+        <p>We talked. At some point I said: you disappeared. I was here, every day, and then you weren&#x27;t, and I could see on Instagram that you were fine.</p>
+        <p>She was quiet for a moment. Then she said she was sorry.</p>
+        <p>I said: I don&#x27;t need sorry. I just need to understand.</p>
+        <p>She said: I needed some time for myself. To be somewhere where nobody knew the last few months. To just — be a new person for a while.</p>
+        <p>I understood this. I did not say so immediately. I let the understanding arrive at its own pace.</p>
+        <p>She apologised again. I accepted. We continued.</p>
+        <p>What neither of us said: this was the shape of things now. Close, then distant, then close again. The pattern was already a pattern. It had a rhythm. I was learning to recognise it.</p>
+        <p>I told myself I was fine with it.</p>
+        <p>I was not fine with it. But I had not yet figured out what to do with that.</p>
+        <h3 class="sub-section-heading" id="real-s-2-4" data-sub-label="2.4 — Same Building, Different Floor">2.4 — Same Building, Different Floor</h3>
+        <p>The universe has a sense of humour.</p>
+        <p>The office shifted buildings. New location, better facilities, management pleased with themselves. Pruthvi was not thinking about the building. He was thinking about the address when he heard it.</p>
+        <p>Her office was in the same building.</p>
+        <p>Same building. Different floors. The same lift, the same parking, the same tea tapri on the ground floor.</p>
+        <p>They started meeting again. The logistics made it inevitable and both of them were, privately, looking for a reason. The same lift, ridden at slightly different times. The tapri on the ground floor where their schedules occasionally overlapped. The parking lot where the day shift ended as the night shift arrived.</p>
+        <p>Things felt like before. The rhythm reassembled itself without effort.</p>
+        <p>He was happy about this.</p>
+        <p>He was not paying attention to what he should have been paying attention to — that the fevi quick phase was over, that she had learned things in its absence, that the person who came back after three weeks was not quite the same person who had left.</p>
+        <p>He was too busy being glad she was back to ask what she had brought with her.</p>
+        <blockquote class="recap-quote">
+          <div class="quote-sigil" aria-hidden="true">✦ &nbsp; ✦ &nbsp; ✦</div>
+          <p>The igloo and the early mornings. Her flat and the building stairs.</p>
+          <p>Multiple tea stalls where everyone knew their order.</p>
+          <p>He helped her stay afloat. She came and went.</p>
+          <p>He watched her Instagram for three weeks and did not text.</p>
+          <p>She called. He picked up.</p>
+          <p>The office moved to her building.</p>
+          <p>He called it luck. It was not luck.</p>
+          <p>It was the shape of a thing that had decided not to end.</p>
+        </blockquote>
+        <aside class="daayan-pov">
+          <div class="daayan-pov-header">~ ~ ~ DAAYAN ~ ~ ~</div>
+          <p>When she got the job she needed space the way you need air after being underwater.</p>
+          <p>The fevi quick months had been good — genuinely good, the kind of time that you look back on later and understand was its own complete thing. But they had also been dense. Pruthvi was everywhere. In every hour, every decision, every morning.</p>
+          <p>The new job was hers. Her desk, her colleagues, her name on the attendance sheet. Nobody knew anything.</p>
+          <p>She posted the Instagram stories intentionally. Not cruelly — she was not trying to hurt him. But she knew he was watching, and she needed him to see that she was fine. That she could be fine.</p>
+          <p>She called after three weeks because she missed her friend. Not the version of him that needed her to need him. The other version — the one who had tied her hair on a moving bike at 4 AM, the one who had come back from Rohan&#x27;s in eight minutes.</p>
+          <p>She missed that person.</p>
+          <p>She called.</p>
+          <p>She did not examine what it meant that she always came back.</p>
+          <p>Not yet.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="section-divider"><span class="dot"></span></div>
+
+    <!-- ── CHAPTER THREE ── -->
+    <section class="book-section" id="real-chapter-three" data-toc-label="Chapter Three" data-toc-sub="खींचतान (The Pull)">
+      <h2 class="chapter-heading">CHAPTER THREE</h2>
+      <div class="chapter-subtitle hindi">खींचतान</div>
+      <div class="chapter-english-subtitle">(The Pull)</div>
+      <div class="chapter-prose">
+        <h3 class="sub-section-heading" id="real-s-3-1" data-sub-label="3.1 — The Boy on Her Screen">3.1 — The Boy on Her Screen</h3>
+        <p class="first-para">She started liking someone.</p>
+        <p>Pruthvi noticed the way you notice a change in weather — not a single moment but a gradual shift in pressure. She was still there, still present, but her attention had developed a new direction. Someone at her new office. Someone who made her laugh in a specific register he had not heard before.</p>
+        <p>He told himself it was fine. He was her friend. Friends wanted each other to be happy.</p>
+        <p>He believed this completely and felt something opposite underneath it.</p>
+        <p>The unnamed feeling — he searched for the right word for it during the three weeks of watching it arrive. Not ego, though it wore ego&#x27;s clothes. Not jealousy, though it had jealousy&#x27;s temperature. Not love, though it had love&#x27;s specific neediness.</p>
+        <p>It was closer to: I have given everything this relationship has asked of me. I showed up every time. I came back from Rohan&#x27;s in eight minutes. I paid rent and held space and picked up every single time she called. And now some person who has been here for five minutes is getting the version of her that I built.</p>
+        <p>He knew this was not a fair feeling.</p>
+        <p>It was the feeling anyway.</p>
+        <h3 class="sub-section-heading" id="real-s-3-2" data-sub-label="3.2 — The Replies">3.2 — The Replies</h3>
+        <p>I am not proud of this part.</p>
+        <p>I want to say that first, clearly, before I tell it. Not as a disclaimer — as a fact that I have arrived at after enough time to see it properly.</p>
+        <p>She would come to me when things with him were confusing. This was still the shape of us — when something was difficult, she thought out loud to me. I had been the person she thought out loud to for long enough that it was automatic.</p>
+        <p>I listened. I was good at listening.</p>
+        <p>And then I started doing something else.</p>
+        <p>She would show me his messages. She would ask what to say. And I told her. Carefully. With the specific intelligence of someone who understood exactly which words create distance and was choosing them deliberately while telling himself he was simply helping.</p>
+        <p>I made her replies. She sent them.</p>
+        <p>He was talking to her. He was talking to me.</p>
+        <p>I told myself I was protecting her. From someone who was not right for her. From a situation that would not work out.</p>
+        <p>I was not protecting her. I was protecting my position. These are not the same thing.</p>
+        <p>I engineered the ending of that relationship so thoroughly that even if he wanted to return he could not find the door.</p>
+        <p>I did not plan this. I want to say that too — not as an excuse but as the truth. There was no morning where I woke up and decided to do this. It happened gradually. Each step felt small enough to justify. Each justification led to the next step.</p>
+        <p>This is how certain things happen. Not with a decision. With a series of small decisions that are only visible as one large decision from the other side of them.</p>
+        <p>She was free again.</p>
+        <p>I felt, briefly, something I told myself was relief.</p>
+        <p>It was not relief.</p>
+        <p>It was the feeling of someone who has gotten what they wanted and is now standing in the rubble of getting it, realising that wanting something and it being good for you are entirely different categories.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>He did not plan it. This is true.</p>
+          <p>He also did not stop. This is equally true.</p>
+          <p>Between those two facts lives everything that matters.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="real-s-3-3" data-sub-label="3.3 — Roles Reversed">3.3 — Roles Reversed</h3>
+        <p>Then Pruthvi lost his job.</p>
+        <p>The details are their own story — an accumulation of things, the way job losses usually are, one situation leading to another until the situation becomes untenable.</p>
+        <p>Four months.</p>
+        <p>He was jobless for four months. And she — the person whose relationship he had just dismantled from the inside, whose trust he had used as a tool — took care of him. Completely. Every expense, top to bottom. Rent. Food. The daily costs of existing in a city that does not care about your circumstances.</p>
+        <p>She did this without keeping score.</p>
+        <p>She did this without mentioning the irony of it — that she was financially supporting the person who had just sabotaged her relationship. Either she did not fully know yet, or she did know and chose this anyway. Either version of her is remarkable.</p>
+        <p>He let her. He is honest about this now. He let her take care of him while knowing what he had done.</p>
+        <p>This is the most complicated part of the story. It does not resolve cleanly. It is simply what happened.</p>
+        <p>Four months have a texture. The first month is the shock of the new situation — the adjustment to time that has no structure, to days that require filling from scratch. The second month is something close to peace, or its imitation. The third month starts to feel like sinking. The fourth is just getting through it.</p>
+        <p>She was there for all of it.</p>
+        <p>Not because she owed him anything. Not because she had not noticed things. But because this was who she was — when someone she cared about was struggling, she showed up. Fully. Without calculation.</p>
+        <p>He understood, during those four months, what it meant to be taken care of by someone who does not need anything in return.</p>
+        <p>He understood it and did not know what to do with the understanding.</p>
+        <p>He filed it. The drawer was getting heavy.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>She paid his rent and never mentioned it.</p>
+          <p>Not once. Not even later, when she had every reason to.</p>
+          <p>This is the kind of thing people do</p>
+          <p>when they love someone without a name for it.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="real-s-3-4" data-sub-label="3.4 — She Learns to Read the Room">3.4 — She Learns to Read the Room</h3>
+        <p>Daayan was not unobservant.</p>
+        <p>She had five years on him and the specific intelligence of someone who had learned, early, to read rooms before entering them. She had been filing things of her own. The moments that did not quite add up. The advice that shaped outcomes a little too precisely. The specific quality of his investment in her relationships — too present, too opinionated, too certain about what was wrong with each person she liked.</p>
+        <p>She did not confront him directly. This was not cowardice. It was the calculation of someone who understood that confronting him would require her to also confront what she had allowed. She had handed him her phone. She had asked what to say. She had not been innocent in the conditions that made things possible.</p>
+        <p>So she did what she did when something needed to change but she could not change it loudly: she started creating distance. Slowly. Carefully. The way you lower a temperature rather than switching it off.</p>
+        <p>He noticed immediately.</p>
+        <p>He did what he always did when he felt her leaving: he held on tighter. More messages. More presence. The specific desperation of someone watching something they do not know how to keep without gripping it.</p>
+        <p>She pulled harder.</p>
+        <p>He held tighter still.</p>
+        <p>Steven watched this for a while. He was the kind of friend who observed carefully and said very little until he had something worth saying. One evening, when the three of them were together and the tension between Pruthvi and Daayan had made the air thick enough to notice, he said something light that broke nothing and defused everything.</p>
+        <p>Afterwards, privately, he told Pruthvi: yaar, you need to give her room to breathe.</p>
+        <p>Pruthvi said he knew.</p>
+        <p>He did not know. Or he knew and could not make his hands do the knowing.</p>
+        <h3 class="sub-section-heading" id="real-s-3-5" data-sub-label="3.5 — The Second Boy">3.5 — The Second Boy</h3>
+        <p>I helped her find the next one.</p>
+        <p>I know how this sounds. I am telling it anyway because the truth of it matters more than how it sounds.</p>
+        <p>She mentioned someone — a friend of a friend, someone she thought was interesting. She said it the way she said things to me: thinking out loud, without expectation, just sharing a thought.</p>
+        <p>I encouraged it.</p>
+        <p>I said: yes, talk to him. He sounds like someone worth knowing.</p>
+        <p>I believed this while I was saying it. I also, in a part of myself I was not examining, believed that this one would also end. That endings were structural to her relationships. That she would come back as she always had.</p>
+        <p>I had started treating her departures as temporary by definition.</p>
+        <p>This is what happens when you stop asking whether someone wants to be there and start assuming they will return. You stop seeing the person and start seeing the pattern.</p>
+        <p>She started seeing him. I watched.</p>
+        <p>I fought with her more in that period than in all the years before combined. Not about him directly — about everything adjacent. Her availability. Her priorities. The way she was less present in our conversations. I found reasons to be frustrated that had nothing to do with the reasons I was actually frustrated.</p>
+        <p>She held the line. She had learned things. She did not let me in the way she had before — did not hand me her phone, did not ask what to say, did not give me the access I had used badly.</p>
+        <p>I resented this. I am saying it plainly: I resented that she had learned to protect herself. From me, specifically, though I could not say that at the time.</p>
+        <p>Then his company transferred him. Another city. The relationship ended the way long-distance relationships end when both people are honest about what distance means.</p>
+        <p>She called me.</p>
+        <p>I picked up before the second ring.</p>
+        <p>Steven, when he heard about it later, said only: bhai, you need to look at yourself.</p>
+        <p>I said I knew.</p>
+        <p>I was beginning to, actually. The beginning was just the most uncomfortable part.</p>
+        <blockquote class="recap-quote">
+          <div class="quote-sigil" aria-hidden="true">✦ &nbsp; ✦ &nbsp; ✦</div>
+          <p>The unnamed feeling with a drawer full of evidence.</p>
+          <p>His words in her mouth, sent to someone else.</p>
+          <p>Four months where she paid his rent and said nothing.</p>
+          <p>Her learning to lock the doors he had previously walked through.</p>
+          <p>The second boy, found with his help, defended with everything she had.</p>
+          <p>Steven&#x27;s quiet voice: yaar, give her room.</p>
+          <p>She called when it ended. He picked up before the second ring.</p>
+          <p>The pattern had a name now.</p>
+          <p>Neither of them said it.</p>
+        </blockquote>
+        <aside class="daayan-pov">
+          <div class="daayan-pov-header">~ ~ ~ DAAYAN ~ ~ ~</div>
+          <p>She figured out about the replies during the second relationship.</p>
+          <p>A conversation where something he said did not match anything she had told him. She held that mismatch up to the light. She looked at it for a long time.</p>
+          <p>She did not confront him. She knew that confronting him would require her to also say: I handed you my phone. I let you become the person I asked for advice. I made the conditions that made this possible.</p>
+          <p>She had not been innocent. This was the hardest part to sit with.</p>
+          <p>So she did not make it about what he had done. She made it about what she was going to do differently.</p>
+          <p>She locked the doors.</p>
+          <p>When he lost his job she helped him anyway. People ask her — in the version of the story where she tells it — why. She does not have a clean answer.</p>
+          <p>The closest she can get is: because it was him. Because underneath all of it, when something was stripped away and there was just a person who needed help, it was him. And she could not not.</p>
+          <p>She does not know if this is love or habit or something that does not have a word yet.</p>
+          <p>She helped him anyway.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="section-divider"><span class="dot"></span></div>
+
+    <!-- ── CHAPTER FOUR ── -->
+    <section class="book-section" id="real-chapter-four" data-toc-label="Chapter Four" data-toc-sub="टूटना (The Breaking)">
+      <h2 class="chapter-heading">CHAPTER FOUR</h2>
+      <div class="chapter-subtitle hindi">टूटना</div>
+      <div class="chapter-english-subtitle">(The Breaking)</div>
+      <div class="chapter-prose">
+        <h3 class="sub-section-heading" id="real-s-4-1" data-sub-label="4.1 — The Joke That Was Not a Joke">4.1 — The Joke That Was Not a Joke</h3>
+        <p class="first-para">It started with a joke.</p>
+        <p>They were with the office group — Alstern, Paige, Samuel, Max. The inner circle. An evening that had the quality of evenings that are going well: loose, warm, people at the version of themselves they are when they feel safe.</p>
+        <p>Pruthvi had built these relationships carefully. With Alstern he had something like respect that had grown into genuine closeness. Paige — didi, he had started calling her, and she had accepted the title in the way of someone who understood what it was being offered. Samuel who knew everything and shared selectively. Max who noticed things and said only what was worth saying.</p>
+        <p>He had maintained these relationships alongside his life with Daayan by keeping the two entirely separate. The office gang knew she existed. They had met her on occasions — parties where she came because she came with Pruthvi, events where the circles briefly overlapped. But they did not know the shape of things. He had made sure of this.</p>
+        <p>The two worlds had never touched.</p>
+        <p>Until tonight.</p>
+        <p>Alstern made a joke.</p>
+        <p>About Daayan. About the two of them. The specific kind of joke that has a question inside it dressed as humour — the kind that reveals what someone actually thinks while giving them the exit of having been joking if the reaction is bad.</p>
+        <p>The room had the quality of a room waiting to see what happens next.</p>
+        <p>Pruthvi felt something rise in his chest that had nothing to do with the evening or the company or the carefully maintained relationships. It had to do with: she is not here to defend herself. It had to do with: you do not get to do that. It had to do with something older and more accumulated than this room — years of holding things, of filing things, of maintaining the version of himself that managed everything cleanly.</p>
+        <p>He said something back to Alstern.</p>
+        <p>Then more.</p>
+        <p>Then the kind of more that cannot be taken back.</p>
+        <p>He put it in the group chat too.</p>
+        <p>This is the detail that made it permanent.</p>
+        <h3 class="sub-section-heading" id="real-s-4-2" data-sub-label="4.2 — His House, Her Alone">4.2 — His House, Her Alone</h3>
+        <p>By the next day it had become a family matter.</p>
+        <p>They came to his house — the office people, the people who had been in the group chat, the people who had been in the room. They came with the specific energy of people who have decided to resolve a situation and have chosen the resolution in advance.</p>
+        <p>His father was there.</p>
+        <p>The two worlds — the one Pruthvi had shown his office gang and the one that existed with Daayan, the two versions of himself he had kept carefully separate for years — were in the same room.</p>
+        <p>And Daayan was there too.</p>
+        <p>She had been brought, or come, into a room full of his people. His family, his colleagues, his history. The thing being discussed was her — her and Pruthvi and what their friendship meant and what kind of person Pruthvi was and the version of events that made the most dramatic sense.</p>
+        <p>She sat in that room.</p>
+        <p>He was in the room.</p>
+        <p>Then he was not.</p>
+        <h3 class="sub-section-heading" id="real-s-4-3" data-sub-label="4.3 — ₹3000 and Sandals">4.3 — ₹3000 and Sandals</h3>
+        <p>I want to explain what happened but I am not sure explaining is the right word for it.</p>
+        <p>I was in the room. My father was there. The people from the office were saying things — presenting a version of events that I recognised as selective, assembling the facts that served the case they had decided to make.</p>
+        <p>Daayan was in the corner of my peripheral vision.</p>
+        <p>I could feel the quality of her presence without looking at her. Alone. In a room where everyone else had a side and her side was also, essentially, mine — and I was in the process of being unable to be anyone&#x27;s side.</p>
+        <p>I understood I was about to fail her completely. The understanding arrived fully formed, not as a thought but as a physical thing, like something settling in my chest.</p>
+        <p>I stood up.</p>
+        <p>I walked out of the room. Out of the flat. Down the stairs. Through the building gate. Into the street.</p>
+        <p>T-shirt. Hoodie. Jeans. Sandals.</p>
+        <p>Three thousand rupees in my pocket.</p>
+        <p>I did not look back. I did not take my phone.</p>
+        <p>She was still in that room.</p>
+        <p>I have thought about this more than almost anything else. She was in a room full of my people — my family, my colleagues, my complications — and I had left her there. Not because I did not care. Because I was in the process of becoming someone who could not stay, and staying would have required me to be a version of myself I had already left behind by the time I reached the street.</p>
+        <p>This does not excuse it.</p>
+        <p>I called my most trusted friend from a borrowed phone — yes, that is how completely I had left. He met me. He sat with me through the night asking the right questions, which were mostly: now what.</p>
+        <p>I did not have an answer.</p>
+        <p>By 4 AM — the same hour the city had first given her to me, on the back of her bike, a different night — I had a direction.</p>
+        <p>Goa.</p>
+        <p>I had no specific reason for Goa except that it was far enough to constitute a real departure and I had heard it was the kind of place where a person could disappear without it being unusual.</p>
+        <p>I left the next morning.</p>
+        <p>I did not tell her.</p>
+        <h3 class="sub-section-heading" id="real-s-4-4" data-sub-label="4.4 — The Businessman&#x27;s Five Minutes">4.4 — The Businessman&#x27;s Five Minutes</h3>
+        <p>Goa receives a certain kind of person.</p>
+        <p>The ones who arrive without luggage. The ones who are walking away from something and have not yet worked out what they are walking toward. The city has a particular patience for this — it has seen enough arrivals of this kind to have stopped being surprised by them.</p>
+        <p>Pruthvi arrived with three thousand rupees, sandals, and no plan.</p>
+        <p>He did what people do when they have no plan: he moved. He walked the streets without direction. He sat at places and then left. He found himself returning to the same spots without meaning to — the habit of a person who loops, circling the same points, looking for the thing that makes them make sense.</p>
+        <p>A man noticed.</p>
+        <p>Not someone Pruthvi knew. Someone who had simply been in the same area long enough to observe that this person had passed this point several times and was still moving with the quality of someone who is lost rather than someone who is going somewhere.</p>
+        <p>He asked.</p>
+        <p>Pruthvi gave him the short version. The argument. The group chat. The house. The walk out. The three thousand rupees. The sandals.</p>
+        <p>The man listened without interrupting. This was a skill Pruthvi noticed and appreciated.</p>
+        <p>Then he said: come with me.</p>
+        <p>He took him to a businessman — someone who had the quality of a person who has assessed many situations quickly and is comfortable making decisions on partial information. He gave Pruthvi five minutes.</p>
+        <p>Pruthvi gave him five minutes of honesty. Not the managed version, not the version he had been presenting to his office gang for years. The actual version.</p>
+        <p>The businessman looked at him for a moment after he finished.</p>
+        <p>Then he said: from today I will take care of everything.</p>
+        <p>He meant it.</p>
+        <p>Pruthvi started working. He was good at it — he had always been good at things when he was not consuming himself with something else. He found a routine. He found, in the novelty of a new city and a job that nobody had any context for, a version of himself that had been waiting under the managed version.</p>
+        <p>He did not contact Daayan.</p>
+        <p>For the first time in years, he did not reach for the phone.</p>
+        <h3 class="sub-section-heading" id="real-s-4-5" data-sub-label="4.5 — The Pride of Silence">4.5 — The Pride of Silence</h3>
+        <p>Let me tell you what it felt like to not call her.</p>
+        <p>It felt like standing on a high place and discovering, for the first time, that you are not afraid of heights.</p>
+        <p>I had spent years in the orbit of her attention. Leaning toward it when it was there, aching when it wasn&#x27;t. I had cried — more than once, in the private specific way, certain nobody was watching — because she had not replied in two days. I had begged, in the language that is not quite begging but functions identically, for her to stay, to talk to me, to confirm that I still existed in her world.</p>
+        <p>And now I was in Goa. Working. Sleeping. Eating food I had never eaten before. Meeting people who knew nothing about any of it — not the hair clutcher or the corridor or the photograph or the replies or the job losses or any of it.</p>
+        <p>Not calling.</p>
+        <p>Not because I had stopped thinking about her — I had not stopped. Her absence had the quality of a phantom limb: persistent, specific, the ghost of a habit reaching for something that was not there.</p>
+        <p>But I did not call.</p>
+        <p>I had decided, in the wordless way of decisions made at 4 AM with sandals and three thousand rupees, that she believed everything was my fault.</p>
+        <p>And if she believed that, she would not forgive me.</p>
+        <p>And if she would not forgive me, then the only thing I had left was my silence — which was also, I discovered, something I had not known I possessed.</p>
+        <p>I was wrong about the belief. I was wrong about the forgiveness.</p>
+        <p>But the silence itself — the silence was real. And standing in it, after years of reaching, felt like a muscle I had never used discovering that it existed.</p>
+        <p>I was proud of myself in the uncomplicated way that people are proud of themselves when they have done the thing they thought they could not do.</p>
+        <p>The pride lasted until she called.</p>
+        <p>Then I understood that the silence and the peace were not the same thing. I had been confusing them. Standing on a high place is not the same as not being afraid of the fall.</p>
+        <blockquote class="recap-quote">
+          <div class="quote-sigil" aria-hidden="true">✦ &nbsp; ✦ &nbsp; ✦</div>
+          <p>A joke that could not be taken back.</p>
+          <p>A group chat that made it permanent.</p>
+          <p>She sat alone in a room full of his people.</p>
+          <p>He walked out with sandals and three thousand rupees.</p>
+          <p>A stranger in Goa who noticed he was circling.</p>
+          <p>A businessman with five minutes and one sentence.</p>
+          <p>The first long silence.</p>
+          <p>The pride of it.</p>
+          <p>She broke it.</p>
+        </blockquote>
+        <aside class="daayan-pov">
+          <div class="daayan-pov-header">~ ~ ~ DAAYAN ~ ~ ~</div>
+          <p>She stayed in that room for forty minutes after he left.</p>
+          <p>The door was not locked. Nobody was stopping her.</p>
+          <p>She stayed because leaving felt like agreeing with the version of the story being told — the version where she was the problem, where the friendship was a scandal, where two people who had simply been very close to each other were assembled into something else entirely.</p>
+          <p>She stayed because she was stubborn and would not give the room the satisfaction.</p>
+          <p>When she finally left she went home and sat in her flat in the dark.</p>
+          <p>She did not call him that night. She gave him the night.</p>
+          <p>When days passed and he did not contact her she understood he had gone somewhere far. She understood it the way she understood things about him — not from information but from the specific shape of an absence.</p>
+          <p>She was not going to chase him.</p>
+          <p>She had her own life. She had survived things. She would be fine.</p>
+          <p>She was fine.</p>
+          <p>She called him anyway, weeks later, when something happened that only he would understand.</p>
+          <p>This is the part she cannot fully explain, even to herself.</p>
+          <p>She has stopped trying.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="section-divider"><span class="dot"></span></div>
+
+    <!-- ── CHAPTER FIVE ── -->
+    <section class="book-section" id="real-chapter-five" data-toc-label="Chapter Five" data-toc-sub="चक्कर (The Loop)">
+      <h2 class="chapter-heading">CHAPTER FIVE</h2>
+      <div class="chapter-subtitle hindi">चक्कर</div>
+      <div class="chapter-english-subtitle">(The Loop)</div>
+      <div class="chapter-prose">
+        <h3 class="sub-section-heading" id="real-s-5-1" data-sub-label="5.1 — She Called Anyway">5.1 — She Called Anyway</h3>
+        <p class="first-para">She called me in Goa.</p>
+        <p>I had been there for weeks. Long enough to have a routine — a specific path through the day, people who recognised my face at the places I went, a version of normal that belonged to this city rather than the one I had left.</p>
+        <p>Her name appeared on the screen.</p>
+        <p>I did not pick up immediately. Not because I was playing a game — I want to be precise about this. I did not pick up because I needed a moment. I had spent weeks building a version of myself that was not oriented toward her. Picking up her call would require me to be, for the duration of that call, something adjacent to the old version.</p>
+        <p>I gave myself three hours.</p>
+        <p>Then I called back.</p>
+        <p>We talked for a long time — the first real conversation in weeks, the kind that fills in the absence with everything that accumulated during it. She did not ask where I was. I did not explain. We just talked, the way we always had, as if the gap were simply a gap and not the thing I had made it.</p>
+        <p>Somewhere in that conversation something became clear to me. Not as a thought — as a felt thing, the way certain truths arrive.</p>
+        <p>She will always call.</p>
+        <p>Not because she is in crisis. Not because she needs something I have and nobody else does. But because there is something between us that she cannot file away either. It lives in her the way it lives in me. Not as a plan or a decision. Just — as a fact.</p>
+        <p>I stopped being proud of my silence after that call.</p>
+        <p>Not because the silence had been wrong. But because I understood, finally, the difference between going quiet and being free. I had been treating them as the same thing. They were not the same thing.</p>
+        <p>Freedom would have meant not needing the three hours.</p>
+        <p>I needed exactly three hours. Sometimes I needed seven. Sometimes a day.</p>
+        <p>She knew I would call back. She knew the way she knew things about me — not from information but from the specific quality of our history. She called. She waited. She did not call again.</p>
+        <p>I called back.</p>
+        <p>This too was a language. One that required no explanation between speakers.</p>
+        <blockquote class="interlude-quote">
+          <div class="quote-sigil" aria-hidden="true">— ✦ —</div>
+          <p>She called from Goa. He waited three hours.</p>
+          <p>He had mistaken going quiet for being free.</p>
+          <p>She called and he understood they were not the same thing.</p>
+          <p>Freedom would have meant not needing the three hours.</p>
+        </blockquote>
+        <h3 class="sub-section-heading" id="real-s-5-2" data-sub-label="5.2 — The Archive">5.2 — The Archive</h3>
+        <p>People assume she calls because something is wrong.</p>
+        <p>Sometimes something is wrong. That was the earlier pattern — the depression, the relationship endings, the specific gravity of a bad period pulling her back to the person who had always been there for the bad periods.</p>
+        <p>But that is not what it is anymore.</p>
+        <p>What it is now is harder to name. It is more like: there are things that happened — in corridors and office buildings and Pune streets at 4 AM and Goa and the back of a bike with a hair clutcher in a jacket pocket — that exist as their own archive. A shared record. A thing that belongs equally to both of them and cannot be held by either one alone.</p>
+        <p>When something touches the archive — a song, a place, a feeling, the specific quality of a late Pune evening that carries a smell she cannot name but recognises — she needs to confirm that it is still there. That it was real. That she did not construct the whole thing from her own imagination.</p>
+        <p>He is the only one who can confirm it.</p>
+        <p>So she calls.</p>
+        <h3 class="sub-section-heading" id="real-s-5-3" data-sub-label="5.3 — The Shape of It Now">5.3 — The Shape of It Now</h3>
+        <p>This is what it looks like, years later.</p>
+        <p>Three months pass. Sometimes four. Sometimes the gap stretches to five or six — the interval is not fixed, which is part of what makes it what it is. A fixed interval would be a schedule. This is not a schedule. This is something that follows its own weather.</p>
+        <p>Something happens in her life. Not necessarily a crisis — sometimes it is simply a random Tuesday. Sometimes it is a song. Sometimes it is the specific quality of a late evening in Pune that carries a smell she cannot name but recognises.</p>
+        <p>She picks up her phone.</p>
+        <p>She calls once. Then once more after a few hours. She does not call continuously — she has her own rhythms, her own ways of waiting. Two calls with an interval between them. She knows he will answer. He knows she knows.</p>
+        <p>He sees her name.</p>
+        <p>His heartbeat does what it has always done when her name appears: accelerates. He has not been able to change this. He stopped trying.</p>
+        <p>He puts the phone face down.</p>
+        <p>Not because he will not answer. He will answer. He has always answered and he will always answer, and the part of him that is most honest about itself does not want this to be different.</p>
+        <p>He puts it face down because he needs a moment. To set aside whatever the day has made him. To find, underneath it, the version of himself that she calls for — the one that exists in the archive, the one that knows the whole story, the one she confirmed into existence the first time she handed him her phone in a corridor.</p>
+        <p>Two hours. Sometimes three.</p>
+        <p>He gives himself the time.</p>
+        <p>Then he picks it up.</p>
+        <p>He does not say: where have you been. He does not say: it has been four months. He does not say: I saw on Instagram that you seem fine.</p>
+        <p>He says: haan bol.</p>
+        <p>She says what she called to say.</p>
+        <h3 class="sub-section-heading" id="real-s-5-4" data-sub-label="5.4 — What He Never Changed">5.4 — What He Never Changed</h3>
+        <p>My phone wallpaper is still a picture of us.</p>
+        <p>Not the corridor photograph — that one lives in a folder that I know the location of without opening it. A different picture. A moment when we were both laughing at something I cannot fully remember now, both of us mid-expression, neither of us trying to look like anything.</p>
+        <p>I have had other phones since that picture was taken. I have moved the picture every time.</p>
+        <p>I have been asked about the wallpaper. Not often — but sometimes someone sees the screen and asks. I say it is a friend. This is accurate. It is also, like many accurate things, not the complete answer.</p>
+        <p>The corridor photograph: still there. I know exactly where it is in my phone. I have not looked at it recently. I do not need to look at it to know what it shows.</p>
+        <p>Her, hand on my waist.</p>
+        <p>Me, arm around her shoulder.</p>
+        <p>A corridor behind us. A function happening somewhere we were not.</p>
+        <p>The best picture of ours.</p>
+        <h3 class="sub-section-heading" id="real-s-5-5" data-sub-label="5.5 — The Phone">5.5 — The Phone</h3>
+        <p>His phone screen lights up.</p>
+        <p>He is in the middle of something — the middle of something is where he always is when she calls, because life does not pause for the timing to be right. He sees her name.</p>
+        <p>He picks up the phone.</p>
+        <p>The wallpaper: both of them, mid-laugh, a moment from a version of Pune that still exists somewhere even if only in here.</p>
+        <p>He puts the phone face down.</p>
+        <p>Not because he will not answer. He always answers. The phone glows through the back of its case — her name as warmth rather than text, as presence rather than demand.</p>
+        <p>Outside, Pune is doing what it does — the perpetual motion of a city that does not wait. Somewhere on the other side of it, in an area where multiple tea stall owners still remember an order that nobody has placed in months, the roads are the same roads.</p>
+        <p>The building with the pentagon corridors is still there. The corner where two people stood at a strange angle to each other is still that corner. The light in that corridor is ordinary, as it always was.</p>
+        <p>He reaches for the phone.</p>
+        <p>He turns it over.</p>
+        <p>He sees the wallpaper one more time before he answers.</p>
+        <p>Haan bol.</p>
+        <blockquote class="recap-quote">
+          <div class="quote-sigil" aria-hidden="true">✦ &nbsp; ✦ &nbsp; ✦</div>
+          <p>Three months. Sometimes four.</p>
+          <p>Her name on a screen. His heartbeat doing what it always does.</p>
+          <p>The phone put face down. The glow through the case.</p>
+          <p>Two hours where the archive is open and shared and real.</p>
+          <p>Then silence until the next time.</p>
+          <p>The wallpaper unchanged.</p>
+          <p>The corridor photograph exactly where he left it.</p>
+          <p>This is not an ending.</p>
+          <p>It is what an ending looks like when neither person</p>
+          <p>has fully agreed to one.</p>
+        </blockquote>
+        <aside class="daayan-pov">
+          <div class="daayan-pov-header">~ ~ ~ DAAYAN ~ ~ ~</div>
+          <p>She does not know he still has the wallpaper.</p>
+          <p>She has not asked.</p>
+          <p>She knows she no longer has the corridor photograph — lost phones, moved files, the ordinary attrition of digital things over years. She has thought about this and arrived, after some time, at: it is probably better this way. Some things should be kept by the person who needed them most.</p>
+          <p>She calls when the archive opens. She does not call every time it opens — there are times she sits with it alone and that is enough. But there are other times when sitting alone with it is not enough, when she needs to hear his voice say something unremarkable and know from the unremarkableness of it that yes, it was real, yes, it still exists, yes, she is not the only one carrying it.</p>
+          <p>He always answers.</p>
+          <p>She has never asked him why. She does not need to.</p>
+          <p>She goes back to her evening after they talk. Her life is full and fine and requires nothing from him to function.</p>
+          <p>In a few months — or less, she can never predict it exactly — she will be in the middle of something ordinary and the archive will open.</p>
+          <p>She will reach for her phone.</p>
+          <p>He will see her name.</p>
+          <p>He will put the phone face down.</p>
+          <p>He will pick it up.</p>
+          <p>This is what they are.</p>
+          <p>It is enough.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="section-divider"><span class="dot"></span></div>
+
+    <!-- ── FOR THE READER ── -->
+    <section class="book-section" id="real-for-the-reader" data-toc-label="For The Reader" data-toc-sub="अंत में (Before You Put This Down)">
+      <h2 class="chapter-heading">FOR THE READER</h2>
+      <div class="chapter-subtitle hindi">अंत में</div>
+      <div class="chapter-english-subtitle">(Before You Put This Down)</div>
+      <div class="chapter-prose">
+        <p class="first-para">If you recognised yourself in Pruthvi:</p>
+        <p>The ledger you kept was real. The care in it was real. The damage was also real. These things can all be true at the same time.</p>
+        <p>The corridor still exists. The photograph is still somewhere.</p>
+        <p>What you do with the space between those two facts is the rest of the story.</p>
+        <p>If you recognised yourself in Daayan:</p>
+        <p>You were not the villain of someone else&#x27;s story. You were a person trying to live your life who happened to exist at a frequency someone else could not stop tuning into.</p>
+        <p>That is not your fault.</p>
+        <p>It is also not nothing.</p>
+        <p>The calls you make — the ones you make not because you are broken but because the archive needs to be confirmed — those are honest. There is no shame in honest.</p>
+        <p>If you recognised yourself in both:</p>
+        <p>Then you understand that most real stories do not have a side that is simply right. They have two people trying, failing, trying again — and somewhere in the middle of all of that, a photograph.</p>
+        <p>Still existing.</p>
+        <p>Still exactly as it was.</p>
+        <blockquote class="closing-couplet">
+          <p>Jo bandhan tune dusron par daala —</p>
+          <p>woh pehle tujhe hi baandh leta hai.</p>
+          <p>The bond you place on others —</p>
+          <p>it ties you first.</p>
+          <p class="couplet-sig">— DeVenLucaz</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <div class="book-end-mark" aria-label="End of novel">
+      <span class="end-ornament">✦</span>
+      <span class="end-label hindi">अंत &nbsp;·&nbsp; Complete Novel</span>
+      <span class="end-ornament">✦</span>
     </div>
   </main>
 
@@ -1155,7 +2944,7 @@
     <div class="ornament" style="opacity: var(--ornament-opacity); margin-bottom: 24px;">
       <span class="diamond"></span>
     </div>
-    <div class="footer-end">End of Preview</div>
+    <div class="footer-end">Complete Edition · Myth &amp; Realistic</div>
     <div class="footer-author">Written by DeVenLucaz</div>
     <a href="index.html" class="footer-link">
       <span>←</span>

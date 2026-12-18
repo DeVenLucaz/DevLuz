@@ -2,17 +2,24 @@
 
 /**
  * DAAYAN बंधन — Interactive Book Experience
- * Handles: version toggle, reading progress, chapter nav,
- *          atmospheric particles, keyboard shortcuts, page animations.
+ * Handles: dual-edition toggle (Myth / Realistic), persistent reading state
+ *          (active version, font scale, per-version scroll position),
+ *          slide-out table-of-contents drawer, side chapter dots, particles,
+ *          and keyboard navigation.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  const STORAGE_KEY = 'devluz_daayan_v1';
+  const MIN_FONT_SCALE = 0.85;
+  const MAX_FONT_SCALE = 1.33;
+  const FONT_STEP = 0.08;
 
   // ═══════════════════════════════════════════════
   //  REFERENCES
   // ═══════════════════════════════════════════════
 
   const body = document.body;
+  const root = document.documentElement;
   const toggle = document.getElementById('version-toggle');
   const labelMyth = document.getElementById('label-myth');
   const labelRealistic = document.getElementById('label-realistic');
@@ -23,40 +30,134 @@ document.addEventListener('DOMContentLoaded', () => {
   const chapterNav = document.getElementById('chapter-nav');
   const particlesContainer = document.getElementById('particles-container');
   const versionHint = document.getElementById('cover-version-hint');
+  const coverMeta = document.getElementById('cover-meta');
   const bookCover = document.getElementById('book-cover');
+  const scrollHint = document.getElementById('scroll-hint');
+  const resumePill = document.getElementById('resume-pill');
 
-  let currentVersion = 'myth';
+  const drawerToggle = document.getElementById('drawer-toggle');
+  const drawerClose = document.getElementById('drawer-close');
+  const drawer = document.getElementById('chapter-drawer');
+  const drawerBackdrop = document.getElementById('drawer-backdrop');
+  const drawerList = document.getElementById('drawer-list');
+  const drawerEdition = document.getElementById('drawer-edition');
+
+  const fontDec = document.getElementById('font-dec');
+  const fontInc = document.getElementById('font-inc');
+
+  // ═══════════════════════════════════════════════
+  //  STATE & PERSISTENCE
+  // ═══════════════════════════════════════════════
+
+  function loadState() {
+    const fallback = {
+      version: 'myth',
+      fontScale: 1,
+      scroll: { myth: 0, realistic: 0 },
+    };
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return {
+        version: parsed.version === 'realistic' ? 'realistic' : 'myth',
+        fontScale:
+          typeof parsed.fontScale === 'number'
+            ? Math.min(MAX_FONT_SCALE, Math.max(MIN_FONT_SCALE, parsed.fontScale))
+            : 1,
+        scroll: {
+          myth: Number(parsed.scroll?.myth) || 0,
+          realistic: Number(parsed.scroll?.realistic) || 0,
+        },
+      };
+    } catch {
+      return fallback;
+    }
+  }
+
+  function saveState() {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {
+      // Ignore storage quota / privacy mode restrictions
+    }
+  }
+
+  const state = loadState();
+  let currentVersion = state.version;
   let isToggling = false;
   let particles = [];
   let ticking = false;
+  let scrollSaveTimer = null;
+
+  function resolveInitialVersion() {
+    const hash = window.location.hash.toLowerCase();
+    if (hash === '#realistic' || hash.startsWith('#real-')) return 'realistic';
+    if (hash === '#myth' || hash.startsWith('#myth-')) return 'myth';
+    return state.version;
+  }
 
   // ═══════════════════════════════════════════════
-  //  1. VERSION TOGGLE
+  //  FONT SCALE CONTROLS
   // ═══════════════════════════════════════════════
+
+  function applyFontScale(scale) {
+    const clamped = Math.round(Math.min(MAX_FONT_SCALE, Math.max(MIN_FONT_SCALE, scale)) * 100) / 100;
+    state.fontScale = clamped;
+    root.style.setProperty('--reader-scale', String(clamped));
+    if (fontDec) fontDec.disabled = clamped <= MIN_FONT_SCALE + 0.01;
+    if (fontInc) fontInc.disabled = clamped >= MAX_FONT_SCALE - 0.01;
+    saveState();
+  }
+
+  if (fontDec) {
+    fontDec.addEventListener('click', () => applyFontScale(state.fontScale - FONT_STEP));
+  }
+  if (fontInc) {
+    fontInc.addEventListener('click', () => applyFontScale(state.fontScale + FONT_STEP));
+  }
+
+  // ═══════════════════════════════════════════════
+  //  VERSION THEME & EDITION SWITCHING
+  // ═══════════════════════════════════════════════
+
+  function applyVersionChrome(version) {
+    body.setAttribute('data-version', version);
+    labelMyth.classList.toggle('active', version === 'myth');
+    labelRealistic.classList.toggle('active', version === 'realistic');
+    toggle.setAttribute('aria-checked', version === 'realistic' ? 'true' : 'false');
+
+    const label = version === 'myth' ? 'Myth Version' : 'Realistic Version';
+    if (versionHint) versionHint.textContent = `Currently Reading: ${label}`;
+    if (drawerEdition) drawerEdition.textContent = label;
+  }
+
+  function setParticlesFor(version) {
+    if (version === 'myth') {
+      createParticles();
+      particlesContainer.style.opacity = '1';
+    } else {
+      destroyParticles();
+      particlesContainer.style.opacity = '0';
+    }
+  }
+
+  function getContentTop() {
+    return bookCover ? Math.max(0, bookCover.offsetHeight - 60) : 0;
+  }
 
   function setVersion(version) {
     if (isToggling || version === currentVersion) return;
     isToggling = true;
+
+    // Persist scroll depth before leaving the active version
+    state.scroll[currentVersion] = Math.max(0, Math.round(window.scrollY));
     currentVersion = version;
+    state.version = version;
+    saveState();
 
-    // Update body attribute (triggers CSS theme transition)
-    body.setAttribute('data-version', version);
+    applyVersionChrome(version);
 
-    // Update toggle labels
-    labelMyth.classList.toggle('active', version === 'myth');
-    labelRealistic.classList.toggle('active', version === 'realistic');
-
-    // Update ARIA
-    toggle.setAttribute('aria-checked', version === 'realistic' ? 'true' : 'false');
-
-    // Update version hint text
-    if (versionHint) {
-      versionHint.textContent = version === 'myth'
-        ? 'Currently Reading: Myth Version'
-        : 'Currently Reading: Realistic Version';
-    }
-
-    // Fade out current content
     const outgoing = version === 'myth' ? realisticContent : mythContent;
     const incoming = version === 'myth' ? mythContent : realisticContent;
 
@@ -68,41 +169,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
       incoming.style.display = 'block';
       incoming.classList.add('fade-out');
-
-      // Force reflow
       void incoming.offsetHeight;
 
       incoming.classList.remove('fade-out');
       incoming.classList.add('fade-in');
 
-      // Rebuild chapter nav for new content
-      buildChapterNav();
+      buildNavigation();
+      setParticlesFor(version);
 
-      // Handle particles
-      if (version === 'myth') {
-        createParticles();
-        particlesContainer.style.opacity = '1';
-      } else {
-        destroyParticles();
-        particlesContainer.style.opacity = '0';
-      }
-
-      // Scroll to top of content area smoothly
-      window.scrollTo({ top: bookCover.offsetHeight - 60, behavior: 'smooth' });
+      const contentTop = getContentTop();
+      const savedY = state.scroll[version] || 0;
+      const targetY = savedY > contentTop + 120 ? savedY : contentTop;
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+      updateResumePill();
 
       setTimeout(() => {
         incoming.classList.remove('fade-in');
+        updateProgress();
+        updateActiveChapter();
         isToggling = false;
       }, 450);
-    }, 400);
+    }, 350);
   }
 
-  // Click handler for toggle switch
   toggle.addEventListener('click', () => {
     setVersion(currentVersion === 'myth' ? 'realistic' : 'myth');
   });
 
-  // Keyboard handler for toggle (Enter/Space)
   toggle.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
@@ -110,12 +203,44 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Click on labels
   labelMyth.addEventListener('click', () => setVersion('myth'));
   labelRealistic.addEventListener('click', () => setVersion('realistic'));
 
   // ═══════════════════════════════════════════════
-  //  2. READING PROGRESS BAR
+  //  CHAPTER DRAWER
+  // ═══════════════════════════════════════════════
+
+  function isDrawerOpen() {
+    return drawer && drawer.classList.contains('open');
+  }
+
+  function openDrawer() {
+    if (!drawer || !drawerBackdrop) return;
+    drawer.classList.add('open');
+    drawerBackdrop.classList.add('open');
+    body.classList.add('drawer-open');
+    if (drawerToggle) drawerToggle.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeDrawer() {
+    if (!drawer || !drawerBackdrop) return;
+    drawer.classList.remove('open');
+    drawerBackdrop.classList.remove('open');
+    body.classList.remove('drawer-open');
+    if (drawerToggle) drawerToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  if (drawerToggle) {
+    drawerToggle.addEventListener('click', () => {
+      if (isDrawerOpen()) closeDrawer();
+      else openDrawer();
+    });
+  }
+  if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+  if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
+
+  // ═══════════════════════════════════════════════
+  //  READING PROGRESS & NAVIGATION
   // ═══════════════════════════════════════════════
 
   function updateProgress() {
@@ -123,83 +248,158 @@ document.addEventListener('DOMContentLoaded', () => {
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const percent = docHeight > 0 ? Math.min(Math.round((scrollTop / docHeight) * 100), 100) : 0;
 
-    progressBar.style.width = percent + '%';
+    progressBar.style.width = `${percent}%`;
     if (readingPercent) {
-      readingPercent.textContent = percent + '%';
+      readingPercent.textContent = `${percent}%`;
     }
   }
 
-  // ═══════════════════════════════════════════════
-  //  3. CHAPTER NAVIGATION
-  // ═══════════════════════════════════════════════
-
   let chapterElements = [];
 
-  function buildChapterNav() {
-    // Clear existing
+  function scrollToTarget(el) {
+    if (!el) return;
+    const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 72);
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+
+  function buildNavigation() {
     chapterNav.innerHTML = '';
+    if (drawerList) drawerList.innerHTML = '';
     chapterElements = [];
 
-    // Get visible content
     const activeContent = currentVersion === 'myth' ? mythContent : realisticContent;
-    const headings = activeContent.querySelectorAll('.chapter-heading, .section-label');
+    const sections = activeContent.querySelectorAll('.book-section');
 
-    headings.forEach((heading, index) => {
+    sections.forEach((section, index) => {
+      const tocLabel =
+        section.getAttribute('data-toc-label') ||
+        section.querySelector('.chapter-heading, .section-label')?.textContent ||
+        `Section ${index + 1}`;
+      const tocSub = section.getAttribute('data-toc-sub') || '';
+
+      // Desktop dot rail
       const dot = document.createElement('div');
       dot.className = 'chapter-nav-dot';
-      dot.setAttribute('data-index', index);
+      dot.setAttribute('data-index', String(index));
 
       const label = document.createElement('span');
       label.className = 'dot-label';
-      label.textContent = heading.textContent;
+      label.textContent = tocLabel;
       dot.appendChild(label);
-
-      dot.addEventListener('click', () => {
-        const section = heading.closest('.book-section');
-        if (section) {
-          const offsetTop = section.offsetTop - 70; // account for fixed nav
-          window.scrollTo({ top: offsetTop, behavior: 'smooth' });
-        }
-      });
-
+      dot.addEventListener('click', () => scrollToTarget(section));
       chapterNav.appendChild(dot);
-      chapterElements.push({ dot, heading });
+
+      // Drawer entry
+      let drawerBtn = null;
+      if (drawerList) {
+        drawerBtn = document.createElement('button');
+        drawerBtn.type = 'button';
+        drawerBtn.className = 'drawer-section-link';
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'drawer-sec-title';
+        titleSpan.textContent = tocLabel;
+        drawerBtn.appendChild(titleSpan);
+
+        if (tocSub) {
+          const subSpan = document.createElement('span');
+          subSpan.className = 'drawer-sec-sub';
+          subSpan.textContent = tocSub;
+          drawerBtn.appendChild(subSpan);
+        }
+
+        drawerBtn.addEventListener('click', () => {
+          closeDrawer();
+          scrollToTarget(section);
+        });
+        drawerList.appendChild(drawerBtn);
+
+        const subHeadings = section.querySelectorAll('.sub-section-heading');
+        if (subHeadings.length > 0) {
+          const subList = document.createElement('div');
+          subList.className = 'drawer-sublist';
+          subHeadings.forEach((sub) => {
+            const subBtn = document.createElement('button');
+            subBtn.type = 'button';
+            subBtn.className = 'drawer-sub-link';
+            subBtn.textContent = sub.getAttribute('data-sub-label') || sub.textContent;
+            subBtn.addEventListener('click', () => {
+              closeDrawer();
+              scrollToTarget(sub);
+            });
+            subList.appendChild(subBtn);
+          });
+          drawerList.appendChild(subList);
+        }
+      }
+
+      chapterElements.push({ dot, drawerBtn, section });
     });
   }
 
   function updateActiveChapter() {
-    const scrollPos = window.scrollY + 200; // offset for early activation
+    const scrollPos = window.scrollY + 200;
 
     let activeIndex = -1;
     chapterElements.forEach((item, index) => {
-      const section = item.heading.closest('.book-section');
-      if (section && section.offsetTop <= scrollPos) {
+      if (item.section.offsetTop <= scrollPos) {
         activeIndex = index;
       }
     });
 
     chapterElements.forEach((item, index) => {
-      item.dot.classList.toggle('active', index === activeIndex);
+      const isActive = index === activeIndex;
+      item.dot.classList.toggle('active', isActive);
+      if (item.drawerBtn) {
+        item.drawerBtn.classList.toggle('active', isActive);
+      }
     });
   }
 
-  // Show/hide chapter nav based on scroll position
   function updateChapterNavVisibility() {
     const scrollPos = window.scrollY;
     const coverHeight = bookCover ? bookCover.offsetHeight : window.innerHeight;
+    chapterNav.classList.toggle('visible', scrollPos > coverHeight * 0.6);
+  }
 
-    if (scrollPos > coverHeight * 0.6) {
-      chapterNav.classList.add('visible');
+  function scheduleScrollSave() {
+    if (isToggling) return;
+    clearTimeout(scrollSaveTimer);
+    scrollSaveTimer = setTimeout(() => {
+      state.scroll[currentVersion] = Math.max(0, Math.round(window.scrollY));
+      saveState();
+      updateResumePill();
+    }, 250);
+  }
+
+  function updateResumePill() {
+    if (!resumePill) return;
+    const savedY = state.scroll[currentVersion] || 0;
+    const minThreshold = getContentTop() + 200;
+    if (savedY > minThreshold) {
+      resumePill.hidden = false;
     } else {
-      chapterNav.classList.remove('visible');
+      resumePill.hidden = true;
     }
   }
 
-  // ═══════════════════════════════════════════════
-  //  UNIFIED SCROLL HANDLER (throttled via rAF)
-  // ═══════════════════════════════════════════════
+  if (resumePill) {
+    resumePill.addEventListener('click', () => {
+      const savedY = state.scroll[currentVersion] || 0;
+      if (savedY > 0) {
+        window.scrollTo({ top: savedY, behavior: 'smooth' });
+      }
+    });
+  }
+
+  if (scrollHint) {
+    scrollHint.addEventListener('click', () => {
+      window.scrollTo({ top: getContentTop(), behavior: 'smooth' });
+    });
+  }
 
   function onScroll() {
+    scheduleScrollSave();
     if (!ticking) {
       requestAnimationFrame(() => {
         updateProgress();
@@ -214,11 +414,11 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', onScroll, { passive: true });
 
   // ═══════════════════════════════════════════════
-  //  5. ATMOSPHERIC PARTICLES (Myth Version)
+  //  ATMOSPHERIC PARTICLES (Myth Version)
   // ═══════════════════════════════════════════════
 
   function createParticles() {
-    destroyParticles(); // clean slate
+    destroyParticles();
 
     const count = 25;
     for (let i = 0; i < count; i++) {
@@ -240,8 +440,6 @@ document.addEventListener('DOMContentLoaded', () => {
         animation-delay: ${delay}s;
         --drift: ${drift}px;
       `;
-
-      // Override animation to include horizontal drift
       p.style.animationName = 'particleFloat';
 
       particlesContainer.appendChild(p);
@@ -250,27 +448,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function destroyParticles() {
-    particles.forEach(p => p.remove());
+    particles.forEach((p) => p.remove());
     particles = [];
   }
 
   // ═══════════════════════════════════════════════
-  //  6. SMOOTH SCROLL FOR INTERNAL LINKS
-  // ═══════════════════════════════════════════════
-
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', (e) => {
-      e.preventDefault();
-      const target = document.querySelector(anchor.getAttribute('href'));
-      if (target) {
-        const offsetTop = target.offsetTop - 70;
-        window.scrollTo({ top: offsetTop, behavior: 'smooth' });
-      }
-    });
-  });
-
-  // ═══════════════════════════════════════════════
-  //  7. PAGE ENTER ANIMATION
+  //  PAGE ENTER ANIMATION
   // ═══════════════════════════════════════════════
 
   function playEnterAnimation() {
@@ -280,7 +463,8 @@ document.addEventListener('DOMContentLoaded', () => {
       { el: document.getElementById('cover-english'), delay: 750 },
       { el: document.getElementById('cover-ornament'), delay: 1000 },
       { el: document.getElementById('cover-author'), delay: 1200 },
-      { el: document.getElementById('cover-version-hint'), delay: 1500 },
+      { el: versionHint, delay: 1450 },
+      { el: coverMeta, delay: 1650 },
     ];
 
     elements.forEach(({ el, delay }) => {
@@ -290,28 +474,30 @@ document.addEventListener('DOMContentLoaded', () => {
       }, delay);
     });
 
-    // Scroll hint appears after everything else
-    const scrollHint = document.getElementById('scroll-hint');
     if (scrollHint) {
       setTimeout(() => {
         scrollHint.style.opacity = '1';
-      }, 2000);
+      }, 1900);
     }
   }
 
   // ═══════════════════════════════════════════════
-  //  8. KEYBOARD NAVIGATION
+  //  KEYBOARD NAVIGATION
   // ═══════════════════════════════════════════════
 
   document.addEventListener('keydown', (e) => {
-    // Escape → back to portfolio
     if (e.key === 'Escape') {
+      if (isDrawerOpen()) {
+        closeDrawer();
+        if (drawerToggle) drawerToggle.focus();
+        return;
+      }
       window.location.href = 'index.html';
       return;
     }
 
-    // Left/Right arrows → navigate chapters
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      if (isDrawerOpen()) return;
       e.preventDefault();
       navigateChapter(e.key === 'ArrowRight' ? 1 : -1);
     }
@@ -324,42 +510,44 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentIndex = -1;
 
     chapterElements.forEach((item, index) => {
-      const section = item.heading.closest('.book-section');
-      if (section && section.offsetTop <= scrollPos) {
+      if (item.section.offsetTop <= scrollPos) {
         currentIndex = index;
       }
     });
 
-    let targetIndex = currentIndex + direction;
-    targetIndex = Math.max(0, Math.min(targetIndex, chapterElements.length - 1));
-
-    const targetSection = chapterElements[targetIndex].heading.closest('.book-section');
-    if (targetSection) {
-      window.scrollTo({
-        top: targetSection.offsetTop - 70,
-        behavior: 'smooth'
-      });
-    }
+    const targetIndex = Math.max(
+      0,
+      Math.min(currentIndex + direction, chapterElements.length - 1)
+    );
+    scrollToTarget(chapterElements[targetIndex].section);
   }
 
   // ═══════════════════════════════════════════════
   //  INITIALIZATION
   // ═══════════════════════════════════════════════
 
-  // Build chapter nav for initial version
-  buildChapterNav();
+  currentVersion = resolveInitialVersion();
+  state.version = currentVersion;
 
-  // Initial progress update
+  applyFontScale(state.fontScale);
+  applyVersionChrome(currentVersion);
+
+  mythContent.style.display = currentVersion === 'myth' ? 'block' : 'none';
+  realisticContent.style.display = currentVersion === 'realistic' ? 'block' : 'none';
+
+  buildNavigation();
+  setParticlesFor(currentVersion);
   updateProgress();
-
-  // Create particles for myth version
-  createParticles();
-  particlesContainer.style.opacity = '1';
-
-  // Play entrance animation
+  updateActiveChapter();
+  updateChapterNavVisibility();
+  updateResumePill();
   playEnterAnimation();
 
-  // Initial chapter nav visibility check
-  updateChapterNavVisibility();
-
+  // Honour deep links (e.g. daayan.html#myth-ch-3 or #real-s-2-2)
+  if (window.location.hash && window.location.hash.length > 1) {
+    const hashTarget = document.querySelector(window.location.hash);
+    if (hashTarget && (hashTarget.closest('#myth-content') || hashTarget.closest('#realistic-content'))) {
+      requestAnimationFrame(() => scrollToTarget(hashTarget));
+    }
+  }
 });
