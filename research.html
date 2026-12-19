@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Research &amp; Field Notes — DeVenLucaz</title>
-  <meta name="description" content="Research &amp; Field Notes by DeVenLucaz. Real architecture notes across DosCom v3.6.0, Vernux v0.9.2, Lok.AI, llamdrop v0.10.5, MinePath V5, FactRadar, OSINT, and Lucid Dreaming." />
+  <meta name="description" content="Research &amp; Field Notes by DeVenLucaz. Real architecture notes across DosCom v3.9.1, Vernux v0.9.2, Lok.AI, llamdrop v0.10.5, MinePath V5, FactRadar, OSINT, and Lucid Dreaming." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%2300e5ff'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -268,42 +268,42 @@
 
       <div class="research-grid">
 
-        <!-- Entry 1: DosCom v3.6.0 -->
+        <!-- Entry 1: DosCom v3.9.1 -->
         <article id="doscom-snn" data-category="systems" class="research-card expandable-card accent-violet reveal">
           <div class="research-meta-row">
             <span class="research-tag">PROJECT DEEP-DIVE</span>
-            <span class="research-version">DosCom · v3.6.0</span>
+            <span class="research-version">DosCom · v3.9.1</span>
           </div>
-          <h3 class="research-title">The 4-Core Spiking Neural Network Inside DosCom</h3>
-          <p class="research-question">How does a floating 3D Android companion learn habits offline using a multi-hemisphere Leaky Integrate-and-Fire brain with zero cloud calls?</p>
+          <h3 class="research-title">Spark Core &amp; Hybrid 2D/3D Architecture Inside DosCom</h3>
+          <p class="research-question">How does a floating Android companion run a masked 4-core Spiking Neural Network, hybrid 2D/3D character rendering, and per-app habit memory offline in ~8.2 MB?</p>
 
           <div class="research-body">
-            <p><strong>Evolution from v2 to v3.6.0:</strong> DosCom started with a single <code>8 → 48 → 19</code> SNN, Gemini cloud vision, <code>SharedPreferences</code>, and 2D Canvas geometry. By <code>v3.6.0</code>, Gemini and <code>ConfigManager</code> were completely removed: the companion now runs offline using a 4-core Multi-Hemisphere SNN, Jetpack <code>DataStore</code> + Dagger Hilt <code>2.48</code>, on-device ML Kit text recognition (<code>LocalVisionEngine</code>), and a transparent hardware-accelerated <code>WebView</code> hosting 3D KayKit <code>.glb</code> animations via <code>&lt;model-viewer&gt;</code>.</p>
+            <p><strong>Evolution (v2 → v3.6.0 → v3.9.1):</strong> DosCom began with an <code>8 → 48 → 19</code> SNN, Gemini cloud vision, and 2D Canvas geometry. By <code>v3.6.0</code>, cloud Gemini and <code>SharedPreferences</code> were replaced with Jetpack <code>DataStore</code>, Dagger Hilt <code>2.48</code>, and on-device ML Kit OCR. By <code>v3.9.1</code>, DosCom gains a custom sculpted <strong>Astro-ink-drop</strong> 3D model (<code>DosCom.glb</code>, <code>132</code> skeletal clips for <code>AWARE</code> mode) paired with <code>20</code> rows of <code>384×384</code> <code>2x</code>-SSAA WebP sprites for battery-friendly <code>ALIVE</code> &amp; <code>AWAKE</code> modes, cutout <code>256×256</code> ToyBox props, holographic wall-ladder descents (<code>LadderOverlayView</code>), and the upgraded <strong>Spark Core</strong> brain.</p>
 
             <div class="stat-panel">
-              <p><strong>1. The 4-Core Multi-Hemisphere <code>LIFCore</code> Architecture:</strong></p>
-              <p>Each <code>LIFCore(nIn, nHid)</code> simulates Leaky Integrate-and-Fire neurons (<code>vRest = -65f</code>, <code>vThresh = -50f</code>, <code>tau = 10f</code>) with Gaussian initial weights (<code>gaussian() * 4f</code> input, <code>gaussian() * 0.5f</code> recurrent):</p>
-              <pre><code>17 inputs ──┬──&gt; subCore (24) ──────┐
-            ├──&gt; leftCore (48) ─────┼──&gt; 120 ──&gt; consciousCore (64) ──&gt; 15 outputs
-            └──&gt; rightCore (48) ────┘</code></pre>
+              <p><strong>1. Spark Core — Masked Multi-Hemisphere <code>LIFCore</code> Topology (<code>DosCombrain.kt</code>):</strong></p>
+              <p>Instead of feeding every input identically into every lobe, each <code>LIFCore(nIn, nHid, activeMask)</code> applies Leaky Integrate-and-Fire neurons (<code>vRest = -65f</code>, <code>vThresh = -50f</code>, <code>tau = 10f</code>) with specialized input masking before fusing into the Conscious integration layer:</p>
+              <pre><code>24 inputs ──┬──&gt; subCore (32, reflex mask) ──────┐
+            ├──&gt; leftCore (56, logic mask) ──────┼──&gt; 144 ──&gt; consciousCore (80) ──&gt; 22 outputs
+            └──&gt; rightCore (56, mood/trait mask) ┘</code></pre>
               <ul>
-                <li><code>subCore</code> (<code>17 → 24</code>): fast baseline reflexes and internal state impulses.</li>
-                <li><code>leftCore</code> (<code>17 → 48</code>) &amp; <code>rightCore</code> (<code>17 → 48</code>): parallel recurrent hemispheres carrying independent random initialization seeds.</li>
-                <li><code>consciousCore</code> (<code>120 → 64</code>): fuses all three regions (<code>24 + 48 + 48 = 120</code>) before projecting through a <code>64 × 15</code> <code>decisionLayer</code>.</li>
+                <li><code>subCore</code> (<code>32</code>): masks fast reflex signals — battery, charging, night, drag velocity, attention starvation, orientation, and quiet bias.</li>
+                <li><code>leftCore</code> (<code>56</code>): masks routine logic — time of day, live activity rate, session minutes, OCR visual detection, app categories, and caretaker flags.</li>
+                <li><code>rightCore</code> (<code>56</code>): masks affective life — <code>EmotionalMemory</code> sentiment, all 4 <code>PersonalityGrowth</code> traits (<code>EXPLORER</code>, <code>PLAYFUL</code>, <code>CURIOUS</code>, <code>TALKATIVE</code>), exploration noise, and <code>MoodEngine</code> energy.</li>
+                <li><code>consciousCore</code> (<code>144 → 80</code>): integrates all three hemispheres into <code>22</code> decision neurons spanning Chill (<code>0–5</code>), Work (<code>6–10</code>), Magic (<code>11–14</code>), individual ToyBox props (<code>15–20</code>), and Home Corner nap (<code>21</code>).</li>
               </ul>
 
-              <p><strong>2. The 17 Normalized Inputs (<code>BrainInput.buildInputs</code>):</strong></p>
-              <p>Battery level, normalized time of day, user activity (<code>0.5f</code>), session length (<code>0.5f</code>), <code>EmotionalMemory</code> sentiment, 3 <code>PersonalityGrowth</code> traits (<code>EXPLORER</code>, <code>PLAYFUL</code>, <code>CURIOUS</code>), noise, <code>isCharging</code>, <code>isNightTime</code>, <code>isMorning</code>, <code>attentionStarvation</code>, <code>highEnergy</code>, screen orientation, drag velocity, and <code>lastVisualTextDetected</code> (fed by <code>LocalVisionEngine</code>).</p>
+              <p><strong>2. Delayed Reinforcement, Quiet Mode &amp; Persistence (<code>brain.json</code> v5):</strong></p>
+              <p><code>think(inputs, duration = 120)</code> picks the highest-confidence behavior cluster directly (<code>80%</code> exploit / <code>20%</code> creative exploration once trained). Completing an activity reinforces both the <code>80 × 22</code> decision matrix and gently adapts <code>consciousCore.weightsIn</code> (<code>+0.35f</code> after 8s); interrupting or shooing triggers <code>-0.5f</code> and increments <code>AppPreferenceMemory</code> for the active app category. Once shooed repeatedly in games or video apps (or told <code>"be quiet"</code>), DosCom automatically enters low-distraction <strong>Quiet Mode</strong> (<code>0.72</code> opacity, tucked sitting) next time those apps open.</p>
 
-              <p><strong>3. Inference, Delayed Reward &amp; Persistence (<code>brain.json</code> v4):</strong></p>
-              <p>Calling <code>think(inputs, duration = 150)</code> steps the spiking membranes 150 times and picks 3 indices spanning Chill/Idle (<code>0–5</code>), Work (<code>6–10</code>), and Magic (<code>11–14</code>) — gated in <code>RoutineEngine.chooseNextActivity()</code> when confidence exceeds <code>15f</code>.</p>
-              <p>Learning runs delayed reinforcement over <code>20</code> epochs (<code>lr = 0.01f * reward</code>): undisturbed activities trigger a <code>+0.3f</code> reward after <code>8000ms</code>; touching or interrupting triggers <code>-0.5f</code>. All 4 cores and the decision matrix serialize to private storage as <code>brain.json</code> (format version 4).</p>
+              <p><strong>3. Hybrid Locomotion, Local Speech &amp; Unbundled ML Kit (~8.2 MB APK):</strong></p>
+              <p>When descending from an elevated side bezel, <code>WanderEngine</code> renders a vertical holographic wall ladder along the screen edge, climbs straight down rung-by-rung first, and walks horizontally along the floor only after landing. Offline chat (<code>LocalSpeechEngine</code>) pairs context-aware telemetry, on-device OCR (<code>play-services-mlkit-text-recognition:19.0.0</code>), and unbundled Play Services <strong>Smart Reply</strong> (<code>play-services-mlkit-smart-reply:16.0.0-beta1</code>, <code>~200 KB</code> in APK) alongside <code>CaretakerEngine</code> break reminders and an optional localhost <code>llamdrop</code> (<code>127.0.0.1:8080</code>) bridge.</p>
             </div>
           </div>
 
           <div class="stat-header">
             <div class="stat-footer-left">
-              <span class="read-time">~3 min read</span>
+              <span class="read-time">~4 min read</span>
               <span class="expand-cue">Expand Notes</span>
             </div>
             <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle DosCom deep-dive notes">
