@@ -143,33 +143,44 @@
       background: rgba(255, 255, 255, 0.05);
       padding: 0.12rem 0.38rem;
       border-radius: 4px;
+      overflow-wrap: anywhere;
+      word-break: break-word;
     }
     .research-body pre {
       margin: 0.75rem 0 1rem;
-      padding: 0.9rem 1.1rem;
+      padding: 0.9rem 1rem;
       background: rgba(6, 8, 18, 0.85);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
+      max-width: 100%;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       line-height: 1.55;
     }
     .research-body pre code {
       background: none;
       padding: 0;
       color: var(--text);
-      font-size: 0.82rem;
+      font-size: 0.78rem;
+      overflow-wrap: normal;
+      word-break: normal;
+      white-space: pre;
     }
 
     .finding-grid {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 0.95rem;
       margin-top: 0.35rem;
     }
     .finding-beat {
+      min-width: 0;
+      max-width: 100%;
       padding: 0.9rem 1.05rem;
       background: rgba(255, 255, 255, 0.025);
       border-left: 2px solid var(--border-hover);
       border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      overflow-wrap: break-word;
     }
     .finding-beat.is-discovery {
       border-left-color: var(--accent);
@@ -217,17 +228,25 @@
       text-decoration: underline;
     }
 
-    .stat-panel {
+    .research-card .stat-panel {
       display: none;
+      opacity: 1;
+      max-height: none;
+      overflow: visible;
       margin-top: 1.15rem;
       padding-top: 1.15rem;
       border-top: 1px solid var(--border);
+      transition: none;
     }
-    .expandable-card.expanded .stat-panel {
+    .research-card.expanded .stat-panel {
       display: block;
+      opacity: 1;
       max-height: none;
       overflow: visible;
-      animation: fadeIn 0.35s ease-out;
+      margin-top: 1.15rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--border);
+      animation: fadeIn 0.3s ease-out;
     }
 
     .stat-header {
@@ -271,6 +290,18 @@
       font-size: 0.82rem;
       color: var(--text-muted);
       font-family: var(--font-mono);
+    }
+
+    @media (max-width: 600px) {
+      .research-card {
+        padding: 1.25rem;
+      }
+      .finding-beat {
+        padding: 0.75rem 0.85rem;
+      }
+      .research-body ul {
+        margin-left: 1rem;
+      }
     }
 
     @keyframes fadeIn {
@@ -350,9 +381,10 @@
                 <div class="finding-beat">
                   <span class="finding-beat-label">What Was Tested</span>
                   <p>Each <code>LIFCore(nIn, nHid, activeMask)</code> keeps biological decay thresholds (<code>vRest = -65f</code>, <code>vThresh = -50f</code>, <code>tau = 10f</code>), but instead of one global pool we masked inputs into three specialized pathways feeding a shared integrator:</p>
-                  <pre><code>24 inputs ──┬──&gt; subCore (32, reflex mask) ──────┐
-            ├──&gt; leftCore (56, logic mask) ──────┼──&gt; consciousCore (80) ──&gt; 22 behaviors
-            └──&gt; rightCore (56, mood/trait mask) ┘</code></pre>
+                  <pre><code>24 inputs
+  ├─&gt; subCore (32, reflex) ───┐
+  ├─&gt; leftCore (56, logic) ───┼─&gt; consciousCore (80) ─&gt; 22 outputs
+  └─&gt; rightCore (56, mood) ───┘</code></pre>
                   <p>For visuals, <code>CompanionRenderer</code> separates states into two backends: high-clarity <code>2x</code>-SSAA <code>384×384</code> WebP sprite rows (<code>20</code> rows + <code>256×256</code> cutout props) in lightweight idle modes (<code>ALIVE</code>/<code>AWAKE</code>), waking the <code>132</code>-clip 3D WebView only when active (<code>AWARE</code>).</p>
                 </div>
 
@@ -523,7 +555,7 @@
 
                 <div class="finding-beat is-discovery">
                   <span class="finding-beat-label">What Was Discovered</span>
-                  <p>Small local models frequently *know* they lacked evidence—they reveal it through hedging language. Intercepting uncertainty and automatically widening retrieval fixes real document questions far more reliably than pushing larger models onto tight mobile RAM.</p>
+                  <p>Small local models frequently <em>know</em> they lacked evidence—they reveal it through hedging language. Intercepting uncertainty and automatically widening retrieval fixes real document questions far more reliably than pushing larger models onto tight mobile RAM.</p>
                 </div>
 
                 <div class="finding-beat is-open">
@@ -673,7 +705,7 @@
 
                 <div class="finding-beat is-discovery">
                   <span class="finding-beat-label">What Was Surprising</span>
-                  <p>The Fake-Safe mechanic felt unfair right up until players realized the core path remained mathematically guaranteed. Suddenly, *"Could this shortcut tile be lying?"* reshaped decision pace far more deeply than simply raising mine percentages—proving uncertainty over *information reliability* creates richer tension than raw density.</p>
+                  <p>The Fake-Safe mechanic felt unfair right up until players realized the core path remained mathematically guaranteed. Suddenly, <em>"Could this shortcut tile be lying?"</em> reshaped decision pace far more deeply than simply raising mine percentages—proving uncertainty over <em>information reliability</em> creates richer tension than raw density.</p>
                 </div>
 
                 <div class="finding-beat is-open">
@@ -853,9 +885,16 @@
           syncCardCue(target);
           setTimeout(() => {
             target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }, 150);
+          }, 1600);
         }
       }
+
+      cards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 120) {
+          card.classList.add('visible');
+        }
+      });
 
       openHashTarget();
       window.addEventListener('hashchange', openHashTarget);
