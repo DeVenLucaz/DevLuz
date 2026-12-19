@@ -38,6 +38,92 @@
       background: var(--accent-dim);
     }
 
+    .view-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+    }
+    .view-switcher-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-right: 0.2rem;
+    }
+    .view-pill {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.34rem 0.78rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+    .view-pill:hover {
+      color: var(--text);
+      border-color: var(--border-hover);
+    }
+    .view-pill.active {
+      color: #4ade80;
+      border-color: rgba(74, 222, 128, 0.55);
+      background: rgba(34, 197, 94, 0.1);
+    }
+
+    .part-simple {
+      background: rgba(34, 197, 94, 0.04);
+      border: 1px solid rgba(74, 222, 128, 0.16);
+      border-left: 3px solid #4ade80;
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.35rem;
+    }
+    .part-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #4ade80;
+      margin-bottom: 0.45rem;
+    }
+    .part-tech-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+    .part-tech-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .part-simple p:last-child {
+      margin-bottom: 0;
+    }
+
+    body[data-research-view="simple"] .stat-header,
+    body[data-research-view="simple"] .stat-panel {
+      display: none !important;
+    }
+    body[data-research-view="tech"] .part-simple {
+      display: none !important;
+    }
+    body[data-research-view="tech"] .research-card .stat-panel {
+      margin-top: 0.25rem;
+      padding-top: 0.5rem;
+      border-top: none;
+    }
+
     .research-grid {
       display: flex;
       flex-direction: column;
@@ -345,7 +431,7 @@
         <span class="section-label">DISCOVERIES &amp; FIELD NOTES</span>
         <h2 class="section-title">Research &amp; Discoveries</h2>
         <p style="margin-top: 1rem; max-width: 670px;">
-          Not changelogs. Not project manuals. A living notebook of wrong turns, device myths, unexpected behaviors, and hard-won findings from building on a phone and practicing in the wild. (Downloads &amp; versions live on <a href="index.html#projects" style="color: var(--accent); text-decoration: underline;">Work</a>.)
+          Two ways to read every discovery: <strong>Part 1</strong> is in plain, simple English written for humans — <strong>Part 2</strong> opens the real engineering notes underneath. (Downloads &amp; versions live on <a href="index.html#projects" style="color: var(--accent); text-decoration: underline;">Work</a>.)
         </p>
 
         <div class="research-filters" role="group" aria-label="Filter discoveries by domain">
@@ -354,6 +440,13 @@
           <button type="button" class="filter-pill" data-filter="hardware">Hardware &amp; OS (2)</button>
           <button type="button" class="filter-pill" data-filter="design">Logic &amp; Design (2)</button>
           <button type="button" class="filter-pill" data-filter="field">Field Practice (2)</button>
+        </div>
+
+        <div class="view-switcher" role="group" aria-label="Reading view mode">
+          <span class="view-switcher-label">Reading View:</span>
+          <button type="button" class="view-pill active" data-view="both">Both Parts</button>
+          <button type="button" class="view-pill" data-view="simple">Simple English Only</button>
+          <button type="button" class="view-pill" data-view="tech">Technical Only</button>
         </div>
       </div>
 
@@ -369,9 +462,16 @@
           <p class="research-question">What actually makes a small offline neural brain feel alive instead of random noise — and why does rendering a live 3D avatar 24/7 kill a phone's battery?</p>
 
           <div class="research-body">
-            <p><strong>Headline discovery:</strong> When every input connects equally into one undifferentiated pool of neurons, mood signals drown out reflexes and tiny networks collapse into noisy sameness. Splitting an on-device Leaky Integrate-and-Fire brain (<code>LIFCore</code>) with strict input masks per lobe—while saving heavy 3D rendering only for active interaction—solved both erratic behavior and constant GPU drain.</p>
+            <div class="part-simple">
+              <span class="part-badge">Part 1 · Simple English (My Take)</span>
+              <p><strong>What went wrong:</strong> Early on, DosCom's tiny brain reacted the same way to almost everything because moods and basic habits were mashed into one pile. On top of that, keeping a full 3D character running all day as a floating overlay ate phone battery fast.</p>
+              <p><strong>What I found:</strong> Splitting its brain into separate zones — reflexes in one place, habits in another, mood in a third — stopped things bleeding together, and letting neurons echo backward gave it natural "mood carry-over" instead of blank-resetting every second. For battery life, showing crisp 2D sprites while chilling and waking the 3D character only when interacting kept both battery and looks solid.</p>
+            </div>
 
             <div class="stat-panel">
+              <div class="part-tech-header">
+                <span class="part-tech-badge">Part 2 · Technical Breakdown</span>
+              </div>
               <div class="finding-grid">
                 <div class="finding-beat">
                   <span class="finding-beat-label">The Trap</span>
@@ -409,7 +509,7 @@
           <div class="stat-header">
             <div class="stat-footer-left">
               <span class="read-time">~3 min read</span>
-              <span class="expand-cue">Expand Notes</span>
+              <span class="expand-cue">Expand Technical Notes</span>
             </div>
             <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle neural behavior discovery notes">
               <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -427,9 +527,16 @@
           <p class="research-question">Why do generic local-AI installers crawl or crash on 8-core Android phones with Vulkan drivers, even when spec sheets promise plenty of RAM?</p>
 
           <div class="research-body">
-            <p><strong>Headline discovery:</strong> The biggest speed jump in local mobile LLM inference didn't come from shrinking model quantization from <code>Q5</code> to <code>Q4</code>—it came from <strong>refusing to use all 8 CPU cores</strong> and <strong>disabling Android Vulkan GPU offload</strong> after real 10-second micro-benchmarks proved CPU faster and crash-free.</p>
+            <div class="part-simple">
+              <span class="part-badge">Part 1 · Simple English (My Take)</span>
+              <p><strong>What went wrong:</strong> Everyone online says "use your phone's GPU and all 8 CPU cores to make local AI faster." On an actual Android phone, doing that made models super slow, froze Termux, or outright crashed.</p>
+              <p><strong>What I found:</strong> Testing it with a quick 10-second check proved two surprising things: (1) using only the 2 to 4 fast cores instead of all 8 ran 20–40% faster because the slower background cores stopped holding everything back; (2) on many phones, turning GPU mode OFF and sticking cleanly to CPU is faster and way more stable.</p>
+            </div>
 
             <div class="stat-panel">
+              <div class="part-tech-header">
+                <span class="part-tech-badge">Part 2 · Technical Breakdown</span>
+              </div>
               <div class="finding-grid">
                 <div class="finding-beat">
                   <span class="finding-beat-label">The Trap</span>
@@ -462,7 +569,7 @@
           <div class="stat-header">
             <div class="stat-footer-left">
               <span class="read-time">~3 min read</span>
-              <span class="expand-cue">Expand Notes</span>
+              <span class="expand-cue">Expand Technical Notes</span>
             </div>
             <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle mobile silicon benchmark notes">
               <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -480,9 +587,16 @@
           <p class="research-question">Why does Android 13+ block Accessibility on direct APKs even from open stores — and what actually works when you want smart offline features without turning an 8 MB utility into a 2 GB download?</p>
 
           <div class="research-body">
-            <p><strong>Headline discovery:</strong> On modern Android skins (like ColorOS on an Oppo F19 Pro+ 5G), direct browser APKs trigger system <strong>Restricted settings</strong> locks on Accessibility—and trying to pack an embedded local LLM inside a lightweight background service hits physical RAM, NPU throughput (<code>~2.4 TOPS</code>), and gated HuggingFace auth walls. Using <strong>unbundled Play Services models (~200 KB APK cost)</strong> for fast edge tasks plus optional modular resource packs solves both stability and bloat.</p>
+            <div class="part-simple">
+              <span class="part-badge">Part 1 · Simple English (My Take)</span>
+              <p><strong>What went wrong:</strong> Two annoying roadblocks hit on a real Android phone (like my Oppo): (1) installing an APK outside the Play Store causes Android to grey out Accessibility under "Restricted settings"; (2) packing an entire offline AI chatbot directly into a small helper app bloats an 8 MB download to hundreds of MB or gigabytes and heats up the phone.</p>
+              <p><strong>What I found:</strong> Checking where the app was installed lets it point you straight to the "Allow restricted settings" unlock instead of leaving you stuck. And for AI, borrowing tiny ~200 KB Play Services helpers keeps the core app fast and light, while heavy AI packs stay strictly optional.</p>
+            </div>
 
             <div class="stat-panel">
+              <div class="part-tech-header">
+                <span class="part-tech-badge">Part 2 · Technical Breakdown</span>
+              </div>
               <div class="finding-grid">
                 <div class="finding-beat">
                   <span class="finding-beat-label">The Traps</span>
@@ -517,7 +631,7 @@
           <div class="stat-header">
             <div class="stat-footer-left">
               <span class="read-time">~3 min read</span>
-              <span class="expand-cue">Expand Notes</span>
+              <span class="expand-cue">Expand Technical Notes</span>
             </div>
             <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle Android internals discovery notes">
               <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -535,9 +649,16 @@
           <p class="research-question">Why do Android ROM skins trick local-AI profilers into OOM crashes — and how can simple TF-IDF retrieval recover from weak first passes without a cloud vector DB?</p>
 
           <div class="research-body">
-            <p><strong>Headline discovery:</strong> OEM "RAM Expansion" features inflate Linux <code>/proc/meminfo MemTotal</code> with slow flash swap, tricking apps into loading models that crash Android's LMK daemon. Querying real physical RAM via <code>ActivityManager.getMemoryInfo()</code> (weighting swap at just <code>0.2×</code>)—and catching hesitant answers to trigger a wider retrieval retry—fixed both crashes and brittle document Q&amp;A.</p>
+            <div class="part-simple">
+              <span class="part-badge">Part 1 · Simple English (My Take)</span>
+              <p><strong>What went wrong:</strong> Many Android phones advertise extra "Virtual RAM" (like 8 GB + 5 GB), which fools apps into loading AI models that don't actually fit — and Android kills the app instantly. Also, small phone AI models often sound unsure or miss facts when searching through uploaded PDFs.</p>
+              <p><strong>What I found:</strong> Reading real hardware RAM instead of marketing "Virtual RAM" stops silent crashes. Even more useful: if the AI's reply sounds hesitant, making the app automatically pull a few extra chunks from the document and try again fixes way more wrong answers than trying to force a heavier model onto tight memory.</p>
+            </div>
 
             <div class="stat-panel">
+              <div class="part-tech-header">
+                <span class="part-tech-badge">Part 2 · Technical Breakdown</span>
+              </div>
               <div class="finding-grid">
                 <div class="finding-beat">
                   <span class="finding-beat-label">The Traps</span>
@@ -570,7 +691,7 @@
           <div class="stat-header">
             <div class="stat-footer-left">
               <span class="read-time">~3 min read</span>
-              <span class="expand-cue">Expand Notes</span>
+              <span class="expand-cue">Expand Technical Notes</span>
             </div>
             <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle edge memory and RAG discovery notes">
               <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -588,9 +709,16 @@
           <p class="research-question">If you ask one language model "is this headline true?", you're asking for confident guesswork. What changes when you force evidence first and cross-examine separate models?</p>
 
           <div class="research-body">
-            <p><strong>Headline discovery:</strong> Treating LLMs as evidence comparators rather than truth oracles—and deliberately gating cold claims out before any model runs—exposes disagreement as useful signal, while proving that zero-cost public free API tiers fail from rate limits long before reasoning quality fails.</p>
+            <div class="part-simple">
+              <span class="part-badge">Part 1 · Simple English (My Take)</span>
+              <p><strong>What went wrong:</strong> Simply asking one AI "is this viral post true?" doesn't check anything — the AI just gives a smooth, confident-sounding guess.</p>
+              <p><strong>What I found:</strong> Pulling real news and background context <em>first</em> before any AI speaks catches clickbait links early or honestly says "not enough info." Better yet, showing two separate AI models the exact same sources reveals where they disagree — which helps a reader far more than one fake truth percentage. Running everything strictly on free API keys hit rate limits under traffic, which is why it stays paused.</p>
+            </div>
 
             <div class="stat-panel">
+              <div class="part-tech-header">
+                <span class="part-tech-badge">Part 2 · Technical Breakdown</span>
+              </div>
               <div class="finding-grid">
                 <div class="finding-beat">
                   <span class="finding-beat-label">The Trap</span>
@@ -622,7 +750,7 @@
           <div class="stat-header">
             <div class="stat-footer-left">
               <span class="read-time">~2 min read</span>
-              <span class="expand-cue">Expand Notes</span>
+              <span class="expand-cue">Expand Technical Notes</span>
             </div>
             <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle multi-AI verification discovery notes">
               <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -640,9 +768,16 @@
           <p class="research-question">Can structured offline matching translate messy plain English into safe Linux &amp; Termux actions in milliseconds — without hallucinated flags or Python dependencies?</p>
 
           <div class="research-body">
-            <p><strong>Headline discovery:</strong> You don't need a gigabyte-scale LLM just to solve daily command-line friction. A tiny zero-dependency index paired with fuzzy bigram recovery and path-aware safety guards handles bounded shell intent instantly—with 100% predictable risk boundaries where probabilistic models remain dangerous.</p>
+            <div class="part-simple">
+              <span class="part-badge">Part 1 · Simple English (My Take)</span>
+              <p><strong>What went wrong:</strong> Firing up a heavy AI model on your phone just to ask "how do I unzip this file in Termux" wastes seconds and gigabytes of RAM — and if an AI guesses a terminal command slightly wrong, it can wipe your storage.</p>
+              <p><strong>What I found:</strong> Well-built offline matching rules handle almost all everyday commands in milliseconds with zero mistakes, catch typos cleanly, and automatically block or double-check dangerous deletes near personal phone folders. You only truly need AI for open-ended weird debugging, not normal commands.</p>
+            </div>
 
             <div class="stat-panel">
+              <div class="part-tech-header">
+                <span class="part-tech-badge">Part 2 · Technical Breakdown</span>
+              </div>
               <div class="finding-grid">
                 <div class="finding-beat">
                   <span class="finding-beat-label">The Trap</span>
@@ -671,7 +806,7 @@
           <div class="stat-header">
             <div class="stat-footer-left">
               <span class="read-time">~3 min read</span>
-              <span class="expand-cue">Expand Notes</span>
+              <span class="expand-cue">Expand Technical Notes</span>
             </div>
             <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle deterministic matching discovery notes">
               <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -689,9 +824,16 @@
           <p class="research-question">Why does simply packing more mines into a grid only cause fatigue — while introducing a single deceptive tile transforms how players think about every move?</p>
 
           <div class="research-body">
-            <p><strong>Headline discovery:</strong> Adding harder numbers (more mines, tighter clocks) scales pressure linearly until boards feel like random luck. Guaranteeing one valid route first—then letting a small fraction of off-path peeks deceive—changed player psychology completely, forcing geometric cross-checking rather than blind confidence.</p>
+            <div class="part-simple">
+              <span class="part-badge">Part 1 · Simple English (My Take)</span>
+              <p><strong>What went wrong:</strong> Dropping mines randomly across a grid creates impossible levels you can't actually beat, while just cranking up timers and mine counts quickly turns careful thinking into lucky clicking.</p>
+              <p><strong>What I found:</strong> Always carving out one guaranteed safe path first keeps high levels fair — and sneaking in a few "fake-safe" decoy tiles changed how players played immediately. Simply knowing a revealed tile might lie makes players slow down and double-check their route far more than adding extra bombs.</p>
+            </div>
 
             <div class="stat-panel">
+              <div class="part-tech-header">
+                <span class="part-tech-badge">Part 2 · Technical Breakdown</span>
+              </div>
               <div class="finding-grid">
                 <div class="finding-beat">
                   <span class="finding-beat-label">The Trap</span>
@@ -720,7 +862,7 @@
           <div class="stat-header">
             <div class="stat-footer-left">
               <span class="read-time">~2 min read</span>
-              <span class="expand-cue">Expand Notes</span>
+              <span class="expand-cue">Expand Technical Notes</span>
             </div>
             <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle game psychology discovery notes">
               <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -738,9 +880,16 @@
           <p class="research-question">When EXIF metadata and obvious monuments are gone, which visual details in an ordinary photograph actually narrow a spot on Earth?</p>
 
           <div class="research-body">
-            <p><strong>Headline discovery:</strong> Foreground scenes and tourist hints can mislead or be staged, whereas mundane utility details—pole crossarms, bollard stripes, rooftop water tanks, and sun shadow geometry—carry hard regional fingerprints across borders.</p>
+            <div class="part-simple">
+              <span class="part-badge">Part 1 · Simple English (My Take)</span>
+              <p><strong>What this is:</strong> Trying to figure out where on Earth an ordinary photo was taken using only visual clues — no GPS tag, no hints, no famous monument in frame.</p>
+              <p><strong>What I found:</strong> Famous landmarks barely show up in real challenges — boring street background details give countries away fast. Which way shadows point tells you rough hemisphere and time, while utility poles, streetlight shapes, rooftop water tanks, and road paint carry much stronger regional clues than foreground signs or cars. Windowless rooms and cloudy shadowless days are still the hardest walls.</p>
+            </div>
 
             <div class="stat-panel">
+              <div class="part-tech-header">
+                <span class="part-tech-badge">Part 2 · Technical Breakdown</span>
+              </div>
               <div class="finding-grid">
                 <div class="finding-beat">
                   <span class="finding-beat-label">Core Methods Practiced</span>
@@ -762,7 +911,7 @@
           <div class="stat-header">
             <div class="stat-footer-left">
               <span class="read-time">~2 min read</span>
-              <span class="expand-cue">Expand Notes</span>
+              <span class="expand-cue">Expand Technical Notes</span>
             </div>
             <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle OSINT geolocation field notes">
               <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -780,9 +929,16 @@
           <p class="research-question">What actually happens during hypnagogic drift and conscious dreaming over six months of daily practice — and why does forcing the scene break it?</p>
 
           <div class="research-body">
-            <p><strong>Headline discovery:</strong> The waking-to-sleep transition (hypnagogia) is far easier to hold awareness in than expected—and once inside a dream, fighting its strange internal rules destabilizes the dream instantly, whereas cooperating with its associative logic keeps continuity alive.</p>
+            <div class="part-simple">
+              <span class="part-badge">Part 1 · Simple English (My Take)</span>
+              <p><strong>What this is:</strong> Six months of actually practicing dream journaling and lucid dreaming techniques alongside writing my novel <em>DAAYAN</em> — noticing how awareness behaves from the inside rather than just reading about it.</p>
+              <p><strong>What I found:</strong> Holding a thin thread of awareness as you fall asleep is way more reachable than I expected — weird non-story visuals show up before full dreams even start. Inside a dream, trying to force things with blunt willpower breaks the dream or wakes you up, while moving along with its own weird dream rules keeps things stable. Those real observations shaped how the Myth version of <em>DAAYAN</em> works.</p>
+            </div>
 
             <div class="stat-panel">
+              <div class="part-tech-header">
+                <span class="part-tech-badge">Part 2 · Technical Breakdown</span>
+              </div>
               <div class="finding-grid">
                 <div class="finding-beat">
                   <span class="finding-beat-label">What Was Practiced</span>
@@ -809,7 +965,7 @@
           <div class="stat-header">
             <div class="stat-footer-left">
               <span class="read-time">~3 min read</span>
-              <span class="expand-cue">Expand Notes</span>
+              <span class="expand-cue">Expand Technical Notes</span>
             </div>
             <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle Lucid Dreaming field notes">
               <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -848,19 +1004,27 @@
     document.addEventListener('DOMContentLoaded', () => {
       const cards = document.querySelectorAll('.research-card');
       const pills = document.querySelectorAll('.filter-pill');
+      const viewPills = document.querySelectorAll('.view-pill');
+
+      document.body.setAttribute('data-research-view', 'both');
 
       function syncCardCue(card) {
         const expanded = card.classList.contains('expanded');
         const btn = card.querySelector('.expand-btn');
         const cue = card.querySelector('.expand-cue');
         if (btn) btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-        if (cue) cue.textContent = expanded ? 'Collapse Notes' : 'Expand Notes';
+        if (cue) cue.textContent = expanded ? 'Collapse Technical Notes' : 'Expand Technical Notes';
       }
 
       document.querySelectorAll('.stat-header').forEach((header) => {
         header.addEventListener('click', () => {
           const card = header.closest('.expandable-card');
-          if (card) requestAnimationFrame(() => syncCardCue(card));
+          if (card) {
+            requestAnimationFrame(() => {
+              card.dataset.userExpanded = card.classList.contains('expanded') ? '1' : '0';
+              syncCardCue(card);
+            });
+          }
         });
       });
 
@@ -873,6 +1037,25 @@
             card.hidden = !show;
             if (show) card.classList.add('visible');
           });
+        });
+      });
+
+      viewPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const mode = pill.getAttribute('data-view');
+          viewPills.forEach((p) => p.classList.toggle('active', p === pill));
+          document.body.setAttribute('data-research-view', mode);
+          if (mode === 'tech') {
+            cards.forEach((card) => {
+              card.classList.add('expanded', 'visible');
+              syncCardCue(card);
+            });
+          } else if (mode === 'both') {
+            cards.forEach((card) => {
+              card.classList.toggle('expanded', card.dataset.userExpanded === '1');
+              syncCardCue(card);
+            });
+          }
         });
       });
 
