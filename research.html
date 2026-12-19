@@ -431,7 +431,7 @@
         <span class="section-label">DISCOVERIES &amp; FIELD NOTES</span>
         <h2 class="section-title">Research &amp; Discoveries</h2>
         <p style="margin-top: 1rem; max-width: 670px;">
-          Two ways to read every discovery: <strong>Part 1</strong> is in plain, simple English written for humans — <strong>Part 2</strong> opens the real engineering notes underneath. (Downloads &amp; versions live on <a href="index.html#projects" style="color: var(--accent); text-decoration: underline;">Work</a>.)
+          Not tutorials. Not documentation or bug logs. A living notebook of ideas I researched, built from scratch, and actually understood — with <strong>Part 1</strong> in simple everyday English and <strong>Part 2</strong> showing how it works underneath. (Apps live on <a href="index.html#projects" style="color: var(--accent); text-decoration: underline;">Work</a>.)
         </p>
 
         <div class="research-filters" role="group" aria-label="Filter discoveries by domain">
@@ -458,14 +458,14 @@
             <span class="research-tag">NEURAL BEHAVIOR</span>
             <span class="research-version">Spiking Nets &amp; Hybrid UI</span>
           </div>
-          <h3 class="research-title">Why Tiny Spiking Networks Act Identical Until You Mask Their Hemispheres</h3>
-          <p class="research-question">What actually makes a small offline neural brain feel alive instead of random noise — and why does rendering a live 3D avatar 24/7 kill a phone's battery?</p>
+          <h3 class="research-title">Teaching a Tiny Offline Brain to Act Like a Creature Instead of a Rulebook</h3>
+          <p class="research-question">How can a floating Android companion run biological spiking neurons, grow unique habits per phone, and stay alive visually without heavy ML frameworks or battery drain?</p>
 
           <div class="research-body">
             <div class="part-simple">
               <span class="part-badge">Part 1 · Simple English (My Take)</span>
-              <p><strong>What went wrong:</strong> Early on, DosCom's tiny brain reacted the same way to almost everything because moods and basic habits were mashed into one pile. On top of that, keeping a full 3D character running all day as a floating overlay ate phone battery fast.</p>
-              <p><strong>What I found:</strong> Splitting its brain into separate zones — reflexes in one place, habits in another, mood in a third — stopped things bleeding together, and letting neurons echo backward gave it natural "mood carry-over" instead of blank-resetting every second. For battery life, showing crisp 2D sprites while chilling and waking the 3D character only when interacting kept both battery and looks solid.</p>
+              <p><strong>What I wanted to explore:</strong> Instead of writing fixed "if battery low, sleep" rules, I got curious whether biological-style brain cells (neurons that charge up slowly and spark) could actually decide a character's habits on a phone with zero AI APIs.</p>
+              <p><strong>What I discovered:</strong> Building it purely in math and splitting inputs into separate brain zones — reflexes, habits, mood — kept signals from bleeding together, while neurons looping back to themselves gave the character real momentum from one moment to the next. Pairing fresh random starting weights per phone with light 2D sprites for everyday hovering (waking the 3D model only when interacting) lets every install grow its own personality without hurting battery.</p>
             </div>
 
             <div class="stat-panel">
@@ -474,35 +474,35 @@
               </div>
               <div class="finding-grid">
                 <div class="finding-beat">
-                  <span class="finding-beat-label">The Trap</span>
-                  <p>Early prototypes fed every signal into a flat single hidden layer backed by placeholder stubs, so two unrelated triggers pushed the exact same neurons. Meanwhile, keeping an interactive WebView 3D avatar (<code>DosCom.glb</code>) running all day for idle animations drained battery fast even when nobody was watching.</p>
+                  <span class="finding-beat-label">Background</span>
+                  <p>Not a rulebook — a system that weights competing signals at once, varies output naturally, and adapts over time. A Leaky Integrate-and-Fire Spiking Neural Network (<code>LIFCore</code>) ported entirely to Kotlin math runs on-device with no TensorFlow Lite or ONNX overhead, while hybrid rendering pairs <code>2x</code>-SSAA <code>384×384</code> sprite rows (<code>20</code> rows + <code>256×256</code> cutout props) with an on-demand <code>132</code>-clip <code>DosCom.glb</code> 3D mode (<code>AWARE</code>).</p>
                 </div>
 
                 <div class="finding-beat">
-                  <span class="finding-beat-label">What Was Tested</span>
-                  <p>Each <code>LIFCore(nIn, nHid, activeMask)</code> keeps biological decay thresholds (<code>vRest = -65f</code>, <code>vThresh = -50f</code>, <code>tau = 10f</code>), but instead of one global pool we masked inputs into three specialized pathways feeding a shared integrator:</p>
-                  <pre><code>24 inputs
+                  <span class="finding-beat-label">How It Works Under the Hood</span>
+                  <p>Each neuron integrates membrane potential across time steps (<code>vRest = -65f</code>, <code>vThresh = -50f</code>, <code>tau = 10f</code>):</p>
+                  <pre><code>dv = (vRest - membrane[j] + current) / tau
+membrane[j] += dv
+if (membrane[j] >= vThresh) -> spike, reset to vRest
+
+24 inputs
   ├─&gt; subCore (32, reflex) ───┐
   ├─&gt; leftCore (56, logic) ───┼─&gt; consciousCore (80) ─&gt; 22 outputs
   └─&gt; rightCore (56, mood) ───┘</code></pre>
-                  <p>For visuals, <code>CompanionRenderer</code> separates states into two backends: high-clarity <code>2x</code>-SSAA <code>384×384</code> WebP sprite rows (<code>20</code> rows + <code>256×256</code> cutout props) in lightweight idle modes (<code>ALIVE</code>/<code>AWAKE</code>), waking the <code>132</code>-clip 3D WebView only when active (<code>AWARE</code>).</p>
+                  <p>Masking inputs per hemisphere keeps fast physical triggers (battery, orientation, drag speed) separate from emotional sentiment and personality traits before scoring <code>22</code> actions (Chill, Work, Playful Magic, ToyBox props, Home Nap). Weights start from fresh Gaussian distributions on first launch and persist to <code>brain.json</code>, reinforced via delayed STDP-lite updates and per-app comfort tracking (<code>AppPreferenceMemory</code>).</p>
                 </div>
 
                 <div class="finding-beat is-discovery">
                   <span class="finding-beat-label">What Was Surprising</span>
-                  <ul>
-                    <li><strong>Recurrent weights create momentum:</strong> Adding self-connections inside each core was expected to add jitter. Instead, leftover spikes carried state forward between cycles, giving actions subtle behavioral inertia rather than blank-slate reactions.</li>
-                    <li><strong>Masking + delayed reinforcement stops flip-flopping:</strong> Keeping reflexes (<code>subCore</code>) isolated from personality sentiment (<code>rightCore</code>) plus persisting learned weights (<code>brain.json</code>) and per-app annoyance tracking (<code>AppPreferenceMemory</code>) lets habits settle naturally—such as tucking into low-distraction Quiet Mode when shooed in games.</li>
-                    <li><strong>Sprites beat idle 3D on battery without losing polish:</strong> Rendering supersampled 2D sprite sheets for background hovering eliminated continuous WebView GPU overhead while reserving smooth skeletal 3D motion for direct interaction.</li>
-                  </ul>
+                  <p>Recurrent self-connections inside each layer were expected to look like random jitter. Instead, they add <strong>behavioral inertia</strong> — leftover activity from the previous cycle gently nudges what happens next, so behavior feels carried forward in time rather than calculated cold every second. Separating 2D supersampled sprites from active 3D rendering also proved a clean balance between visual depth and background battery draw.</p>
                 </div>
 
                 <div class="finding-beat is-open">
-                  <span class="finding-beat-label">Still Open</span>
-                  <p>Balancing creative exploration (<code>20%</code> noise once trained) against over-trained habit lock-in after months of continuous reinforcement on a single device.</p>
+                  <span class="finding-beat-label">Still Exploring</span>
+                  <p>Long-term drift between novelty exploration (<code>20%</code>) and settled personal habits across months on one phone.</p>
                 </div>
               </div>
-              <span class="finding-source">Observed while researching on-device companion brains → <a href="index.html#projects">View DosCom on Work</a></span>
+              <span class="finding-source">Research inside <a href="index.html#projects">DosCom</a></span>
             </div>
           </div>
 
@@ -521,16 +521,16 @@
         <article id="llamdrop-hardware" data-category="hardware" class="research-card expandable-card accent-green reveal reveal-delay-1">
           <div class="research-meta-row">
             <span class="research-tag">MOBILE SILICON</span>
-            <span class="research-version">ARM &amp; Termux Benchmarks</span>
+            <span class="research-version">ARM &amp; Termux Reality</span>
           </div>
-          <h3 class="research-title">Why 2 Performance Threads Beat 8 Cores — and Why Phone GPUs Lose to CPU on LLMs</h3>
-          <p class="research-question">Why do generic local-AI installers crawl or crash on 8-core Android phones with Vulkan drivers, even when spec sheets promise plenty of RAM?</p>
+          <h3 class="research-title">What Mobile Chips Actually Do When Running Local LLMs</h3>
+          <p class="research-question">Why do raw spec sheets mislead local AI tools on phones — and what really controls speed and stability on ARM SoCs?</p>
 
           <div class="research-body">
             <div class="part-simple">
               <span class="part-badge">Part 1 · Simple English (My Take)</span>
-              <p><strong>What went wrong:</strong> Everyone online says "use your phone's GPU and all 8 CPU cores to make local AI faster." On an actual Android phone, doing that made models super slow, froze Termux, or outright crashed.</p>
-              <p><strong>What I found:</strong> Testing it with a quick 10-second check proved two surprising things: (1) using only the 2 to 4 fast cores instead of all 8 ran 20–40% faster because the slower background cores stopped holding everything back; (2) on many phones, turning GPU mode OFF and sticking cleanly to CPU is faster and way more stable.</p>
+              <p><strong>What I wanted to explore:</strong> I wanted to know what phone hardware actually does under the hood when you run AI locally inside Termux instead of guessing from RAM specs or desktop rules.</p>
+              <p><strong>What I discovered:</strong> Benchmarking on real devices revealed two completely counter-intuitive rules: (1) pinning AI strictly to the 2 to 4 fast CPU cores instead of using all 8 cores ran 20–40% faster — actually beating the difference between model quantizations; (2) on many phones, turning mobile GPU offload OFF in favor of tuned ARM CPU execution is both faster and far more reliable.</p>
             </div>
 
             <div class="stat-panel">
@@ -539,30 +539,26 @@
               </div>
               <div class="finding-grid">
                 <div class="finding-beat">
-                  <span class="finding-beat-label">The Trap</span>
-                  <p>Desktop instincts say "pass all threads + enable GPU offload." On heterogeneous ARM SoCs inside Termux, using all 8 cores drags fast prime/big cores down waiting on slow LITTLE efficiency cores, while vendor drivers claim Vulkan support that crashes or underperforms during token generation.</p>
+                  <span class="finding-beat-label">Hardware Reality</span>
+                  <p>RAM numbers alone don't predict capability. A Termux environment differs sharply from desktop Linux (<code>clang</code>, no AVX2, unreliable kernel <code>mmap</code> on Android), while compressed swap/zram behaves slower than physical memory — requiring effective RAM profiling directly from <code>/proc/meminfo</code> (discounting zram at <code>0.6×</code> capped at <code>1.5 GB</code>).</p>
                 </div>
 
                 <div class="finding-beat">
-                  <span class="finding-beat-label">What Was Tested</span>
-                  <p>Instead of trusting chip labels, we ran live 10-second hardware probes using a <code>15M</code> test GGUF (<code>tinyllama-15M-alpaca-finetuned.Q4_K_M.gguf</code>) comparing pure CPU (<code>ngl=0</code>) against full GPU offload (<code>ngl=999</code>), only allowing Vulkan if <code>gpu_tps &gt; cpu_tps * 1.05</code>. We also profiled big-core counts across <code>32</code> mobile SoCs and discounted zram/swap conservatively (<code>0.6×</code>, capped at <code>1.5 GB</code>).</p>
+                  <span class="finding-beat-label">How Probing &amp; Threading Work</span>
+                  <p>Instead of assuming driver claims hold up, running a 10-second micro-probe with a tiny <code>15M</code> GGUF (<code>tinyllama-15M-alpaca-finetuned.Q4_K_M.gguf</code>) pits CPU (<code>ngl=0</code>) directly against Vulkan (<code>ngl=999</code>), enabling GPU only when <code>gpu_tps &gt; cpu_tps * 1.05</code>. Alongside that, a <code>32</code>-SoC lookup maps performance cores specifically (<code>2</code> threads on Dimensity 800U; <code>4</code> on Snapdragon 888) rather than oversubscribing slow LITTLE cores, and blocks mobile Vulkan on incompatible <code>-IQ1_</code>–<code>-IQ4_</code> kernels.</p>
                 </div>
 
                 <div class="finding-beat is-discovery">
-                  <span class="finding-beat-label">What Was Discovered</span>
-                  <ul>
-                    <li><strong>big.LITTLE pinning wins huge speed:</strong> Pinning inference to big performance cores only—like <code>2</code> threads on a Dimensity 800U or <code>4</code> threads on Snapdragon 888 instead of oversubscribing all <code>8</code> cores—measured <strong>20–40% faster generation</strong> with zero quality loss.</li>
-                    <li><strong>Mobile Vulkan is a trap for GGUFs right now:</strong> Reading <code>ro.hardware.egl</code> and benchmarking live proved <code>mali</code> Vulkan ran slower than CPU and <code>adreno</code> Vulkan crashed in <code>llama.cpp</code>, while importance-matrix quants (<code>-IQ1_</code> through <code>-IQ4_</code>) broke mobile Vulkan kernels outright.</li>
-                    <li><strong>Kernel quirks break desktop flags:</strong> <code>mmap</code> is unreliable on several Android kernels inside Termux (requiring it disabled by default), and Flash Attention stays unstable outside CUDA/Metal builds.</li>
-                  </ul>
+                  <span class="finding-beat-label">What Was Surprising</span>
+                  <p>The biggest throughput gain didn't come from smaller quantizations — it came from <strong>big.LITTLE thread count</strong>. Restricting inference to performance cores gave <strong>20–40% higher speed</strong> with zero quality loss, beating the speed gap between <code>Q4</code> and <code>Q5</code> quantization on the same model. Reading <code>ro.hardware.egl</code> also consistently showed Mali Vulkan running slower than CPU and Adreno Vulkan crashing in <code>llama.cpp</code>.</p>
                 </div>
 
                 <div class="finding-beat is-open">
-                  <span class="finding-beat-label">Still Open</span>
-                  <p>Tracking per-driver Mesa/Turnip and NPU delegate updates so newer mobile GPUs earn back acceleration without false positives.</p>
+                  <span class="finding-beat-label">Still Exploring</span>
+                  <p>Watching Mesa/Turnip driver evolution and mobile NPU runtimes as phone inference matures beyond CPU-only reliability.</p>
                 </div>
               </div>
-              <span class="finding-source">Proved via hardware probing in <a href="index.html#projects">llamdrop</a></span>
+              <span class="finding-source">Research inside <a href="index.html#projects">llamdrop</a></span>
             </div>
           </div>
 
@@ -577,20 +573,20 @@
           </div>
         </article>
 
-        <!-- Note 3: Android Internals, Restricted Sideloads & Edge AI Tradeoffs -->
+        <!-- Note 3: Android Architecture, Play Services & Sideload Model -->
         <article id="android-edge-ai" data-category="hardware" class="research-card expandable-card accent-cyan reveal reveal-delay-2">
           <div class="research-meta-row">
-            <span class="research-tag">ANDROID INTERNALS</span>
-            <span class="research-version">Sideload Locks &amp; Unbundled AI</span>
+            <span class="research-tag">ANDROID ARCHITECTURE</span>
+            <span class="research-version">Unbundled AI &amp; Sideloads</span>
           </div>
-          <h3 class="research-title">Restricted Sideloads, 200 KB Play Services Models &amp; Why Small Apps Shouldn't Bundle LLMs</h3>
-          <p class="research-question">Why does Android 13+ block Accessibility on direct APKs even from open stores — and what actually works when you want smart offline features without turning an 8 MB utility into a 2 GB download?</p>
+          <h3 class="research-title">How Tiny Utility Apps Use OS-Shared AI — and Why Android 13+ Gates Sideloads</h3>
+          <p class="research-question">How can an 8 MB Android app gain local vision &amp; reply capabilities without bundling gigabyte models — and how does Android's permission security judge APK installers?</p>
 
           <div class="research-body">
             <div class="part-simple">
               <span class="part-badge">Part 1 · Simple English (My Take)</span>
-              <p><strong>What went wrong:</strong> Two annoying roadblocks hit on a real Android phone (like my Oppo): (1) installing an APK outside the Play Store causes Android to grey out Accessibility under "Restricted settings"; (2) packing an entire offline AI chatbot directly into a small helper app bloats an 8 MB download to hundreds of MB or gigabytes and heats up the phone.</p>
-              <p><strong>What I found:</strong> Checking where the app was installed lets it point you straight to the "Allow restricted settings" unlock instead of leaving you stuck. And for AI, borrowing tiny ~200 KB Play Services helpers keeps the core app fast and light, while heavy AI packs stay strictly optional.</p>
+              <p><strong>What I wanted to explore:</strong> While designing offline features on my Oppo F19 Pro+ 5G (<code>2.4 TOPS</code> AI chip), I researched two Android platform questions: how modern apps avoid bundling giant gigabyte-sized AI files, and how Android 13+ decides whether a downloaded APK is allowed Accessibility powers.</p>
+              <p><strong>What I discovered:</strong> Unbundled Play Services AI lets an app ship a lightweight ~200 KB bridge and share the heavy model runtime already sitting at the OS level, while optional resource packs let heavier models live cleanly outside the main APK. On permissions, Android checks which installer package put the app on the phone — gating direct browser installs behind "Restricted settings" unless unlocked cleanly or installed via session-based stores.</p>
             </div>
 
             <div class="stat-panel">
@@ -599,32 +595,26 @@
               </div>
               <div class="finding-grid">
                 <div class="finding-beat">
-                  <span class="finding-beat-label">The Traps</span>
-                  <ul>
-                    <li><strong>The Sideload Lock:</strong> Declaring valid Accessibility XML no longer guarantees toggle access. Direct APK installs (and even some third-party updaters depending on installer trust) get greyed out under Android 13+ Restricted Settings until unlocked manually in App Info or installed via a session-based trusted package installer.</li>
-                    <li><strong>The Embedded LLM Trap:</strong> Bundling MediaPipe / LiteRT language runtimes directly into a persistent overlay app balloons install size into hundreds of megabytes or gigabytes, stalls mid-range APUs, and fails behind gated token downloads (<code>401</code>/<code>403</code>) when offline users expect plug-and-play behavior.</li>
-                  </ul>
+                  <span class="finding-beat-label">Architecture Options Studied</span>
+                  <p>Comparing monolithic embedded runtimes (MediaPipe / LiteRT + gated HuggingFace downloads returning <code>401</code>/<code>403</code> without tokens, inflating APKs to hundreds of MB or GBs) against Android's unbundled client architecture (<code>play-services-mlkit-text-recognition</code> and <code>play-services-mlkit-smart-reply</code> adding roughly <code>~200 KB</code> to APK weight while delegating weights to Play Services) plus optional localhost offloading (<code>127.0.0.1:8080</code>).</p>
                 </div>
 
                 <div class="finding-beat">
-                  <span class="finding-beat-label">What Was Tested</span>
-                  <p>Inspecting live installer metadata via <code>getInstallSourceInfo()</code> against known package installers (Play Store, F-Droid, Obtainium) to guide users directly to the App Info restricted-settings unlock rather than failing silently. Alongside that, measuring unbundled <code>play-services-mlkit-text-recognition</code> and <code>play-services-mlkit-smart-reply</code> clients versus bundled LLM runtimes, paired with an optional loopback bridge (<code>127.0.0.1:8080</code>).</p>
+                  <span class="finding-beat-label">Android 13+ Installer Trust Behavior</span>
+                  <p>On modern Android skins (ColorOS / stock Android 13+), declaring Accessibility service metadata is evaluated alongside install provenance via <code>getInstallSourceInfo()</code>. Direct package-installer sideloads land under Restricted Settings until explicitly enabled in App Info or delivered through recognized session-based installers (Play Store, F-Droid, Obtainium).</p>
                 </div>
 
                 <div class="finding-beat is-discovery">
-                  <span class="finding-beat-label">What Was Discovered</span>
-                  <ul>
-                    <li><strong>OS-shared AI keeps apps tiny:</strong> Unbundled Google Play Services ML Kit ships just a <code>~200 KB</code> thin client inside the APK while sharing the actual model runtime at the Play Services OS layer—keeping core apps near <code>~8.2 MB</code> with low memory pressure.</li>
-                    <li><strong>Modular resource packs beat forced bloat:</strong> Naming and isolating optional heavy AI capabilities like game "HD / Pro Resource Packs" (or delegating via localhost to a dedicated inference engine) keeps background overlays fast and battery-safe for everyone.</li>
-                  </ul>
+                  <span class="finding-beat-label">Key Architectural Insight</span>
+                  <p>Separating a tiny always-on client (<code>~8.2 MB</code>) from optional modular AI capability ("resource-pack" separation or loopback inference engines) keeps memory and battery impact predictable on mid-range SoCs while preserving offline reach.</p>
                 </div>
 
                 <div class="finding-beat is-open">
-                  <span class="finding-beat-label">Still Open</span>
-                  <p>Consistent zero-config installer trust outside Google Play and vendor-neutral NPU acceleration for users on Play-free ROMs.</p>
+                  <span class="finding-beat-label">Still Exploring</span>
+                  <p>Zero-friction local NPU acceleration paths across fragmented Android vendors on de-Googled ROMs.</p>
                 </div>
               </div>
-              <span class="finding-source">Uncovered testing Android 13+ permissions &amp; edge models on Oppo F19 Pro+ 5G</span>
+              <span class="finding-source">Platform architecture notes from Android testing</span>
             </div>
           </div>
 
@@ -633,26 +623,26 @@
               <span class="read-time">~3 min read</span>
               <span class="expand-cue">Expand Technical Notes</span>
             </div>
-            <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle Android internals discovery notes">
+            <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle Android architecture discovery notes">
               <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
           </div>
         </article>
 
-        <!-- Note 4: Native Heap Safety, Virtual RAM Lies & RAG Recovery -->
+        <!-- Note 4: Native C++ Inference, Physical RAM & Uncertainty Loops -->
         <article id="lokai-jni" data-category="brains" class="research-card expandable-card accent-blue reveal reveal-delay-1">
           <div class="research-meta-row">
             <span class="research-tag">EDGE MEMORY &amp; RAG</span>
             <span class="research-version">Android JNI &amp; Retrieval</span>
           </div>
-          <h3 class="research-title">Defeating Vendor "Virtual RAM" Lies &amp; Fixing Missed Retrieval With Uncertainty Loops</h3>
-          <p class="research-question">Why do Android ROM skins trick local-AI profilers into OOM crashes — and how can simple TF-IDF retrieval recover from weak first passes without a cloud vector DB?</p>
+          <h3 class="research-title">Reading Honest Phone RAM &amp; Letting Tiny Local Models Spot Their Own Uncertainty</h3>
+          <p class="research-question">How do Android skins obscure real memory limits — and can a small on-device RAG loop detect hesitant replies and widen document retrieval automatically?</p>
 
           <div class="research-body">
             <div class="part-simple">
               <span class="part-badge">Part 1 · Simple English (My Take)</span>
-              <p><strong>What went wrong:</strong> Many Android phones advertise extra "Virtual RAM" (like 8 GB + 5 GB), which fools apps into loading AI models that don't actually fit — and Android kills the app instantly. Also, small phone AI models often sound unsure or miss facts when searching through uploaded PDFs.</p>
-              <p><strong>What I found:</strong> Reading real hardware RAM instead of marketing "Virtual RAM" stops silent crashes. Even more useful: if the AI's reply sounds hesitant, making the app automatically pull a few extra chunks from the document and try again fixes way more wrong answers than trying to force a heavier model onto tight memory.</p>
+              <p><strong>What I wanted to explore:</strong> When building a native phone AI reader, I studied two ideas: how to measure a phone's real usable RAM (since brands inflate settings numbers with "Virtual RAM"), and whether tiny local models can tell when they didn't pull enough info from a PDF.</p>
+              <p><strong>What I discovered:</strong> Checking real hardware RAM separately from slow swap memory gives accurate device limits across phone tiers. And on document Q&amp;A, watching for unsure wording in the AI's own answer and automatically grabbing a few wider document paragraphs on a second pass improved real answers far more than throwing bigger models at limited phone memory.</p>
             </div>
 
             <div class="stat-panel">
@@ -661,30 +651,26 @@
               </div>
               <div class="finding-grid">
                 <div class="finding-beat">
-                  <span class="finding-beat-label">The Traps</span>
-                  <p>Naive memory checks see "8 + 5 GB Virtual RAM" and recommend a 7B model right before Android kills the process. Meanwhile, native C++ <code>llama.cpp</code> state shared across Kotlin UI coroutines corrupts the heap unless serialized strictly, and single-pass document RAG often gives vague hedged replies when top-3 chunks miss context.</p>
+                  <span class="finding-beat-label">Physical RAM vs Skin Swap (<code>DeviceDetector.kt</code>)</span>
+                  <p>OEM virtual-RAM expansion pads <code>/proc/meminfo MemTotal</code>. Querying physical memory via <code>ActivityManager.getMemoryInfo()</code> while weighting compressed swap conservatively (<code>physicalRamGb + swapGb * 0.2f</code>) alongside GPU device nodes (<code>/dev/kgsl-3d0</code>, <code>/dev/mali0</code>, <code>/dev/pvr_sync</code>) establishes <code>7</code> realistic device tiers.</p>
                 </div>
 
                 <div class="finding-beat">
-                  <span class="finding-beat-label">What Was Tested</span>
-                  <ul>
-                    <li><strong>Truthful memory profiling (<code>DeviceDetector.kt</code>):</strong> Combining <code>ActivityManager.getMemoryInfo()</code> physical RAM with heavily discounted swap (<code>physicalRamGb + swapGb * 0.2f</code>) plus checking real GPU nodes (<code>/dev/kgsl-3d0</code>, <code>/dev/mali0</code>, <code>/dev/pvr_sync</code>) across <code>7</code> tiers.</li>
-                    <li><strong>Tiny locked JNI boundary:</strong> Isolating all C++ state behind <code>std::mutex</code>, <code>std::atomic&lt;bool&gt;</code> stop flags, a Kotlin coroutine <code>Mutex</code>, and just <code>6</code> JNI methods (<code>loadModel</code>, <code>runInference</code>, <code>stopInference</code>, <code>unloadModel</code>, <code>getContextUsed</code>, <code>getContextMax</code>).</li>
-                    <li><strong>Hedging-triggered second pass:</strong> Persisting TF-IDF chunks in Room SQLite; when a reply contains hedging wording (<code>containsUncertainty()</code>), automatically running <code>retrieveBroader(topN = 5, minScore = 0.005f)</code> before regenerating.</li>
-                  </ul>
+                  <span class="finding-beat-label">Minimal JNI Boundary &amp; Two-Pass RAG</span>
+                  <p>Isolating native C++ <code>llama.cpp</code> state behind <code>std::mutex</code>, atomic stop flags, a Kotlin coroutine <code>Mutex</code>, and just <code>6</code> JNI primitives (<code>loadModel</code>, <code>runInference</code>, <code>stopInference</code>, <code>unloadModel</code>, <code>getContextUsed</code>, <code>getContextMax</code>) keeps lifecycle state predictable. Documents store TF-IDF chunks in Room SQLite; when generated text matches hedging phrases (<code>containsUncertainty()</code>), a wider <code>retrieveBroader(topN = 5, minScore = 0.005f)</code> pass runs automatically.</p>
                 </div>
 
                 <div class="finding-beat is-discovery">
-                  <span class="finding-beat-label">What Was Discovered</span>
-                  <p>Small local models frequently <em>know</em> they lacked evidence—they reveal it through hedging language. Intercepting uncertainty and automatically widening retrieval fixes real document questions far more reliably than pushing larger models onto tight mobile RAM.</p>
+                  <span class="finding-beat-label">What Was Surprising</span>
+                  <p>Even compact quantized models reliably signal insufficient context through phrasing — treating uncertainty itself as a retrieval trigger outperforms brute-forcing larger context windows on tight RAM.</p>
                 </div>
 
                 <div class="finding-beat is-open">
-                  <span class="finding-beat-label">Still Open</span>
-                  <p>Cleanly extracting text from scanned image-only PDFs on low-RAM devices without pulling multi-hundred-MB OCR dependencies.</p>
+                  <span class="finding-beat-label">Still Exploring</span>
+                  <p>Lightweight offline text extraction for image-scanned PDFs without inflating APK size.</p>
                 </div>
               </div>
-              <span class="finding-source">Tested in <a href="index.html#projects">Lok.AI</a> JNI &amp; RAG experiments</span>
+              <span class="finding-source">Research inside <a href="index.html#projects">Lok.AI</a></span>
             </div>
           </div>
 
@@ -699,20 +685,20 @@
           </div>
         </article>
 
-        <!-- Note 5: Multi-AI Disagreement & Verification -->
+        <!-- Note 5: Adversarial Multi-Model Verification -->
         <article id="factradar-pipeline" data-category="brains" class="research-card expandable-card accent-cyan reveal reveal-delay-2">
           <div class="research-meta-row">
             <span class="research-tag">VERIFICATION THEORY</span>
             <span class="research-version">Multi-Model Cross-Check</span>
           </div>
-          <h3 class="research-title">Why Two AIs Reading the Same Facts Still Expose More Than One AI Giving a Score</h3>
-          <p class="research-question">If you ask one language model "is this headline true?", you're asking for confident guesswork. What changes when you force evidence first and cross-examine separate models?</p>
+          <h3 class="research-title">Why Evidence-First Cross-Examination Beats Asking One AI for a Verdict</h3>
+          <p class="research-question">How do you build a fact-checker that doesn't just ask one AI "is this true?" — because that's asking for an opinion, not a verdict.</p>
 
           <div class="research-body">
             <div class="part-simple">
               <span class="part-badge">Part 1 · Simple English (My Take)</span>
-              <p><strong>What went wrong:</strong> Simply asking one AI "is this viral post true?" doesn't check anything — the AI just gives a smooth, confident-sounding guess.</p>
-              <p><strong>What I found:</strong> Pulling real news and background context <em>first</em> before any AI speaks catches clickbait links early or honestly says "not enough info." Better yet, showing two separate AI models the exact same sources reveals where they disagree — which helps a reader far more than one fake truth percentage. Running everything strictly on free API keys hit rate limits under traffic, which is why it stays paused.</p>
+              <p><strong>What I wanted to explore:</strong> Asking one AI "is this claim true?" doesn't actually verify facts — it just gives you a smooth opinion. I wanted to test whether forcing real sources first and asking two separate AI models at once reveals something truer.</p>
+              <p><strong>What I discovered:</strong> Gathering live news and encyclopedia context before any AI sees the claim catches empty claims immediately — and letting two independent models examine identical facts makes their <em>disagreement</em> visible to the reader rather than hiding doubt behind one confident score. Operating purely on free API tiers hits rate limits fast under public traffic, which makes cost vs uptime an honest tradeoff.</p>
             </div>
 
             <div class="stat-panel">
@@ -721,29 +707,21 @@
               </div>
               <div class="finding-grid">
                 <div class="finding-beat">
-                  <span class="finding-beat-label">The Trap</span>
-                  <p>Sending a claim cold to one LLM mixes up writing fluency with factual verification. Worse, running heavy verification pipelines repeatedly on near-identical viral claims burns through limited free API keys in minutes.</p>
+                  <span class="finding-beat-label">Core Principle: Evidence First, AI Last</span>
+                  <p>Incoming claims check recent cached checks first via <code>≥75%</code> Levenshtein similarity. Next, NewsAPI, keyless Google News RSS, and Wikipedia load in parallel via <code>Promise.all</code>; less than <code>50</code> characters of evidence yields <code>UNVERIFIED</code> with zero AI calls, while URL/editorial heuristics (suspicious TLDs <code>.xyz</code>/<code>.info</code>/<code>.click</code>/<code>.buzz</code>, missing author bylines in the first <code>500</code> chars, ALL-CAPS ratios) score signals deterministically beforehand.</p>
                 </div>
 
                 <div class="finding-beat">
-                  <span class="finding-beat-label">What Was Tested</span>
-                  <ul>
-                    <li><strong>Deterministic pre-AI triage:</strong> Cache-matching recent checks via <code>≥75%</code> Levenshtein similarity first, gathering NewsAPI + Google News RSS + Wikipedia in parallel, and auto-returning <code>UNVERIFIED</code> if context falls under <code>50</code> characters. Deterministic scoring flags suspicious TLDs (<code>.xyz</code>, <code>.info</code>, <code>.click</code>, <code>.buzz</code>), missing bylines in the first <code>500</code> chars, and sensationalist CAPS/keywords before an LLM reads a word.</li>
-                    <li><strong>Parallel adversarial consensus:</strong> Firing <code>Promise.allSettled</code> at Gemini 2.5 Flash and Groq Mixtral-8x7b at temperature <code>0</code> with identical retrieved evidence; any mismatch surfaces <code>DISPUTED</code> side-by-side instead of averaging away uncertainty.</li>
-                  </ul>
+                  <span class="finding-beat-label">Dual-Model Cross-Verification</span>
+                  <p>Using <code>Promise.allSettled</code>, Gemini 2.5 Flash and Groq Mixtral-8x7b evaluate identical retrieved snippets at temperature <code>0</code>. Matching conclusions confirm; opposing conclusions emit <code>DISPUTED</code> displaying both reasoning paths side by side alongside three independent confidence dimensions (source reliability, specificity, corroboration).</p>
                 </div>
 
                 <div class="finding-beat is-discovery">
-                  <span class="finding-beat-label">What Was Discovered</span>
-                  <p>Even at temperature <code>0</code> with identical source snippets, independent model families interpret hedging and causal claims differently. Showing <em>why</em> they disagreed turned out to be the highest-value output—while the experiment itself proved why purely free-tier fallback chains (Gemini → Groq → OpenRouter) inevitably hit hard rate ceilings under public traffic.</p>
-                </div>
-
-                <div class="finding-beat is-open">
-                  <span class="finding-beat-label">Still Open</span>
-                  <p>Sustaining live public multi-source cross-checking without paid API budgets.</p>
+                  <span class="finding-beat-label">What This Clarified</span>
+                  <p>One model's confidence can easily look authoritative while wrong; two independent model families disagreeing on identical facts is genuinely informative signal — and building strictly on free-tier API fallback chains (Gemini → Groq → OpenRouter) honestly defines its rate-limit boundary.</p>
                 </div>
               </div>
-              <span class="finding-source">Tested in <a href="index.html#projects">FactRadar</a> (experiment paused on free-tier limits)</span>
+              <span class="finding-source">Research inside <a href="index.html#projects">FactRadar</a></span>
             </div>
           </div>
 
@@ -758,20 +736,20 @@
           </div>
         </article>
 
-        <!-- Note 6: Deterministic Parsing vs Small LLMs -->
+        <!-- Note 6: Symbolic Parsing vs Neural Models -->
         <article id="vernux-engine" data-category="design" class="research-card expandable-card accent-emerald reveal reveal-delay-1">
           <div class="research-meta-row">
-            <span class="research-tag">DETERMINISTIC LOGIC</span>
+            <span class="research-tag">SYMBOLIC LOGIC</span>
             <span class="research-version">Rules vs Small LLMs</span>
           </div>
-          <h3 class="research-title">How Far Pure Pattern Rules Reach Before You Actually Need a Neural Net</h3>
-          <p class="research-question">Can structured offline matching translate messy plain English into safe Linux &amp; Termux actions in milliseconds — without hallucinated flags or Python dependencies?</p>
+          <h3 class="research-title">How Far Pure Pattern Rules Reach Before You Ever Need an LLM</h3>
+          <p class="research-question">Can structured offline matching translate plain English into safe Termux and Linux commands in milliseconds — with zero LLMs and zero third-party packages?</p>
 
           <div class="research-body">
             <div class="part-simple">
               <span class="part-badge">Part 1 · Simple English (My Take)</span>
-              <p><strong>What went wrong:</strong> Firing up a heavy AI model on your phone just to ask "how do I unzip this file in Termux" wastes seconds and gigabytes of RAM — and if an AI guesses a terminal command slightly wrong, it can wipe your storage.</p>
-              <p><strong>What I found:</strong> Well-built offline matching rules handle almost all everyday commands in milliseconds with zero mistakes, catch typos cleanly, and automatically block or double-check dangerous deletes near personal phone folders. You only truly need AI for open-ended weird debugging, not normal commands.</p>
+              <p><strong>What I wanted to explore:</strong> Before putting a language model on everything, I wanted to test how smart a fast, completely offline non-AI rule engine could get at understanding everyday plain English for Linux commands.</p>
+              <p><strong>What I discovered:</strong> Structured indexing with synonym matching, typo recovery, and folder-aware safety tiers executes in milliseconds with zero hallucinations — strictly predicting risk around personal folders while staying relaxed on temporary build caches. You only actually hit the limit of pure rules on open-ended multi-file reasoning, not 90% of daily terminal tasks.</p>
             </div>
 
             <div class="stat-panel">
@@ -780,26 +758,21 @@
               </div>
               <div class="finding-grid">
                 <div class="finding-beat">
-                  <span class="finding-beat-label">The Trap</span>
-                  <p>Asking a small quantized LLM for a shell command takes seconds of startup latency and occasionally invents plausible-looking destructive flags. Yet pure exact keyword lookup breaks the moment someone writes a typo or swaps word order.</p>
+                  <span class="finding-beat-label">How the Zero-Dependency Matcher Works</span>
+                  <p>Built strictly in Python <code>3.8+</code> stdlib across <code>2,499</code> Termux-safe patterns and <code>747</code> offline cards: (A) O(1) exact index and synonym-weighted token scoring, (B) 2-char bigram prefiltered cached <code>SequenceMatcher</code> typo recovery, and (C) slot preservation protecting URLs and POSIX paths alongside top-3 fallback recovery near <code>CONFIDENCE_THRESHOLD = 0.42</code>.</p>
                 </div>
 
                 <div class="finding-beat">
-                  <span class="finding-beat-label">What Was Tested</span>
-                  <p>A three-stage deterministic pipeline across <code>2,499</code> vetted patterns (pure Python stdlib, zero pip packages): (A) O(1) exact index + weighted synonym token scoring, (B) 2-char bigram prefiltered cached <code>SequenceMatcher</code> fuzzy recovery, and (C) protected slot parsing for URLs/paths with a top-3 disambiguation fallback near <code>CONFIDENCE_THRESHOLD = 0.42</code>—paired with a 4-tier path classifier (<code>green</code> / <code>yellow</code> / <code>red</code> / <code>skull</code>) that escalates on <code>7</code> protected paths (<code>/sdcard/</code>, <code>/storage/</code>, <code>~/.ssh/</code>, Termux <code>usr/</code>, etc.) while relaxing on disposable build caches (<code>node_modules</code>, <code>./build</code>).</p>
+                  <span class="finding-beat-label">Context-Aware 4-Tier Safety Classifier</span>
+                  <p>Commands classify into <code>green</code> / <code>yellow</code> / <code>red</code> / <code>skull</code>, inspecting pipes safely and escalating automatically inside <code>7</code> sensitive targets (<code>/sdcard/</code>, <code>/storage/</code>, <code>~/.ssh/</code>, Termux <code>usr/</code>, etc.) while relaxing friction on disposable workspace directories (<code>./build</code>, <code>./dist</code>, <code>./node_modules</code>).</p>
                 </div>
 
                 <div class="finding-beat is-discovery">
                   <span class="finding-beat-label">What Was Discovered</span>
-                  <p>Deterministic matching wins decisively whenever failure cost is asymmetric: nobody wants creative answers near <code>rm -rf</code> or storage permissions, and contextual risk rules stop warning fatigue better than flat blocklists. Pure rules only hit their real limit on open-ended multi-file debugging—not day-to-day CLI fluency.</p>
-                </div>
-
-                <div class="finding-beat is-open">
-                  <span class="finding-beat-label">Still Open</span>
-                  <p>Composing arbitrary multi-step custom pipelines from natural language without sacrificing deterministic safety verification.</p>
+                  <p>Where failure cost is asymmetric (deleting directories, shell pipes), deterministic matching and explicit safety audits beat probabilistic token prediction on latency, predictability, and trust.</p>
                 </div>
               </div>
-              <span class="finding-source">Explored while building <a href="index.html#projects">Vernux</a></span>
+              <span class="finding-source">Research inside <a href="index.html#projects">Vernux</a></span>
             </div>
           </div>
 
@@ -818,16 +791,16 @@
         <article id="minepath-v5" data-category="design" class="research-card expandable-card accent-orange reveal reveal-delay-2">
           <div class="research-meta-row">
             <span class="research-tag">GAME PSYCHOLOGY</span>
-            <span class="research-version">Fairness &amp; Deception</span>
+            <span class="research-version">Solvability &amp; Deception</span>
           </div>
-          <h3 class="research-title">What "Fake-Safe" Traps Reveal About Uncertainty vs Raw Hazard Count</h3>
-          <p class="research-question">Why does simply packing more mines into a grid only cause fatigue — while introducing a single deceptive tile transforms how players think about every move?</p>
+          <h3 class="research-title">Guaranteed Safe Paths, Pure-Math Audio &amp; What "Fake-Safe" Tiles Do to Players</h3>
+          <p class="research-question">How do you make a grid survival game steadily more dangerous without random unsolvable boards — and why does questioning tile honesty beat adding more mines?</p>
 
           <div class="research-body">
             <div class="part-simple">
               <span class="part-badge">Part 1 · Simple English (My Take)</span>
-              <p><strong>What went wrong:</strong> Dropping mines randomly across a grid creates impossible levels you can't actually beat, while just cranking up timers and mine counts quickly turns careful thinking into lucky clicking.</p>
-              <p><strong>What I found:</strong> Always carving out one guaranteed safe path first keeps high levels fair — and sneaking in a few "fake-safe" decoy tiles changed how players played immediately. Simply knowing a revealed tile might lie makes players slow down and double-check their route far more than adding extra bombs.</p>
+              <p><strong>What I wanted to explore:</strong> I wanted to study what actually makes a tile puzzle tense and fair at the same time — and also test creating game music completely out of browser math with zero audio files.</p>
+              <p><strong>What I discovered:</strong> Carving a guaranteed winning path first ensures high levels are never unfair by luck — and introducing just a few sneaky "fake-safe" tiles completely transformed how carefully people played. Doubt about whether an off-path tile might deceive you changed player psychology in a way cranking up bomb density never did.</p>
             </div>
 
             <div class="stat-panel">
@@ -836,26 +809,21 @@
               </div>
               <div class="finding-grid">
                 <div class="finding-beat">
-                  <span class="finding-beat-label">The Trap</span>
-                  <p>Naive procedural generators scatter mines randomly and hope a clean path survives, leaving high-density levels (up to <code>0.54</code> mine density on <code>10×9</code> grids) unwinnable. Meanwhile, "trap" mechanics often leak their secret visually or via different reset timers.</p>
-                </div>
-
-                <div class="finding-beat">
-                  <span class="finding-beat-label">What Was Tested</span>
-                  <p>Separating solvability from uncertainty: carving a Manhattan-biased safe path (<code>3×</code> goal weight) before laying off-path mines (or walking a continuous <code>[-1, 0, +1]</code> endless corridor), paired with level 8+ <code>floor(level / 8)</code> <strong>Fake-Safe traps</strong> (<code>isFakeSafe = true</code>) whose timed peeks match ordinary tiles rather than auto-reverting at <code>3000ms</code>—all scored by synthesized Web Audio (<code>116 BPM</code> / <code>138 BPM</code>) with zero external sound files.</p>
+                  <span class="finding-beat-label">Biased Path Solvability &amp; Audio Synthesis</span>
+                  <p>Rather than placing hazards blindly, <code>generateGrid()</code> performs a biased Manhattan walk (<code>3×</code> goal weight) first and places mines strictly off-path up to <code>10×9</code> boards at <code>0.54</code> density (with <code>[-1, 0, +1]</code> continuous safe columns in Endless Climber). Dynamic soundtracks (<code>116 BPM</code> Campaign / <code>138 BPM</code> Endless) synthesize live through Web Audio API nodes (<code>DynamicsCompressorNode</code>, <code>10.5 kHz</code> lowpass, stereo <code>ConvolverNode</code>) with zero media assets.</p>
                 </div>
 
                 <div class="finding-beat is-discovery">
-                  <span class="finding-beat-label">What Was Surprising</span>
-                  <p>The Fake-Safe mechanic felt unfair right up until players realized the core path remained mathematically guaranteed. Suddenly, <em>"Could this shortcut tile be lying?"</em> reshaped decision pace far more deeply than simply raising mine percentages—proving uncertainty over <em>information reliability</em> creates richer tension than raw density.</p>
+                  <span class="finding-beat-label">The Fake-Safe Experiment &amp; What Was Surprising</span>
+                  <p>At level 8+, <code>floor(level / 8)</code> off-path tiles become hidden <strong>Fake-Safe traps</strong> (<code>isFakeSafe = true</code>) matching normal peek timing instead of leaking state at <code>3000ms</code>. Added initially as an experiment, it made boards feel punishing for a moment — and then forced completely different, sharper deduction. Genuine uncertainty over <em>what safe tiles are telling you</em> is psychologically richer than simply adding more mines.</p>
                 </div>
 
                 <div class="finding-beat is-open">
-                  <span class="finding-beat-label">Still Open</span>
-                  <p>Tuning subtle contextual tells so observant players can deduce deception fairly rather than relying on suspicion alone.</p>
+                  <span class="finding-beat-label">Still Exploring</span>
+                  <p>Subtle visual or statistical tells so keen players can deduce deceptive clusters through observation alone.</p>
                 </div>
               </div>
-              <span class="finding-source">Tested in <a href="index.html#projects">MinePath</a> board experiments</span>
+              <span class="finding-source">Research inside <a href="index.html#projects">MinePath</a></span>
             </div>
           </div>
 
@@ -876,14 +844,14 @@
             <span class="research-tag">OSINT</span>
             <span class="research-version">Visual Field Craft</span>
           </div>
-          <h3 class="research-title">Image Geolocation: Why Boring Street Infrastructure Beats Famous Landmarks</h3>
-          <p class="research-question">When EXIF metadata and obvious monuments are gone, which visual details in an ordinary photograph actually narrow a spot on Earth?</p>
+          <h3 class="research-title">Image Geolocation: Reading What a Photo Doesn't Say</h3>
+          <p class="research-question">Determining where a photograph was taken using strictly visual clues — no EXIF GPS metadata and no hints.</p>
 
           <div class="research-body">
             <div class="part-simple">
               <span class="part-badge">Part 1 · Simple English (My Take)</span>
-              <p><strong>What this is:</strong> Trying to figure out where on Earth an ordinary photo was taken using only visual clues — no GPS tag, no hints, no famous monument in frame.</p>
-              <p><strong>What I found:</strong> Famous landmarks barely show up in real challenges — boring street background details give countries away fast. Which way shadows point tells you rough hemisphere and time, while utility poles, streetlight shapes, rooftop water tanks, and road paint carry much stronger regional clues than foreground signs or cars. Windowless rooms and cloudy shadowless days are still the hardest walls.</p>
+              <p><strong>What this practice is:</strong> Figuring out where in the world an ordinary photo was taken using purely what is visible inside the picture — no GPS data, no clues from the uploader.</p>
+              <p><strong>What I noticed:</strong> Recognizable tourist landmarks rarely show up; boring background street furniture gives places away. Shadow direction eliminates entire hemispheres, while streetlight shapes, utility pole hardware, rooftop water tanks, and road paint carry much deeper regional fingerprints than signs or cars. Windowless rooms and shadowless overcast skies remain the toughest walls.</p>
             </div>
 
             <div class="stat-panel">
@@ -894,15 +862,15 @@
                 <div class="finding-beat">
                   <span class="finding-beat-label">Core Methods Practiced</span>
                   <ul>
-                    <li><strong>Shadow geometry (<code>suncalc.org</code>):</strong> Solar elevation and shadow bearing eliminate entire hemispheres fast and narrow latitude + time-of-day corridors without guessing.</li>
-                    <li><strong>Boring infrastructure clues:</strong> Streetlight housings, overhead wooden vs concrete poles, road paint specs, fencing, soil tone, and flat roofs with external water tanks outlast foreground cars or signs.</li>
-                    <li><strong>Verification toolchain:</strong> Narrowing structural shapes with Yandex Images (often far stronger than Google for Eurasia/architecture), constraining bridges or junctions in OpenStreetMap via Overpass Turbo, and confirming ground truth on Street View.</li>
+                    <li><strong>Sun angle &amp; shadow geometry (<code>suncalc.org</code>):</strong> Shadow direction eliminates entire hemispheres (north vs south), while shadow-to-height ratio narrows latitude band and time-of-day windows.</li>
+                    <li><strong>Infrastructure micro-details:</strong> Streetlight poles, utility crossarms, crosswalk paint, soil coloration, sidewalk width, and flat Mediterranean/Middle Eastern roofs with external water tanks carry reliable regional signatures.</li>
+                    <li><strong>Verification toolchain:</strong> Yandex reverse image lookup for architectural geometry, Overpass Turbo OpenStreetMap structural queries (specific bridge types or junction angles), and Street View confirmation.</li>
                   </ul>
                 </div>
 
                 <div class="finding-beat is-open">
-                  <span class="finding-beat-label">Where It Still Stalls</span>
-                  <p>Shadowless overcast days, tightly cropped windowless interiors, and regions whose everyday vernacular street hardware still looks unfamiliar—where practice turns into studying what "normal" looks like globally.</p>
+                  <span class="finding-beat-label">What's Genuinely Hard</span>
+                  <p>Windowless interiors, shadowless overcast days, tightly cropped frames, and unfamiliar everyday architecture where intuition depends on continually studying how ordinary streets look worldwide.</p>
                 </div>
               </div>
             </div>
@@ -925,14 +893,14 @@
             <span class="research-tag">CONSCIOUSNESS</span>
             <span class="research-version">Six-Month Field Study</span>
           </div>
-          <h3 class="research-title">Lucid Dreaming: Observing Dream Logic From Inside Instead of Forcing Control</h3>
-          <p class="research-question">What actually happens during hypnagogic drift and conscious dreaming over six months of daily practice — and why does forcing the scene break it?</p>
+          <h3 class="research-title">Lucid Dreaming: Six Months of Actually Practicing It Alongside <em>DAAYAN</em></h3>
+          <p class="research-question">A record of direct practice — dream journaling, hypnagogic observation, and how dream logic shaped <em>DAAYAN: Myth</em>.</p>
 
           <div class="research-body">
             <div class="part-simple">
               <span class="part-badge">Part 1 · Simple English (My Take)</span>
-              <p><strong>What this is:</strong> Six months of actually practicing dream journaling and lucid dreaming techniques alongside writing my novel <em>DAAYAN</em> — noticing how awareness behaves from the inside rather than just reading about it.</p>
-              <p><strong>What I found:</strong> Holding a thin thread of awareness as you fall asleep is way more reachable than I expected — weird non-story visuals show up before full dreams even start. Inside a dream, trying to force things with blunt willpower breaks the dream or wakes you up, while moving along with its own weird dream rules keeps things stable. Those real observations shaped how the Myth version of <em>DAAYAN</em> works.</p>
+              <p><strong>What this practice is:</strong> Six months of real dream journaling and consciousness exercises alongside writing my novel <em>DAAYAN</em> — observing how awareness behaves from inside a dream rather than summarizing books.</p>
+              <p><strong>What I noticed:</strong> Staying slightly aware while falling asleep (hypnagogia) is far easier to reach than expected, filled with strange non-story imagery before full dreams settle. Inside a dream, trying to force things bluntly destabilizes the scene and wakes you up, whereas going along with the dream's own associative rules preserves continuity — directly inspiring how the Myth version of <em>DAAYAN</em> moves.</p>
             </div>
 
             <div class="stat-panel">
@@ -941,22 +909,22 @@
               </div>
               <div class="finding-grid">
                 <div class="finding-beat">
-                  <span class="finding-beat-label">What Was Practiced</span>
+                  <span class="finding-beat-label">Techniques Practiced</span>
                   <ul>
-                    <li><strong>WILD (Wake-Initiated Lucid Dreaming):</strong> Holding a thin observer thread straight through hypnagogic visual/auditory drift into dream formation—lowest hit rate, highest vividness and stability once crossed.</li>
-                    <li><strong>MILD &amp; genuine contradiction checks:</strong> Training honest reality inspection while awake so impossible physical details inside a dream trigger recognition rather than automatic rationalization.</li>
-                    <li><strong>Immediate waking dream journaling:</strong> Recording raw scenes immediately uncovered recurring dream structures (locked corridors, threshold rooms, persistent emotional atmospheres).</li>
+                    <li><strong>WILD (Wake-Initiated Lucid Dreaming):</strong> Carrying an observer thread straight through hypnagogic visual/auditory drift into dream formation — low hit rate, noticeably higher vividness and continuity when entered cleanly.</li>
+                    <li><strong>MILD &amp; genuine contradiction checks:</strong> Practicing real reality inspection awake so surreal anomalies inside dreams trigger recognition instead of being rationalized away.</li>
+                    <li><strong>Immediate dream journaling:</strong> Mapping recurring corridors, figures, and emotional textures right upon waking to build reliable dream signs.</li>
                   </ul>
                 </div>
 
                 <div class="finding-beat is-discovery">
-                  <span class="finding-beat-label">What Was Observed</span>
-                  <p>Dream spaces aren't random nonsense—they obey non-waking associative rules with real internal consistency. Trying to wrench a scene directly with blunt willpower snaps lucidity or wakes you up; steering <em>through</em> the dream's own logic works. Those observed structural rules directly shaped the Myth edition of <a href="daayan.html" style="color: var(--accent); text-decoration: underline;">DAAYAN बंधन</a> so surreal scenes felt observed rather than invented.</p>
+                  <span class="finding-beat-label">What's Actually Been Noticed</span>
+                  <p>Dream logic has genuine internal consistency — it obeys non-waking associative laws. Fighting the dream environment directly destabilizes it; cooperating with its rules allows navigation. That observed distinction directly informed <a href="daayan.html" style="color: var(--accent); text-decoration: underline;">DAAYAN बंधन</a>'s Myth edition so dream scenes read as experienced rather than invented.</p>
                 </div>
 
                 <div class="finding-beat is-open">
-                  <span class="finding-beat-label">Still Open</span>
-                  <p>Reliable fine-grained direction once lucid—spotting dream state happens consistently now, while sustained willful scene control remains fragile.</p>
+                  <span class="finding-beat-label">What's Still Being Figured Out</span>
+                  <p>Fine-grained control — recognizing lucidity happens consistently, while imposing forceful deliberate changes without collapsing the dream remains fragile.</p>
                 </div>
               </div>
             </div>
