@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Research &amp; Field Notes — DeVenLucaz</title>
-  <meta name="description" content="Research &amp; Field Notes by DeVenLucaz. Real architecture notes across DosCom v3.9.1, Vernux v0.9.2, Lok.AI, llamdrop v0.10.5, MinePath V5, FactRadar, OSINT, and Lucid Dreaming." />
+  <title>Research &amp; Discoveries — DeVenLucaz</title>
+  <meta name="description" content="Research, experiments, and field discoveries by DeVenLucaz — what broke, what surprised us, and what actually worked across on-device AI, Android internals, deterministic logic, game psychology, OSINT, and lucid dreaming." />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%2300e5ff'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -145,7 +145,7 @@
       border-radius: 4px;
     }
     .research-body pre {
-      margin: 0.85rem 0 1.25rem;
+      margin: 0.75rem 0 1rem;
       padding: 0.9rem 1.1rem;
       background: rgba(6, 8, 18, 0.85);
       border: 1px solid var(--border);
@@ -158,6 +158,63 @@
       padding: 0;
       color: var(--text);
       font-size: 0.82rem;
+    }
+
+    .finding-grid {
+      display: grid;
+      gap: 0.95rem;
+      margin-top: 0.35rem;
+    }
+    .finding-beat {
+      padding: 0.9rem 1.05rem;
+      background: rgba(255, 255, 255, 0.025);
+      border-left: 2px solid var(--border-hover);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+    .finding-beat.is-discovery {
+      border-left-color: var(--accent);
+      background: rgba(0, 229, 255, 0.045);
+    }
+    .finding-beat.is-open {
+      border-left-color: #a855f7;
+      background: rgba(168, 85, 247, 0.04);
+    }
+    .finding-beat-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+    .finding-beat.is-discovery .finding-beat-label {
+      color: var(--accent);
+    }
+    .finding-beat.is-open .finding-beat-label {
+      color: #c084fc;
+    }
+    .finding-beat p:last-child,
+    .finding-beat ul:last-child {
+      margin-bottom: 0;
+    }
+    .finding-source {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .finding-source a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .finding-source a:hover {
+      text-decoration: underline;
     }
 
     .stat-panel {
@@ -252,100 +309,66 @@
   <section style="padding-top: 120px; padding-bottom: 80px;">
     <div class="container">
       <div class="section-header reveal">
-        <span class="section-label">FIELD NOTES</span>
-        <h2 class="section-title">Research &amp; Engineering Notes</h2>
-        <p style="margin-top: 1rem; max-width: 650px;">
-          Not a blog. Not tutorials. A live technical record of what was actually engineered, debugged, and observed across every system — with real formulas and constraints showing.
+        <span class="section-label">DISCOVERIES &amp; FIELD NOTES</span>
+        <h2 class="section-title">Research &amp; Discoveries</h2>
+        <p style="margin-top: 1rem; max-width: 670px;">
+          Not changelogs. Not project manuals. A living notebook of wrong turns, device myths, unexpected behaviors, and hard-won findings from building on a phone and practicing in the wild. (Downloads &amp; versions live on <a href="index.html#projects" style="color: var(--accent); text-decoration: underline;">Work</a>.)
         </p>
 
-        <div class="research-filters" role="group" aria-label="Filter field notes by category">
-          <button type="button" class="filter-pill active" data-filter="all">All (8)</button>
-          <button type="button" class="filter-pill" data-filter="systems">Systems &amp; AI (4)</button>
-          <button type="button" class="filter-pill" data-filter="games">Games &amp; Web (2)</button>
+        <div class="research-filters" role="group" aria-label="Filter discoveries by domain">
+          <button type="button" class="filter-pill active" data-filter="all">All (9)</button>
+          <button type="button" class="filter-pill" data-filter="brains">AI &amp; Brains (3)</button>
+          <button type="button" class="filter-pill" data-filter="hardware">Hardware &amp; OS (2)</button>
+          <button type="button" class="filter-pill" data-filter="design">Logic &amp; Design (2)</button>
           <button type="button" class="filter-pill" data-filter="field">Field Practice (2)</button>
         </div>
       </div>
 
       <div class="research-grid">
 
-        <!-- Entry 1: DosCom v3.9.1 -->
-        <article id="doscom-snn" data-category="systems" class="research-card expandable-card accent-violet reveal">
+        <!-- Note 1: Neural Behavior & Hybrid Rendering -->
+        <article id="doscom-snn" data-category="brains" class="research-card expandable-card accent-violet reveal">
           <div class="research-meta-row">
-            <span class="research-tag">PROJECT DEEP-DIVE</span>
-            <span class="research-version">DosCom · v3.9.1</span>
+            <span class="research-tag">NEURAL BEHAVIOR</span>
+            <span class="research-version">Spiking Nets &amp; Hybrid UI</span>
           </div>
-          <h3 class="research-title">Spark Core &amp; Hybrid 2D/3D Architecture Inside DosCom</h3>
-          <p class="research-question">How does a floating Android companion run a masked 4-core Spiking Neural Network, hybrid 2D/3D character rendering, and per-app habit memory offline in ~8.2 MB?</p>
+          <h3 class="research-title">Why Tiny Spiking Networks Act Identical Until You Mask Their Hemispheres</h3>
+          <p class="research-question">What actually makes a small offline neural brain feel alive instead of random noise — and why does rendering a live 3D avatar 24/7 kill a phone's battery?</p>
 
           <div class="research-body">
-            <p><strong>Evolution (v2 → v3.6.0 → v3.9.1):</strong> DosCom began with an <code>8 → 48 → 19</code> SNN, Gemini cloud vision, and 2D Canvas geometry. By <code>v3.6.0</code>, cloud Gemini and <code>SharedPreferences</code> were replaced with Jetpack <code>DataStore</code>, Dagger Hilt <code>2.48</code>, and on-device ML Kit OCR. By <code>v3.9.1</code>, DosCom gains a custom sculpted <strong>Astro-ink-drop</strong> 3D model (<code>DosCom.glb</code>, <code>132</code> skeletal clips for <code>AWARE</code> mode) paired with <code>20</code> rows of <code>384×384</code> <code>2x</code>-SSAA WebP sprites for battery-friendly <code>ALIVE</code> &amp; <code>AWAKE</code> modes, cutout <code>256×256</code> ToyBox props, holographic wall-ladder descents (<code>LadderOverlayView</code>), and the upgraded <strong>Spark Core</strong> brain.</p>
+            <p><strong>Headline discovery:</strong> When every input connects equally into one undifferentiated pool of neurons, mood signals drown out reflexes and tiny networks collapse into noisy sameness. Splitting an on-device Leaky Integrate-and-Fire brain (<code>LIFCore</code>) with strict input masks per lobe—while saving heavy 3D rendering only for active interaction—solved both erratic behavior and constant GPU drain.</p>
 
             <div class="stat-panel">
-              <p><strong>1. Spark Core — Masked Multi-Hemisphere <code>LIFCore</code> Topology (<code>DosCombrain.kt</code>):</strong></p>
-              <p>Instead of feeding every input identically into every lobe, each <code>LIFCore(nIn, nHid, activeMask)</code> applies Leaky Integrate-and-Fire neurons (<code>vRest = -65f</code>, <code>vThresh = -50f</code>, <code>tau = 10f</code>) with specialized input masking before fusing into the Conscious integration layer:</p>
-              <pre><code>24 inputs ──┬──&gt; subCore (32, reflex mask) ──────┐
-            ├──&gt; leftCore (56, logic mask) ──────┼──&gt; 144 ──&gt; consciousCore (80) ──&gt; 22 outputs
+              <div class="finding-grid">
+                <div class="finding-beat">
+                  <span class="finding-beat-label">The Trap</span>
+                  <p>Early prototypes fed every signal into a flat single hidden layer backed by placeholder stubs, so two unrelated triggers pushed the exact same neurons. Meanwhile, keeping an interactive WebView 3D avatar (<code>DosCom.glb</code>) running all day for idle animations drained battery fast even when nobody was watching.</p>
+                </div>
+
+                <div class="finding-beat">
+                  <span class="finding-beat-label">What Was Tested</span>
+                  <p>Each <code>LIFCore(nIn, nHid, activeMask)</code> keeps biological decay thresholds (<code>vRest = -65f</code>, <code>vThresh = -50f</code>, <code>tau = 10f</code>), but instead of one global pool we masked inputs into three specialized pathways feeding a shared integrator:</p>
+                  <pre><code>24 inputs ──┬──&gt; subCore (32, reflex mask) ──────┐
+            ├──&gt; leftCore (56, logic mask) ──────┼──&gt; consciousCore (80) ──&gt; 22 behaviors
             └──&gt; rightCore (56, mood/trait mask) ┘</code></pre>
-              <ul>
-                <li><code>subCore</code> (<code>32</code>): masks fast reflex signals — battery, charging, night, drag velocity, attention starvation, orientation, and quiet bias.</li>
-                <li><code>leftCore</code> (<code>56</code>): masks routine logic — time of day, live activity rate, session minutes, OCR visual detection, app categories, and caretaker flags.</li>
-                <li><code>rightCore</code> (<code>56</code>): masks affective life — <code>EmotionalMemory</code> sentiment, all 4 <code>PersonalityGrowth</code> traits (<code>EXPLORER</code>, <code>PLAYFUL</code>, <code>CURIOUS</code>, <code>TALKATIVE</code>), exploration noise, and <code>MoodEngine</code> energy.</li>
-                <li><code>consciousCore</code> (<code>144 → 80</code>): integrates all three hemispheres into <code>22</code> decision neurons spanning Chill (<code>0–5</code>), Work (<code>6–10</code>), Magic (<code>11–14</code>), individual ToyBox props (<code>15–20</code>), and Home Corner nap (<code>21</code>).</li>
-              </ul>
+                  <p>For visuals, <code>CompanionRenderer</code> separates states into two backends: high-clarity <code>2x</code>-SSAA <code>384×384</code> WebP sprite rows (<code>20</code> rows + <code>256×256</code> cutout props) in lightweight idle modes (<code>ALIVE</code>/<code>AWAKE</code>), waking the <code>132</code>-clip 3D WebView only when active (<code>AWARE</code>).</p>
+                </div>
 
-              <p><strong>2. Delayed Reinforcement, Quiet Mode &amp; Persistence (<code>brain.json</code> v5):</strong></p>
-              <p><code>think(inputs, duration = 120)</code> picks the highest-confidence behavior cluster directly (<code>80%</code> exploit / <code>20%</code> creative exploration once trained). Completing an activity reinforces both the <code>80 × 22</code> decision matrix and gently adapts <code>consciousCore.weightsIn</code> (<code>+0.35f</code> after 8s); interrupting or shooing triggers <code>-0.5f</code> and increments <code>AppPreferenceMemory</code> for the active app category. Once shooed repeatedly in games or video apps (or told <code>"be quiet"</code>), DosCom automatically enters low-distraction <strong>Quiet Mode</strong> (<code>0.72</code> opacity, tucked sitting) next time those apps open.</p>
+                <div class="finding-beat is-discovery">
+                  <span class="finding-beat-label">What Was Surprising</span>
+                  <ul>
+                    <li><strong>Recurrent weights create momentum:</strong> Adding self-connections inside each core was expected to add jitter. Instead, leftover spikes carried state forward between cycles, giving actions subtle behavioral inertia rather than blank-slate reactions.</li>
+                    <li><strong>Masking + delayed reinforcement stops flip-flopping:</strong> Keeping reflexes (<code>subCore</code>) isolated from personality sentiment (<code>rightCore</code>) plus persisting learned weights (<code>brain.json</code>) and per-app annoyance tracking (<code>AppPreferenceMemory</code>) lets habits settle naturally—such as tucking into low-distraction Quiet Mode when shooed in games.</li>
+                    <li><strong>Sprites beat idle 3D on battery without losing polish:</strong> Rendering supersampled 2D sprite sheets for background hovering eliminated continuous WebView GPU overhead while reserving smooth skeletal 3D motion for direct interaction.</li>
+                  </ul>
+                </div>
 
-              <p><strong>3. Hybrid Locomotion, Local Speech &amp; Unbundled ML Kit (~8.2 MB APK):</strong></p>
-              <p>When descending from an elevated side bezel, <code>WanderEngine</code> renders a vertical holographic wall ladder along the screen edge, climbs straight down rung-by-rung first, and walks horizontally along the floor only after landing. Offline chat (<code>LocalSpeechEngine</code>) pairs context-aware telemetry, on-device OCR (<code>play-services-mlkit-text-recognition:19.0.0</code>), and unbundled Play Services <strong>Smart Reply</strong> (<code>play-services-mlkit-smart-reply:16.0.0-beta1</code>, <code>~200 KB</code> in APK) alongside <code>CaretakerEngine</code> break reminders and an optional localhost <code>llamdrop</code> (<code>127.0.0.1:8080</code>) bridge.</p>
-            </div>
-          </div>
-
-          <div class="stat-header">
-            <div class="stat-footer-left">
-              <span class="read-time">~4 min read</span>
-              <span class="expand-cue">Expand Notes</span>
-            </div>
-            <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle DosCom deep-dive notes">
-              <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
-            </button>
-          </div>
-        </article>
-
-        <!-- Entry 2: Vernux v0.9.2 -->
-        <article id="vernux-engine" data-category="systems" class="research-card expandable-card accent-emerald reveal reveal-delay-1">
-          <div class="research-meta-row">
-            <span class="research-tag">PROJECT DEEP-DIVE</span>
-            <span class="research-version">Vernux · v0.9.2</span>
-          </div>
-          <h3 class="research-title">Vernux's Zero-LLM Plain-English Engine &amp; 4-Tier Safety Shield</h3>
-          <p class="research-question">How can a CLI turn messy plain English into safe Termux and Linux commands offline with zero LLM latency and zero third-party pip packages?</p>
-
-          <div class="research-body">
-            <p><strong>Design constraint:</strong> Local LLMs take seconds and gigabytes of RAM just to tell a beginner how to unzip a file or push to GitHub. Vernux (<code>v0.9.2</code>, pure Python <code>3.8+</code> stdlib, zero external pip dependencies, <code>20</code> core modules) handles natural-language intent deterministically in milliseconds — while protecting Android/Termux storage with a layered classifier.</p>
-
-            <div class="stat-panel">
-              <p><strong>1. The Pure-Data Deterministic Matcher (<code>modules/matcher.py</code>):</strong></p>
-              <p>Incoming queries run through a multi-stage scoring pipeline across <strong>2,499</strong> Termux-safe patterns (<code>186</code> curated core patterns + <code>2,313</code> vetted <code>tldr</code> tasks), <strong>10</strong> interactive multi-step recipes, and <strong>747</strong> offline command cards:</p>
-              <ul>
-                <li><strong>Stage A — Exact &amp; Indexed Lookup:</strong> <code>_EXACT_TRIGGERS</code> provides O(1) matches at confidence <code>1.0</code>; otherwise an inverted <code>_TOKEN_INDEX</code> scores trigger tokens with <code>SYNONYMS</code> expansion (<code>* 0.95</code>) and single-hit dampening (<code>* 0.65</code>) on multi-word no-arg phrases.</li>
-                <li><strong>Stage B — Typo-Resilient Fuzzy Pass:</strong> A 2-character bigram index prefilters triggers before running cached <code>SequenceMatcher</code> comparisons (<code>@lru_cache(maxsize=8192)</code>, boost <code>FUZZY_BOOST = 0.15</code>).</li>
-                <li><strong>Stage C — Slot Preservation &amp; Near-Miss Recovery:</strong> <code>extract_params()</code> protects URLs, POSIX paths, and hyphenated package names from token stripping, scores <code>{placeholder}</code> fills, prompts missing required args, and surfaces top-3 candidates for quick <code>1</code>/<code>2</code>/<code>3</code> selection when confidence hovers near <code>CONFIDENCE_THRESHOLD = 0.42</code>.</li>
-              </ul>
-
-              <p><strong>2. The 4-Tier Safety Shield (<code>modules/safety.py</code>):</strong></p>
-              <pre><code>green  ─&gt; strictly read-only or safe session scratch (auto-runs in Noob mode)
-yellow ─&gt; modifies state or files (single confirmation)
-red    ─&gt; destructive / recursive / system scope (escalates inside protected paths)
-skull  ─&gt; hard stop (8 blocked patterns) OR requires typing literal "yes"</code></pre>
-              <ul>
-                <li><strong>Hard Stops &amp; Protected Paths:</strong> <code>HARD_STOP_PATTERNS</code> blocks catastrophic ops (<code>rm -rf /</code>, fork bombs, raw <code>dd</code> to <code>/dev/</code>, <code>mkfs.</code>) unconditionally. Targeting <code>7</code> <code>PROTECTED_PATHS</code> (<code>/sdcard/</code>, <code>/storage/</code>, <code>~/.ssh/</code>, Termux <code>usr/</code>, <code>/system/</code>, <code>/proc/</code>, <code>/dev/</code>) escalates <code>yellow → red</code> and <code>red → skull</code>.</li>
-                <li><strong>Smart Context Downgrades:</strong> Deleting build artifacts (<code>./build</code>, <code>./dist</code>, <code>./node_modules</code>, <code>./__pycache__</code>, <code>./.pytest_cache</code>) or files tracked in <code>SessionContext.vernux_created_files</code> relaxes friction so normal dev flow doesn't cry wolf.</li>
-                <li><strong>Pipe-Aware Read-Only Guard:</strong> <code>_split_unquoted_pipes()</code> rejects redirection (<code>&gt;</code>), chaining (<code>;</code>, <code>&amp;&amp;</code>), and subshells before verifying every pipeline segment against flag-checked read-only utilities.</li>
-              </ul>
-
-              <p><strong>3. Skill Modes &amp; Live Shell Integration (<code>mode.py</code>, <code>shell_router.py</code>):</strong></p>
-              <p><strong>Noob</strong> mode hides raw commands, translates stdout for everyday tools (<code>ls</code>, <code>df</code>, <code>free</code>, <code>git status</code>, <code>ps</code>, etc.) and humanizes stderr via 36 <code>ERROR_MAP</code> rules; <strong>Learner</strong> shows token-by-token command breakdowns and undo hints; <strong>Pro</strong> executes straight through. Live interactive tools (<code>vim</code>, <code>nano</code>, <code>htop</code>, <code>ssh</code>) hand off directly to the terminal TTY with <code>VERNUX_ACTIVE=1</code>, backed by <code>37/37</code> CI-verified unit tests across Python 3.8–3.13.</p>
+                <div class="finding-beat is-open">
+                  <span class="finding-beat-label">Still Open</span>
+                  <p>Balancing creative exploration (<code>20%</code> noise once trained) against over-trained habit lock-in after months of continuous reinforcement on a single device.</p>
+                </div>
+              </div>
+              <span class="finding-source">Observed while researching on-device companion brains → <a href="index.html#projects">View DosCom on Work</a></span>
             </div>
           </div>
 
@@ -354,34 +377,51 @@ skull  ─&gt; hard stop (8 blocked patterns) OR requires typing literal "yes"</
               <span class="read-time">~3 min read</span>
               <span class="expand-cue">Expand Notes</span>
             </div>
-            <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle Vernux deep-dive notes">
+            <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle neural behavior discovery notes">
               <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
           </div>
         </article>
 
-        <!-- Entry 3: Lok.AI -->
-        <article id="lokai-jni" data-category="systems" class="research-card expandable-card accent-blue reveal reveal-delay-2">
+        <!-- Note 2: Mobile Silicon & Benchmarking -->
+        <article id="llamdrop-hardware" data-category="hardware" class="research-card expandable-card accent-green reveal reveal-delay-1">
           <div class="research-meta-row">
-            <span class="research-tag">PROJECT DEEP-DIVE</span>
-            <span class="research-version">Lok.AI · v1.0.1</span>
+            <span class="research-tag">MOBILE SILICON</span>
+            <span class="research-version">ARM &amp; Termux Benchmarks</span>
           </div>
-          <h3 class="research-title">Lok.AI: Bridging Jetpack Compose to C++ <code>llama.cpp</code> via JNI</h3>
-          <p class="research-question">How do you run GGUF language models inside an Android app safely without lying about virtual RAM or corrupting native C++ heap state?</p>
+          <h3 class="research-title">Why 2 Performance Threads Beat 8 Cores — and Why Phone GPUs Lose to CPU on LLMs</h3>
+          <p class="research-question">Why do generic local-AI installers crawl or crash on 8-core Android phones with Vulkan drivers, even when spec sheets promise plenty of RAM?</p>
 
           <div class="research-body">
-            <p><strong>The gap Lok.AI fills:</strong> Termux works great for developers via <code>llamdrop</code>, but everyday Android users need a native UI. Lok.AI compiles static <code>llama.cpp</code> (<code>arm64-v8a</code>, NDK 27, <code>LLAMA_ARM_NEON ON</code>) into <code>liblokai_jni.so</code> and wraps it in Jetpack Compose + Room v6 + WorkManager (HTTP <code>Range</code> resume + SHA-256 verification).</p>
+            <p><strong>Headline discovery:</strong> The biggest speed jump in local mobile LLM inference didn't come from shrinking model quantization from <code>Q5</code> to <code>Q4</code>—it came from <strong>refusing to use all 8 CPU cores</strong> and <strong>disabling Android Vulkan GPU offload</strong> after real 10-second micro-benchmarks proved CPU faster and crash-free.</p>
 
             <div class="stat-panel">
-              <p><strong>1. The 6-Method JNI Boundary (<code>lokai_jni.cpp</code>):</strong></p>
-              <p>Native inference state lives behind <code>std::mutex g_native_mutex</code> and <code>std::atomic&lt;bool&gt; g_stop_flag</code>, exposing only six primitives to Kotlin's <code>LlamaEngine</code>: <code>loadModel</code>, <code>runInference</code>, <code>stopInference</code>, <code>unloadModel</code>, <code>getContextUsed</code>, and <code>getContextMax</code>.</p>
-              <p>On the Kotlin side, <code>LlamaEngineHolder</code> serializes model swaps with a coroutine <code>Mutex</code> across Chat and Agent screens, while tokens stream into UI state via <code>callbackFlow</code> across 3 inference presets (<code>NORMAL</code>, <code>PRECISE</code>, <code>FOCUSED</code>). Inside C++, generation uses modern <code>llama.cpp</code> memory &amp; sampler chains (<code>llama_memory_clear</code>, <code>llama_sampler_chain_init</code>, <code>llama_vocab_is_eog</code>, <code>llama_token_to_piece</code>).</p>
+              <div class="finding-grid">
+                <div class="finding-beat">
+                  <span class="finding-beat-label">The Trap</span>
+                  <p>Desktop instincts say "pass all threads + enable GPU offload." On heterogeneous ARM SoCs inside Termux, using all 8 cores drags fast prime/big cores down waiting on slow LITTLE efficiency cores, while vendor drivers claim Vulkan support that crashes or underperforms during token generation.</p>
+                </div>
 
-              <p><strong>2. Defeating Vendor Virtual-RAM Inflation (<code>DeviceDetector.kt</code>):</strong></p>
-              <p>Many Android skins (ColorOS, MIUI) inflate <code>/proc/meminfo MemTotal</code> with virtual RAM expansion tricks, causing naive profilers to recommend models that OOM-kill the app. Lok.AI reads physical RAM through <code>ActivityManager.getMemoryInfo()</code> instead, adds compressed <code>SwapTotal</code> weighted at only <code>0.2×</code> (<code>effectiveRamGb = physicalRamGb + swapGb * 0.2f</code>), inspects GPU device nodes (<code>/dev/kgsl-3d0</code>, <code>/dev/mali0</code>, <code>/dev/pvr_sync</code>), and maps hardware across 7 <code>DeviceTier</code>s filtering a 41-model catalog.</p>
+                <div class="finding-beat">
+                  <span class="finding-beat-label">What Was Tested</span>
+                  <p>Instead of trusting chip labels, we ran live 10-second hardware probes using a <code>15M</code> test GGUF (<code>tinyllama-15M-alpaca-finetuned.Q4_K_M.gguf</code>) comparing pure CPU (<code>ngl=0</code>) against full GPU offload (<code>ngl=999</code>), only allowing Vulkan if <code>gpu_tps &gt; cpu_tps * 1.05</code>. We also profiled big-core counts across <code>32</code> mobile SoCs and discounted zram/swap conservatively (<code>0.6×</code>, capped at <code>1.5 GB</code>).</p>
+                </div>
 
-              <p><strong>3. On-Device Agent Document RAG (<code>FileProcessor.kt</code> + <code>TfIdfEngine.kt</code>):</strong></p>
-              <p>Uploaded <code>.pdf</code> files (via <code>pdfbox-android</code>, rejecting encrypted or image-only scans), <code>.md</code> notes (extracting heading skeletons), and 16 code formats are chunked and stored as serialized TF-IDF vectors in Room. When an agent reply triggers hedging phrases detected by <code>containsUncertainty()</code>, <code>TfIdfEngine</code> automatically retries with <code>retrieveBroader(topN = 5, minScore = 0.005f)</code> before regenerating.</p>
+                <div class="finding-beat is-discovery">
+                  <span class="finding-beat-label">What Was Discovered</span>
+                  <ul>
+                    <li><strong>big.LITTLE pinning wins huge speed:</strong> Pinning inference to big performance cores only—like <code>2</code> threads on a Dimensity 800U or <code>4</code> threads on Snapdragon 888 instead of oversubscribing all <code>8</code> cores—measured <strong>20–40% faster generation</strong> with zero quality loss.</li>
+                    <li><strong>Mobile Vulkan is a trap for GGUFs right now:</strong> Reading <code>ro.hardware.egl</code> and benchmarking live proved <code>mali</code> Vulkan ran slower than CPU and <code>adreno</code> Vulkan crashed in <code>llama.cpp</code>, while importance-matrix quants (<code>-IQ1_</code> through <code>-IQ4_</code>) broke mobile Vulkan kernels outright.</li>
+                    <li><strong>Kernel quirks break desktop flags:</strong> <code>mmap</code> is unreliable on several Android kernels inside Termux (requiring it disabled by default), and Flash Attention stays unstable outside CUDA/Metal builds.</li>
+                  </ul>
+                </div>
+
+                <div class="finding-beat is-open">
+                  <span class="finding-beat-label">Still Open</span>
+                  <p>Tracking per-driver Mesa/Turnip and NPU delegate updates so newer mobile GPUs earn back acceleration without false positives.</p>
+                </div>
+              </div>
+              <span class="finding-source">Proved via hardware probing in <a href="index.html#projects">llamdrop</a></span>
             </div>
           </div>
 
@@ -390,40 +430,53 @@ skull  ─&gt; hard stop (8 blocked patterns) OR requires typing literal "yes"</
               <span class="read-time">~3 min read</span>
               <span class="expand-cue">Expand Notes</span>
             </div>
-            <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle Lok.AI deep-dive notes">
+            <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle mobile silicon benchmark notes">
               <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
           </div>
         </article>
 
-        <!-- Entry 4: llamdrop v0.10.5 -->
-        <article id="llamdrop-hardware" data-category="systems" class="research-card expandable-card accent-green reveal reveal-delay-1">
+        <!-- Note 3: Android Internals, Restricted Sideloads & Edge AI Tradeoffs -->
+        <article id="android-edge-ai" data-category="hardware" class="research-card expandable-card accent-cyan reveal reveal-delay-2">
           <div class="research-meta-row">
-            <span class="research-tag">PROJECT DEEP-DIVE</span>
-            <span class="research-version">llamdrop · v0.10.5</span>
+            <span class="research-tag">ANDROID INTERNALS</span>
+            <span class="research-version">Sideload Locks &amp; Unbundled AI</span>
           </div>
-          <h3 class="research-title">How llamdrop Knows What Your Device Can Actually Run</h3>
-          <p class="research-question">Why do most local AI installers crash on ARM phones or recommend unusable models — and how does proof-based probing fix it?</p>
+          <h3 class="research-title">Restricted Sideloads, 200 KB Play Services Models &amp; Why Small Apps Shouldn't Bundle LLMs</h3>
+          <p class="research-question">Why does Android 13+ block Accessibility on direct APKs even from open stores — and what actually works when you want smart offline features without turning an 8 MB utility into a 2 GB download?</p>
 
           <div class="research-body">
-            <p><strong>The real problem:</strong> Raw GB count lies. A phone with 8 GB RAM and a Mali GPU can crawl under Vulkan while running fast on big-core CPU threads. Termux also violates standard Linux assumptions — <code>clang</code> instead of <code>gcc</code>, no AVX2, and brittle <code>mmap</code> on Android kernels. <code>llamdrop</code> (<code>v0.10.5</code>) dropped macOS/Windows in <code>v0.10.0</code> to hyper-focus on Android/Termux, Linux, and SBCs.</p>
+            <p><strong>Headline discovery:</strong> On modern Android skins (like ColorOS on an Oppo F19 Pro+ 5G), direct browser APKs trigger system <strong>Restricted settings</strong> locks on Accessibility—and trying to pack an embedded local LLM inside a lightweight background service hits physical RAM, NPU throughput (<code>~2.4 TOPS</code>), and gated HuggingFace auth walls. Using <strong>unbundled Play Services models (~200 KB APK cost)</strong> for fast edge tasks plus optional modular resource packs solves both stability and bloat.</p>
 
             <div class="stat-panel">
-              <p><strong>1. Proof-Based Hardware Tiering &amp; Effective RAM (<code>modules/specs.py</code>, <code>hw_detect.py</code>):</strong></p>
-              <p>Physical RAM from <code>/proc/meminfo</code> sets the device tier: <strong>Micro</strong> (&lt;2 GB), <strong>Low</strong> (2–4 GB), <strong>Low-Mid</strong> (4–6 GB), <strong>Mid</strong> (6–12 GB), and <strong>High</strong> (<strong>12 GB+</strong>). For model fit and quantization sizing, available memory weights zram/swap conservatively at <code>0.6×</code> capped at <code>1.5 GB</code> (<code>effective_gb = round(avail_gb + swap_free_gb * 0.6, 1)</code>), while context windows scale by tier (<code>512 → 1024 → 1024 → 2048 → 4096</code>).</p>
+              <div class="finding-grid">
+                <div class="finding-beat">
+                  <span class="finding-beat-label">The Traps</span>
+                  <ul>
+                    <li><strong>The Sideload Lock:</strong> Declaring valid Accessibility XML no longer guarantees toggle access. Direct APK installs (and even some third-party updaters depending on installer trust) get greyed out under Android 13+ Restricted Settings until unlocked manually in App Info or installed via a session-based trusted package installer.</li>
+                    <li><strong>The Embedded LLM Trap:</strong> Bundling MediaPipe / LiteRT language runtimes directly into a persistent overlay app balloons install size into hundreds of megabytes or gigabytes, stalls mid-range APUs, and fails behind gated token downloads (<code>401</code>/<code>403</code>) when offline users expect plug-and-play behavior.</li>
+                  </ul>
+                </div>
 
-              <p><strong>2. Dynamic Hardware Prober &amp; Vulkan IQ Guard (<code>modules/prober.py</code>):</strong></p>
-              <p>Instead of trusting vendor driver claims, llamdrop downloads a tiny 15M probe GGUF (<code>tinyllama-15M-alpaca-finetuned.Q4_K_M.gguf</code>), benchmarks CPU (<code>ngl=0</code>) vs Vulkan (<code>ngl=999</code>) in a 10-second test, and only locks in Vulkan if <code>gpu_tps &gt; cpu_tps * 1.05</code>. For <code>-IQ1_</code> through <code>-IQ4_</code> importance-matrix quantizations that break Vulkan kernels on mobile GPUs, v0.10.5 automatically forces <code>--n-gpu-layers 0</code>.</p>
+                <div class="finding-beat">
+                  <span class="finding-beat-label">What Was Tested</span>
+                  <p>Inspecting live installer metadata via <code>getInstallSourceInfo()</code> against known package installers (Play Store, F-Droid, Obtainium) to guide users directly to the App Info restricted-settings unlock rather than failing silently. Alongside that, measuring unbundled <code>play-services-mlkit-text-recognition</code> and <code>play-services-mlkit-smart-reply</code> clients versus bundled LLM runtimes, paired with an optional loopback bridge (<code>127.0.0.1:8080</code>).</p>
+                </div>
 
-              <p><strong>3. big.LITTLE Core Pinning:</strong></p>
-              <p>Using all 8 cores on heterogeneous ARM SoCs thrashes slow LITTLE cores. <code>_CHIP_BIG_CORES</code> maps 32 mobile chips explicitly (Dimensity 800U → <code>2</code> threads; Snapdragon 888 → <code>4</code> threads), with unknown chips capped safely at <code>max(1, min(4, cores // 2))</code> — consistently delivering 20–40% faster generation than all-core oversubscription.</p>
+                <div class="finding-beat is-discovery">
+                  <span class="finding-beat-label">What Was Discovered</span>
+                  <ul>
+                    <li><strong>OS-shared AI keeps apps tiny:</strong> Unbundled Google Play Services ML Kit ships just a <code>~200 KB</code> thin client inside the APK while sharing the actual model runtime at the Play Services OS layer—keeping core apps near <code>~8.2 MB</code> with low memory pressure.</li>
+                    <li><strong>Modular resource packs beat forced bloat:</strong> Naming and isolating optional heavy AI capabilities like game "HD / Pro Resource Packs" (or delegating via localhost to a dedicated inference engine) keeps background overlays fast and battery-safe for everyone.</li>
+                  </ul>
+                </div>
 
-              <p><strong>4. Runtime Protection &amp; Hardening (v0.10.4–v0.10.5):</strong></p>
-              <ul>
-                <li><code>mmap</code> disabled by default on Termux; Flash Attention enabled strictly on CUDA builds.</li>
-                <li>Live <code>_InferenceRamWatcher</code> polls <code>/proc/meminfo</code> every <code>1.5s</code> during inference to catch memory pressure early.</li>
-                <li>Release-pinned updater, centralized input/path validation (<code>validation.py</code>), <code>58</code> automated tests, and <code>ruff</code>/<code>mypy</code>/<code>bandit</code>/<code>pip-audit</code>/<code>CodeQL</code> CI gates.</li>
-              </ul>
+                <div class="finding-beat is-open">
+                  <span class="finding-beat-label">Still Open</span>
+                  <p>Consistent zero-config installer trust outside Google Play and vendor-neutral NPU acceleration for users on Play-free ROMs.</p>
+                </div>
+              </div>
+              <span class="finding-source">Uncovered testing Android 13+ permissions &amp; edge models on Oppo F19 Pro+ 5G</span>
             </div>
           </div>
 
@@ -432,45 +485,51 @@ skull  ─&gt; hard stop (8 blocked patterns) OR requires typing literal "yes"</
               <span class="read-time">~3 min read</span>
               <span class="expand-cue">Expand Notes</span>
             </div>
-            <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle llamdrop deep-dive notes">
+            <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle Android internals discovery notes">
               <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
           </div>
         </article>
 
-        <!-- Entry 5: MinePath V5 -->
-        <article id="minepath-v5" data-category="games" class="research-card expandable-card accent-orange reveal reveal-delay-2">
+        <!-- Note 4: Native Heap Safety, Virtual RAM Lies & RAG Recovery -->
+        <article id="lokai-jni" data-category="brains" class="research-card expandable-card accent-blue reveal reveal-delay-1">
           <div class="research-meta-row">
-            <span class="research-tag">PROJECT DEEP-DIVE</span>
-            <span class="research-version">MinePath · V5</span>
+            <span class="research-tag">EDGE MEMORY &amp; RAG</span>
+            <span class="research-version">Android JNI &amp; Retrieval</span>
           </div>
-          <h3 class="research-title">MinePath V5: Solvable Mazes, Endless Climber &amp; Procedural Web Audio</h3>
-          <p class="research-question">How do you scale a grid survival game to high density without unsolvable boards, tune economy pacing across 80 Feat stars, and synthesize dynamic music with zero audio files?</p>
+          <h3 class="research-title">Defeating Vendor "Virtual RAM" Lies &amp; Fixing Missed Retrieval With Uncertainty Loops</h3>
+          <p class="research-question">Why do Android ROM skins trick local-AI profilers into OOM crashes — and how can simple TF-IDF retrieval recover from weak first passes without a cloud vector DB?</p>
 
           <div class="research-body">
-            <p><strong>The core rule:</strong> Never roll random mines and hope a safe path exists. MinePath V5 generates a guaranteed path first using a biased random walk, scales 5 biome hazards alongside Rebalanced V5 difficulty curves, and pairs 2D grids with a climbing Endless Mode and live Web Audio synthesis.</p>
+            <p><strong>Headline discovery:</strong> OEM "RAM Expansion" features inflate Linux <code>/proc/meminfo MemTotal</code> with slow flash swap, tricking apps into loading models that crash Android's LMK daemon. Querying real physical RAM via <code>ActivityManager.getMemoryInfo()</code> (weighting swap at just <code>0.2×</code>)—and catching hesitant answers to trigger a wider retrieval retry—fixed both crashes and brittle document Q&amp;A.</p>
 
             <div class="stat-panel">
-              <p><strong>1. Rebalanced V5 Campaign Curves (<code>GameplayScreen.jsx</code>):</strong></p>
-              <pre><code>Lv 1–5:   mineRate = 0.20,  obstacleFreq = 0.00
-Lv 6–10:  mineRate = 0.30,  obstacleFreq = 0.28
-Lv 11–15: mineRate = 0.38,  obstacleFreq = 0.45
-Lv 16–20: mineRate = 0.46,  obstacleFreq = 0.65
-Lv 21+:   mineRate = 0.54,  obstacleFreq = 0.85</code></pre>
-              <p>Grid size scales up to <code>10×9</code> (<code>rows = min(6 + floor(level/4), 10)</code>, <code>cols = min(6 + floor(level/6), 9)</code>), and the clock scales dynamically from path distance: <code>timerMax = round(min(44, max(28, 22 + boardSteps * 1.15 - min(4, level * 0.08))))</code>, slowed up to <code>-30%</code> by the Sanctuary Nest (<code>nestBuff</code>).</p>
+              <div class="finding-grid">
+                <div class="finding-beat">
+                  <span class="finding-beat-label">The Traps</span>
+                  <p>Naive memory checks see "8 + 5 GB Virtual RAM" and recommend a 7B model right before Android kills the process. Meanwhile, native C++ <code>llama.cpp</code> state shared across Kotlin UI coroutines corrupts the heap unless serialized strictly, and single-pass document RAG often gives vague hedged replies when top-3 chunks miss context.</p>
+                </div>
 
-              <p><strong>2. Biased Path Generation &amp; Non-Leaking Fake-Safe Traps:</strong></p>
-              <p><code>generateGrid()</code> rotates across 4 corner pairs and walks toward the goal weighting Manhattan-distance-reducing moves <code>3×</code> before placing mines strictly off-path. Starting at level 8, <code>floor(level / 8)</code> off-path tiles become <strong>Fake-Safe traps</strong> (<code>isFakeSafe = true</code>): normal <code>300ms</code> long-press peeks (costing <code>2s</code>, or <code>1s</code> with <em>Quick Eyes</em>) do not auto-revert them after <code>3000ms</code> so observant players aren't tipped off by tile state alone.</p>
+                <div class="finding-beat">
+                  <span class="finding-beat-label">What Was Tested</span>
+                  <ul>
+                    <li><strong>Truthful memory profiling (<code>DeviceDetector.kt</code>):</strong> Combining <code>ActivityManager.getMemoryInfo()</code> physical RAM with heavily discounted swap (<code>physicalRamGb + swapGb * 0.2f</code>) plus checking real GPU nodes (<code>/dev/kgsl-3d0</code>, <code>/dev/mali0</code>, <code>/dev/pvr_sync</code>) across <code>7</code> tiers.</li>
+                    <li><strong>Tiny locked JNI boundary:</strong> Isolating all C++ state behind <code>std::mutex</code>, <code>std::atomic&lt;bool&gt;</code> stop flags, a Kotlin coroutine <code>Mutex</code>, and just <code>6</code> JNI methods (<code>loadModel</code>, <code>runInference</code>, <code>stopInference</code>, <code>unloadModel</code>, <code>getContextUsed</code>, <code>getContextMax</code>).</li>
+                    <li><strong>Hedging-triggered second pass:</strong> Persisting TF-IDF chunks in Room SQLite; when a reply contains hedging wording (<code>containsUncertainty()</code>), automatically running <code>retrieveBroader(topN = 5, minScore = 0.005f)</code> before regenerating.</li>
+                  </ul>
+                </div>
 
-              <p><strong>3. V5 Climber Endless Mode (<code>EndlessTileScreen.jsx</code>):</strong></p>
-              <p>A 6-column vertical climber (<code>ROWS_PER_FLOOR = 6</code>) shifts the world downward as the chicken advances (<code>chicken.r &gt;= 5</code>). Safe routes never deadlock because <code>pickNextSafeCol(prevCol)</code> walks continuously within <code>[-1, 0, +1]</code> columns per row, avoiding mines while rotating every floor after every 5th-floor Safe Oasis (<code>42%</code> seeds, <code>0</code> mines) through Lava, Glacier (<code>22%</code> ice slip), Swamp (<code>dist &gt; 1</code> fog), and Galaxy (<code>3.2s</code> gravity pull). Combos within <code>&lt;1800ms</code> scale tile seeds up to <code>1.8×</code>.</p>
+                <div class="finding-beat is-discovery">
+                  <span class="finding-beat-label">What Was Discovered</span>
+                  <p>Small local models frequently *know* they lacked evidence—they reveal it through hedging language. Intercepting uncertainty and automatically widening retrieval fixes real document questions far more reliably than pushing larger models onto tight mobile RAM.</p>
+                </div>
 
-              <p><strong>4. Economy, 80★ Feats, Procedural Audio &amp; Rigged Sprites:</strong></p>
-              <ul>
-                <li><strong>Progression:</strong> <code>21</code> skills across Scout/Tank/Merchant + 4 skin trees, <code>16 × 5-star</code> Feats (<code>80★</code>), 5 Biomes, and deterministic 32-bit seeded Daily Challenges with 6 mutators.</li>
-                <li><strong>Synthesized Audio (<code>src/audio/engine.js</code>):</strong> Generates <code>116 BPM</code> Campaign and <code>138 BPM</code> Endless soundtracks + SFX purely through Web Audio nodes (<code>DynamicsCompressorNode</code>, <code>10.5 kHz</code> lowpass warmth filter, and a <code>0.48s</code> stereo <code>ConvolverNode</code> room reverb).</li>
-                <li><strong>Animated Sprite Rigging:</strong> Slices 7 WebP spritesheets via CSS grid percentages paired with <code>clipPath</code> articulated limbs/tails and blinking <code>CharacterEyes</code>.</li>
-              </ul>
+                <div class="finding-beat is-open">
+                  <span class="finding-beat-label">Still Open</span>
+                  <p>Cleanly extracting text from scanned image-only PDFs on low-RAM devices without pulling multi-hundred-MB OCR dependencies.</p>
+                </div>
+              </div>
+              <span class="finding-source">Tested in <a href="index.html#projects">Lok.AI</a> JNI &amp; RAG experiments</span>
             </div>
           </div>
 
@@ -479,31 +538,50 @@ Lv 21+:   mineRate = 0.54,  obstacleFreq = 0.85</code></pre>
               <span class="read-time">~3 min read</span>
               <span class="expand-cue">Expand Notes</span>
             </div>
-            <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle MinePath V5 deep-dive notes">
+            <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle edge memory and RAG discovery notes">
               <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
           </div>
         </article>
 
-        <!-- Entry 6: FactRadar -->
-        <article id="factradar-pipeline" data-category="games" class="research-card expandable-card accent-cyan reveal reveal-delay-1">
+        <!-- Note 5: Multi-AI Disagreement & Verification -->
+        <article id="factradar-pipeline" data-category="brains" class="research-card expandable-card accent-cyan reveal reveal-delay-2">
           <div class="research-meta-row">
-            <span class="research-tag">PROJECT DEEP-DIVE</span>
-            <span class="research-version">FactRadar · Paused</span>
+            <span class="research-tag">VERIFICATION THEORY</span>
+            <span class="research-version">Multi-Model Cross-Check</span>
           </div>
-          <h3 class="research-title">FactRadar's Cross-Verification Pipeline</h3>
-          <p class="research-question">How do you build a fact-checker that doesn't just ask one AI "is this true?" — because that's asking for an opinion, not a verdict.</p>
+          <h3 class="research-title">Why Two AIs Reading the Same Facts Still Expose More Than One AI Giving a Score</h3>
+          <p class="research-question">If you ask one language model "is this headline true?", you're asking for confident guesswork. What changes when you force evidence first and cross-examine separate models?</p>
 
           <div class="research-body">
-            <p><strong>The architecture principle:</strong> Evidence first. AI last. Never send a claim to an AI cold.</p>
+            <p><strong>Headline discovery:</strong> Treating LLMs as evidence comparators rather than truth oracles—and deliberately gating cold claims out before any model runs—exposes disagreement as useful signal, while proving that zero-cost public free API tiers fail from rate limits long before reasoning quality fails.</p>
 
             <div class="stat-panel">
-              <p><strong>The 5-stage pipeline:</strong></p>
-              <p><strong>1. Cache check (first):</strong> The last 100 checks from the past 7 days are loaded from SQLite. Levenshtein similarity scores incoming claims; matches ≥75% return cached verdicts immediately without burning quota.</p>
-              <p><strong>2. Parallel evidence gathering:</strong> Queries NewsAPI (keyword-filtered), Google News RSS (keyless fallback), and Wikipedia background context via <code>Promise.all</code>. Under 50 characters of gathered context auto-returns <code>UNVERIFIED</code> with zero AI calls.</p>
-              <p><strong>3. Deterministic red-flag scoring:</strong> Flags suspicious TLDs (<code>.xyz</code>, <code>.info</code>, <code>.click</code>, <code>.buzz</code>), missing author bylines in the first 500 characters, excessive ALL-CAPS tokens, and sensationalist trigger terms before an LLM reads anything.</p>
-              <p><strong>4. Dual-model cross-verification:</strong> <code>Promise.allSettled</code> invokes Gemini 2.5 Flash and Groq Mixtral-8x7b at temperature <code>0</code> with identical evidence. Agreement confirms the verdict; disagreement forces <code>DISPUTED</code> with both explanations side-by-side.</p>
-              <p><strong>5. Three-axis confidence &amp; free-tier constraint:</strong> Scores source reliability, specificity, and corroboration independently into <code>LOW / MEDIUM / HIGH</code>. Currently paused because operating strictly on zero-cost free API tiers hits rate ceilings under sustained public traffic.</p>
+              <div class="finding-grid">
+                <div class="finding-beat">
+                  <span class="finding-beat-label">The Trap</span>
+                  <p>Sending a claim cold to one LLM mixes up writing fluency with factual verification. Worse, running heavy verification pipelines repeatedly on near-identical viral claims burns through limited free API keys in minutes.</p>
+                </div>
+
+                <div class="finding-beat">
+                  <span class="finding-beat-label">What Was Tested</span>
+                  <ul>
+                    <li><strong>Deterministic pre-AI triage:</strong> Cache-matching recent checks via <code>≥75%</code> Levenshtein similarity first, gathering NewsAPI + Google News RSS + Wikipedia in parallel, and auto-returning <code>UNVERIFIED</code> if context falls under <code>50</code> characters. Deterministic scoring flags suspicious TLDs (<code>.xyz</code>, <code>.info</code>, <code>.click</code>, <code>.buzz</code>), missing bylines in the first <code>500</code> chars, and sensationalist CAPS/keywords before an LLM reads a word.</li>
+                    <li><strong>Parallel adversarial consensus:</strong> Firing <code>Promise.allSettled</code> at Gemini 2.5 Flash and Groq Mixtral-8x7b at temperature <code>0</code> with identical retrieved evidence; any mismatch surfaces <code>DISPUTED</code> side-by-side instead of averaging away uncertainty.</li>
+                  </ul>
+                </div>
+
+                <div class="finding-beat is-discovery">
+                  <span class="finding-beat-label">What Was Discovered</span>
+                  <p>Even at temperature <code>0</code> with identical source snippets, independent model families interpret hedging and causal claims differently. Showing <em>why</em> they disagreed turned out to be the highest-value output—while the experiment itself proved why purely free-tier fallback chains (Gemini → Groq → OpenRouter) inevitably hit hard rate ceilings under public traffic.</p>
+                </div>
+
+                <div class="finding-beat is-open">
+                  <span class="finding-beat-label">Still Open</span>
+                  <p>Sustaining live public multi-source cross-checking without paid API budgets.</p>
+                </div>
+              </div>
+              <span class="finding-source">Tested in <a href="index.html#projects">FactRadar</a> (experiment paused on free-tier limits)</span>
             </div>
           </div>
 
@@ -512,32 +590,138 @@ Lv 21+:   mineRate = 0.54,  obstacleFreq = 0.85</code></pre>
               <span class="read-time">~2 min read</span>
               <span class="expand-cue">Expand Notes</span>
             </div>
-            <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle FactRadar deep-dive notes">
+            <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle multi-AI verification discovery notes">
               <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
           </div>
         </article>
 
-        <!-- Entry 7: OSINT -->
-        <article id="osint-geolocation" data-category="field" class="research-card expandable-card accent-orange reveal reveal-delay-2">
+        <!-- Note 6: Deterministic Parsing vs Small LLMs -->
+        <article id="vernux-engine" data-category="design" class="research-card expandable-card accent-emerald reveal reveal-delay-1">
           <div class="research-meta-row">
-            <span class="research-tag">OSINT</span>
-            <span class="research-version">Field Craft</span>
+            <span class="research-tag">DETERMINISTIC LOGIC</span>
+            <span class="research-version">Rules vs Small LLMs</span>
           </div>
-          <h3 class="research-title">Image Geolocation: Reading What a Photo Doesn't Say</h3>
-          <p class="research-question">Determining where a photograph was taken using strictly visual clues — no EXIF GPS metadata and no external hints.</p>
+          <h3 class="research-title">How Far Pure Pattern Rules Reach Before You Actually Need a Neural Net</h3>
+          <p class="research-question">Can structured offline matching translate messy plain English into safe Linux &amp; Termux actions in milliseconds — without hallucinated flags or Python dependencies?</p>
 
           <div class="research-body">
-            <p><strong>Current practice focus:</strong> Sun-angle geometry, utility infrastructure, regional road markings, and structured Overpass queries — working at the seam between obvious landmarks and blank interiors.</p>
+            <p><strong>Headline discovery:</strong> You don't need a gigabyte-scale LLM just to solve daily command-line friction. A tiny zero-dependency index paired with fuzzy bigram recovery and path-aware safety guards handles bounded shell intent instantly—with 100% predictable risk boundaries where probabilistic models remain dangerous.</p>
 
             <div class="stat-panel">
-              <p><strong>Core verification techniques:</strong></p>
-              <ul>
-                <li><strong>Sun angle &amp; shadow direction:</strong> Solar elevation and shadow bearing eliminate entire hemispheres and narrow latitude + time-of-day windows via <code>suncalc.org</code>.</li>
-                <li><strong>Infrastructure micro-details:</strong> Streetlight poles, utility crossarms, crosswalk striping, bollard patterns, and regional water tanks carry far stronger geographic fingerprints than movable foreground props.</li>
-                <li><strong>Query tool chain:</strong> Overpass Turbo (OpenStreetMap constraint queries matching specific bridge spans or highway junctions), Yandex reverse image lookup for architectural structures, and Google Street View ground-truth confirmation.</li>
-                <li><strong>Where visual geolocation stalls:</strong> Shadowless overcast exteriors, tightly cropped indoor frames, and unfamiliar local vernaculars — requiring steady exposure to how ordinary streets look worldwide.</li>
-              </ul>
+              <div class="finding-grid">
+                <div class="finding-beat">
+                  <span class="finding-beat-label">The Trap</span>
+                  <p>Asking a small quantized LLM for a shell command takes seconds of startup latency and occasionally invents plausible-looking destructive flags. Yet pure exact keyword lookup breaks the moment someone writes a typo or swaps word order.</p>
+                </div>
+
+                <div class="finding-beat">
+                  <span class="finding-beat-label">What Was Tested</span>
+                  <p>A three-stage deterministic pipeline across <code>2,499</code> vetted patterns (pure Python stdlib, zero pip packages): (A) O(1) exact index + weighted synonym token scoring, (B) 2-char bigram prefiltered cached <code>SequenceMatcher</code> fuzzy recovery, and (C) protected slot parsing for URLs/paths with a top-3 disambiguation fallback near <code>CONFIDENCE_THRESHOLD = 0.42</code>—paired with a 4-tier path classifier (<code>green</code> / <code>yellow</code> / <code>red</code> / <code>skull</code>) that escalates on <code>7</code> protected paths (<code>/sdcard/</code>, <code>/storage/</code>, <code>~/.ssh/</code>, Termux <code>usr/</code>, etc.) while relaxing on disposable build caches (<code>node_modules</code>, <code>./build</code>).</p>
+                </div>
+
+                <div class="finding-beat is-discovery">
+                  <span class="finding-beat-label">What Was Discovered</span>
+                  <p>Deterministic matching wins decisively whenever failure cost is asymmetric: nobody wants creative answers near <code>rm -rf</code> or storage permissions, and contextual risk rules stop warning fatigue better than flat blocklists. Pure rules only hit their real limit on open-ended multi-file debugging—not day-to-day CLI fluency.</p>
+                </div>
+
+                <div class="finding-beat is-open">
+                  <span class="finding-beat-label">Still Open</span>
+                  <p>Composing arbitrary multi-step custom pipelines from natural language without sacrificing deterministic safety verification.</p>
+                </div>
+              </div>
+              <span class="finding-source">Explored while building <a href="index.html#projects">Vernux</a></span>
+            </div>
+          </div>
+
+          <div class="stat-header">
+            <div class="stat-footer-left">
+              <span class="read-time">~3 min read</span>
+              <span class="expand-cue">Expand Notes</span>
+            </div>
+            <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle deterministic matching discovery notes">
+              <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Note 7: Game Psychology & Procedural Solvability -->
+        <article id="minepath-v5" data-category="design" class="research-card expandable-card accent-orange reveal reveal-delay-2">
+          <div class="research-meta-row">
+            <span class="research-tag">GAME PSYCHOLOGY</span>
+            <span class="research-version">Fairness &amp; Deception</span>
+          </div>
+          <h3 class="research-title">What "Fake-Safe" Traps Reveal About Uncertainty vs Raw Hazard Count</h3>
+          <p class="research-question">Why does simply packing more mines into a grid only cause fatigue — while introducing a single deceptive tile transforms how players think about every move?</p>
+
+          <div class="research-body">
+            <p><strong>Headline discovery:</strong> Adding harder numbers (more mines, tighter clocks) scales pressure linearly until boards feel like random luck. Guaranteeing one valid route first—then letting a small fraction of off-path peeks deceive—changed player psychology completely, forcing geometric cross-checking rather than blind confidence.</p>
+
+            <div class="stat-panel">
+              <div class="finding-grid">
+                <div class="finding-beat">
+                  <span class="finding-beat-label">The Trap</span>
+                  <p>Naive procedural generators scatter mines randomly and hope a clean path survives, leaving high-density levels (up to <code>0.54</code> mine density on <code>10×9</code> grids) unwinnable. Meanwhile, "trap" mechanics often leak their secret visually or via different reset timers.</p>
+                </div>
+
+                <div class="finding-beat">
+                  <span class="finding-beat-label">What Was Tested</span>
+                  <p>Separating solvability from uncertainty: carving a Manhattan-biased safe path (<code>3×</code> goal weight) before laying off-path mines (or walking a continuous <code>[-1, 0, +1]</code> endless corridor), paired with level 8+ <code>floor(level / 8)</code> <strong>Fake-Safe traps</strong> (<code>isFakeSafe = true</code>) whose timed peeks match ordinary tiles rather than auto-reverting at <code>3000ms</code>—all scored by synthesized Web Audio (<code>116 BPM</code> / <code>138 BPM</code>) with zero external sound files.</p>
+                </div>
+
+                <div class="finding-beat is-discovery">
+                  <span class="finding-beat-label">What Was Surprising</span>
+                  <p>The Fake-Safe mechanic felt unfair right up until players realized the core path remained mathematically guaranteed. Suddenly, *"Could this shortcut tile be lying?"* reshaped decision pace far more deeply than simply raising mine percentages—proving uncertainty over *information reliability* creates richer tension than raw density.</p>
+                </div>
+
+                <div class="finding-beat is-open">
+                  <span class="finding-beat-label">Still Open</span>
+                  <p>Tuning subtle contextual tells so observant players can deduce deception fairly rather than relying on suspicion alone.</p>
+                </div>
+              </div>
+              <span class="finding-source">Tested in <a href="index.html#projects">MinePath</a> board experiments</span>
+            </div>
+          </div>
+
+          <div class="stat-header">
+            <div class="stat-footer-left">
+              <span class="read-time">~2 min read</span>
+              <span class="expand-cue">Expand Notes</span>
+            </div>
+            <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle game psychology discovery notes">
+              <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Note 8: OSINT -->
+        <article id="osint-geolocation" data-category="field" class="research-card expandable-card accent-orange reveal reveal-delay-1">
+          <div class="research-meta-row">
+            <span class="research-tag">OSINT</span>
+            <span class="research-version">Visual Field Craft</span>
+          </div>
+          <h3 class="research-title">Image Geolocation: Why Boring Street Infrastructure Beats Famous Landmarks</h3>
+          <p class="research-question">When EXIF metadata and obvious monuments are gone, which visual details in an ordinary photograph actually narrow a spot on Earth?</p>
+
+          <div class="research-body">
+            <p><strong>Headline discovery:</strong> Foreground scenes and tourist hints can mislead or be staged, whereas mundane utility details—pole crossarms, bollard stripes, rooftop water tanks, and sun shadow geometry—carry hard regional fingerprints across borders.</p>
+
+            <div class="stat-panel">
+              <div class="finding-grid">
+                <div class="finding-beat">
+                  <span class="finding-beat-label">Core Methods Practiced</span>
+                  <ul>
+                    <li><strong>Shadow geometry (<code>suncalc.org</code>):</strong> Solar elevation and shadow bearing eliminate entire hemispheres fast and narrow latitude + time-of-day corridors without guessing.</li>
+                    <li><strong>Boring infrastructure clues:</strong> Streetlight housings, overhead wooden vs concrete poles, road paint specs, fencing, soil tone, and flat roofs with external water tanks outlast foreground cars or signs.</li>
+                    <li><strong>Verification toolchain:</strong> Narrowing structural shapes with Yandex Images (often far stronger than Google for Eurasia/architecture), constraining bridges or junctions in OpenStreetMap via Overpass Turbo, and confirming ground truth on Street View.</li>
+                  </ul>
+                </div>
+
+                <div class="finding-beat is-open">
+                  <span class="finding-beat-label">Where It Still Stalls</span>
+                  <p>Shadowless overcast days, tightly cropped windowless interiors, and regions whose everyday vernacular street hardware still looks unfamiliar—where practice turns into studying what "normal" looks like globally.</p>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -552,26 +736,39 @@ Lv 21+:   mineRate = 0.54,  obstacleFreq = 0.85</code></pre>
           </div>
         </article>
 
-        <!-- Entry 8: Lucid Dreaming -->
-        <article id="lucid-dreaming" data-category="field" class="research-card expandable-card accent-violet reveal reveal-delay-1">
+        <!-- Note 9: Lucid Dreaming -->
+        <article id="lucid-dreaming" data-category="field" class="research-card expandable-card accent-violet reveal reveal-delay-2">
           <div class="research-meta-row">
             <span class="research-tag">CONSCIOUSNESS</span>
-            <span class="research-version">DAAYAN Companion Study</span>
+            <span class="research-version">Six-Month Field Study</span>
           </div>
-          <h3 class="research-title">Lucid Dreaming: Six Months of Practice &amp; Writing <em>DAAYAN बंधन</em></h3>
-          <p class="research-question">How direct dream-journaling and hypnagogic observation shaped the internal architecture of DAAYAN's Myth edition.</p>
+          <h3 class="research-title">Lucid Dreaming: Observing Dream Logic From Inside Instead of Forcing Control</h3>
+          <p class="research-question">What actually happens during hypnagogic drift and conscious dreaming over six months of daily practice — and why does forcing the scene break it?</p>
 
           <div class="research-body">
-            <p><strong>Connection to the completed novel:</strong> Now that both editions of <a href="daayan.html" style="color: var(--accent); text-decoration: underline;">DAAYAN बंधन</a> are complete, the structural split between <em>Myth</em> and <em>Realistic</em> traces straight back to studying how dream logic actually feels from inside awareness — not stylized surrealism invented at a desk, but observed discontinuities.</p>
+            <p><strong>Headline discovery:</strong> The waking-to-sleep transition (hypnagogia) is far easier to hold awareness in than expected—and once inside a dream, fighting its strange internal rules destabilizes the dream instantly, whereas cooperating with its associative logic keeps continuity alive.</p>
 
             <div class="stat-panel">
-              <p><strong>Practices documented:</strong></p>
-              <ul>
-                <li><strong>WILD (Wake-Initiated Lucid Dreaming):</strong> Holding a thin observer thread straight through hypnagogic visual/auditory drift into sleep paralysis/dream formation — lowest consistency, highest stability once crossed.</li>
-                <li><strong>MILD &amp; genuine reality checks:</strong> Training genuine contradiction-checking while awake so anomalous environments in dreams trigger sudden lucidity before rationalizing them away.</li>
-                <li><strong>Immediate dream journaling:</strong> Mapping recurring dream architecture (locked corridors, repeating emotional textures, threshold doors) that later became structural rooms in <em>DAAYAN: Myth</em>.</li>
-                <li><strong>Why control fails when forced:</strong> Pushing a dream environment bluntly causes instability and premature waking; working with its existing associative rules preserves continuity — the exact structural rule Pruthvi fails to respect in the Myth garden.</li>
-              </ul>
+              <div class="finding-grid">
+                <div class="finding-beat">
+                  <span class="finding-beat-label">What Was Practiced</span>
+                  <ul>
+                    <li><strong>WILD (Wake-Initiated Lucid Dreaming):</strong> Holding a thin observer thread straight through hypnagogic visual/auditory drift into dream formation—lowest hit rate, highest vividness and stability once crossed.</li>
+                    <li><strong>MILD &amp; genuine contradiction checks:</strong> Training honest reality inspection while awake so impossible physical details inside a dream trigger recognition rather than automatic rationalization.</li>
+                    <li><strong>Immediate waking dream journaling:</strong> Recording raw scenes immediately uncovered recurring dream structures (locked corridors, threshold rooms, persistent emotional atmospheres).</li>
+                  </ul>
+                </div>
+
+                <div class="finding-beat is-discovery">
+                  <span class="finding-beat-label">What Was Observed</span>
+                  <p>Dream spaces aren't random nonsense—they obey non-waking associative rules with real internal consistency. Trying to wrench a scene directly with blunt willpower snaps lucidity or wakes you up; steering <em>through</em> the dream's own logic works. Those observed structural rules directly shaped the Myth edition of <a href="daayan.html" style="color: var(--accent); text-decoration: underline;">DAAYAN बंधन</a> so surreal scenes felt observed rather than invented.</p>
+                </div>
+
+                <div class="finding-beat is-open">
+                  <span class="finding-beat-label">Still Open</span>
+                  <p>Reliable fine-grained direction once lucid—spotting dream state happens consistently now, while sustained willful scene control remains fragile.</p>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -580,7 +777,7 @@ Lv 21+:   mineRate = 0.54,  obstacleFreq = 0.85</code></pre>
               <span class="read-time">~3 min read</span>
               <span class="expand-cue">Expand Notes</span>
             </div>
-            <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle Lucid Dreaming notes">
+            <button type="button" class="expand-btn" aria-expanded="false" aria-label="Toggle Lucid Dreaming field notes">
               <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
           </div>
@@ -634,6 +831,7 @@ Lv 21+:   mineRate = 0.54,  obstacleFreq = 0.85</code></pre>
           cards.forEach((card) => {
             const show = target === 'all' || card.getAttribute('data-category') === target;
             card.hidden = !show;
+            if (show) card.classList.add('visible');
           });
         });
       });
