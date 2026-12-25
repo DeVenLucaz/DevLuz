@@ -465,7 +465,7 @@
             <div class="part-simple">
               <span class="part-badge">Part 1 · Simple English (My Take)</span>
               <p><strong>What I wanted to explore:</strong> Instead of writing fixed "if battery low, sleep" rules, I got curious whether biological-style brain cells (neurons that charge up slowly and spark) could actually decide a character's habits on a phone with zero AI APIs.</p>
-              <p><strong>What I discovered:</strong> Building it purely in math and splitting inputs into separate brain zones — reflexes, habits, mood — kept signals from bleeding together, while neurons looping back to themselves gave the character real momentum from one moment to the next. Pairing fresh random starting weights per phone with light 2D sprites for everyday hovering (waking the 3D model only when interacting) lets every install grow its own personality without hurting battery.</p>
+              <p><strong>What I discovered:</strong> Building it purely in math and splitting inputs into separate brain zones — reflexes, habits, mood — kept signals from bleeding together, while neurons looping back to themselves gave the character real momentum from one moment to the next. Pre-seeding Day-1 instincts from our 4,000-episode offline simulator (while still letting every install keep learning its own personality) and separating 24-FPS 2D sprites for everyday hovering from the 76-clip 3D model in AWARE mode gives every phone smooth character life without draining battery.</p>
             </div>
 
             <div class="stat-panel">
@@ -475,12 +475,12 @@
               <div class="finding-grid">
                 <div class="finding-beat">
                   <span class="finding-beat-label">Background</span>
-                  <p>Not a rulebook — a system that weights competing signals at once, varies output naturally, and adapts over time. A Leaky Integrate-and-Fire Spiking Neural Network (<code>LIFCore</code>) ported entirely to Kotlin math runs on-device with no TensorFlow Lite or ONNX overhead, while hybrid rendering pairs <code>2x</code>-SSAA <code>384×384</code> sprite rows (<code>20</code> rows + <code>256×256</code> cutout props) with an on-demand <code>132</code>-clip <code>DosCom.glb</code> 3D mode (<code>AWARE</code>).</p>
+                  <p>Not a rulebook — a system that weights competing signals at once, varies output naturally, and adapts over time. A Leaky Integrate-and-Fire Spiking Neural Network (<code>LIFCore</code>) ported entirely to pure Kotlin math runs on-device with zero bundled ML runtime bloat, while hybrid <em>Shared Mind, Medium-Native Bodies</em> rendering pairs <code>33</code> up-to-<code>24</code>-FPS <code>2x</code>-SSAA <code>384×384</code> WebP sprite sheets + <code>26</code> GLB bone-tracked <code>256×256</code> vinyl-toy props with a pruned <code>76</code>-clip <code>DosCom.glb</code> 3D model (decoupled via an <code>AWARE</code> 2D/3D toggle).</p>
                 </div>
 
                 <div class="finding-beat">
                   <span class="finding-beat-label">How It Works Under the Hood</span>
-                  <p>Each neuron integrates membrane potential across time steps (<code>vRest = -65f</code>, <code>vThresh = -50f</code>, <code>tau = 10f</code>):</p>
+                  <p>Each neuron integrates membrane potential across time steps (<code>vRest = -65f</code>, <code>vThresh = -59.5f</code>, <code>tau = 10f</code>, <code>inputGain = 1.4f / 3.4f</code>):</p>
                   <pre><code>dv = (vRest - membrane[j] + current) / tau
 membrane[j] += dv
 if (membrane[j] >= vThresh) -> spike, reset to vRest
@@ -489,20 +489,20 @@ if (membrane[j] >= vThresh) -> spike, reset to vRest
   ├─&gt; subCore (32, reflex) ───┐
   ├─&gt; leftCore (56, logic) ───┼─&gt; consciousCore (80) ─&gt; 22 outputs
   └─&gt; rightCore (56, mood) ───┘</code></pre>
-                  <p>Masking inputs per hemisphere keeps fast physical triggers (battery, orientation, drag speed) separate from emotional sentiment and personality traits before scoring <code>22</code> actions (Chill, Work, Playful Magic, ToyBox props, Home Nap). Weights start from fresh Gaussian distributions on first launch and persist to <code>brain.json</code>, reinforced via delayed STDP-lite updates and per-app comfort tracking (<code>AppPreferenceMemory</code>).</p>
+                  <p>Masking inputs per hemisphere keeps fast physical triggers (battery, orientation, drag speed) separate from emotional sentiment and personality traits before scoring <code>22</code> actions (Chill, Work, Playful Magic, ToyBox props, Home Nap). Fresh installs seed Day-1 instincts from <code>base_brain.json</code> (trained across <code>4,000</code> <code>DosComSim</code> virtual phone episodes at <code>77.5%</code> held-out scenario accuracy) and evolve locally in <code>brain.json</code> via rate-coded updates, baseline-advantage modulation, L2 homeostatic decay, and bounded <code>96</code>-episode replay.</p>
                 </div>
 
                 <div class="finding-beat is-discovery">
                   <span class="finding-beat-label">What Was Surprising</span>
-                  <p>Recurrent self-connections inside each layer were expected to look like random jitter. Instead, they add <strong>behavioral inertia</strong> — leftover activity from the previous cycle gently nudges what happens next, so behavior feels carried forward in time rather than calculated cold every second. Separating 2D supersampled sprites from active 3D rendering also proved a clean balance between visual depth and background battery draw.</p>
+                  <p>Initial <code>vThresh = -50f</code> left <code>consciousCore</code> near zero spikes when hidden inputs stayed sparse — calibrating down to <code>-59.5f</code> unlocked rich sparse firing (<code>20–43/80</code> active neurons) and let recurrent self-connections preserve <strong>behavioral inertia</strong> smoothly between ticks. Separating 2D supersampled sprites from 3D bone-chained clips also cut unnecessary WebView GPU draw dramatically.</p>
                 </div>
 
                 <div class="finding-beat is-open">
-                  <span class="finding-beat-label">Live in v5.1.0</span>
-                  <p>In <code>v4.1.0</code>, Spark Core moved to rate-coded spike updates, baseline-advantage modulation, homeostatic decay, and episodic replay paired with persisted <strong>Brain Autonomy</strong>. In <code>v4.2.0</code>, the optional <strong>Smart Meaning Pack</strong> added unbundled Play Services TFLite (<code>all-MiniLM-L6-v2</code> INT8 across <code>34</code> intent anchors) and a zero-camera <code>BiometricPrompt</code> lock. In <code>v4.3.0–v5.1.0</code>, DosCom completes the <em>Shared Mind, Medium-Native Bodies</em> upgrade: pruning <code>DosCom.glb</code> to <code>76</code> companion clips, expanding 2D sprites to <code>33</code> up-to-<code>24</code>-FPS rows with GLB bone-tracked held props and live 60–120 FPS face expressions, calibrating LIF spiking (<code>77.5%</code> Day-1 instinct accuracy across <code>4,000</code> <code>DosComSim</code> episodes in <code>base_brain.json</code>), adding <code>LifeLoop</code> 10–25m arcs, 3D clip chains, Companion Pace Presets, deterministic <code>SleepTimerPolicy</code>, and the Dark-Cosmic Obsidian Studio UI.</p>
+                  <span class="finding-beat-label">Live in v5.2.0-rc1 (Final Test)</span>
+                  <p><code>BrainAutonomy</code> + <code>LifeLoopEngine</code> (<code>10–25m</code> mood arcs), <code>DosCom-Vernux</code> (with 4-Tier Safety Shield + optional <code>~14.2 MB</code> Play Services <code>MiniLM INT8</code> Smart Meaning Pack), deterministic <code>SleepTimerPolicy</code>, Dark-Cosmic Obsidian UI, <code>android:allowBackup="false"</code> + Android 12+ <code>data_extraction_rules.xml</code>, strict <code>lintDebug</code> (<code>0</code> errors / <code>0</code> security warnings), <code>61</code> JVM unit tests, and <code>SHA256SUMS.txt</code> release artifacts.</p>
                 </div>
               </div>
-              <span class="finding-source">Research inside <a href="index.html#projects">DosCom</a></span>
+              <span class="finding-source">Research inside <a href="index.html#projects">DosCom</a> · <a href="https://github.com/DeVenLucaz/DosCom" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://github.com/DeVenLucaz/DosCom/wiki" target="_blank" rel="noopener noreferrer">Wiki</a></span>
             </div>
           </div>
 
