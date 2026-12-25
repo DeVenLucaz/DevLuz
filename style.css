@@ -453,6 +453,44 @@ code, .mono {
   background: var(--text-dim);
 }
 
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 6px;
+  background: rgba(15, 22, 41, 0.72);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  cursor: pointer;
+  z-index: 102;
+}
+
+.nav-toggle-bar {
+  width: 20px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease, background 0.25s ease;
+}
+
+#main-nav.nav-open .nav-toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+  background: var(--accent);
+}
+
+#main-nav.nav-open .nav-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+#main-nav.nav-open .nav-toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+  background: var(--accent);
+}
+
 
 /* ─── Hero Section ──────────────────────────────────────── */
 #hero {
@@ -1512,28 +1550,49 @@ section {
 
 /* Tablet & below */
 @media (max-width: 768px) {
+  #main-nav {
+    padding: 0.75rem 1.15rem;
+    flex-wrap: wrap;
+    background: rgba(7, 10, 18, 0.86);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--glass-border);
+  }
+
   .nav-logo {
     flex-shrink: 0;
-    margin-right: 1rem;
+    margin-right: 0;
+  }
+
+  .nav-toggle {
+    display: flex;
   }
 
   .nav-links {
-    gap: 1.25rem;
-    overflow-x: auto;
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-    justify-content: flex-start;
-    padding-bottom: 2px;
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+    padding: 0.85rem 0 0.45rem;
+    margin-top: 0.65rem;
+    border-top: 1px solid var(--glass-border);
   }
 
-  .nav-links::-webkit-scrollbar {
-    display: none;
+  #main-nav.nav-open .nav-links {
+    display: flex;
   }
 
   .nav-links a {
-    font-size: 0.75rem;
+    font-size: 0.88rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
     white-space: nowrap;
-    flex-shrink: 0;
+  }
+
+  .nav-links a::after {
+    display: none;
   }
 
   .hero-title {
@@ -1607,7 +1666,7 @@ section {
 /* Mobile small */
 @media (max-width: 480px) {
   #main-nav {
-    padding: 1rem 1.25rem;
+    padding: 0.7rem 1rem;
   }
 
   .container {
@@ -1642,12 +1701,8 @@ section {
 
 /* Very small screens */
 @media (max-width: 360px) {
-  .nav-links {
-    gap: 0.75rem;
-  }
-
   .nav-links a {
-    font-size: 0.65rem;
+    font-size: 0.82rem;
   }
 }
 

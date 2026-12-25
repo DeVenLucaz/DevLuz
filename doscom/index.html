@@ -179,6 +179,110 @@
     .nav-links a { color: var(--text-dim); font-weight: 500; }
     .nav-links a:hover { color: var(--cyan); text-decoration: none; }
 
+    .nav-toggle {
+      display: none; flex-direction: column; justify-content: center; align-items: center;
+      gap: 5px; width: 38px; height: 38px; padding: 5px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; cursor: pointer;
+    }
+    .nav-toggle-bar {
+      width: 18px; height: 2px; background: var(--text); border-radius: 2px;
+      transition: transform 0.22s ease, opacity 0.18s ease, background 0.22s ease;
+    }
+    nav.nav-open .nav-toggle-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); background: var(--cyan); }
+    nav.nav-open .nav-toggle-bar:nth-child(2) { opacity: 0; }
+    nav.nav-open .nav-toggle-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); background: var(--cyan); }
+
+    @media (max-width: 768px) {
+      .nav-inner { padding: 10px 16px; flex-wrap: wrap; }
+      .nav-toggle { display: flex; }
+      .nav-links {
+        display: none; width: 100%; flex-direction: column; align-items: stretch;
+        gap: 6px; padding: 10px 0 6px; border-top: 1px solid var(--border);
+      }
+      nav.nav-open .nav-links { display: flex; }
+      .nav-links a {
+        padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.03); font-size: 0.92rem;
+      }
+      .hero { padding: 26px 0 28px !important; }
+      .cta-row .btn { width: 100%; }
+    }
+
+    /* Interactive Demo Card */
+    .demo-box {
+      max-width: 760px; margin: 22px auto 0; padding: 16px 18px;
+      border-radius: 16px; background: linear-gradient(145deg, #10192e, #0a1020);
+      border: 1px solid var(--border); text-align: left;
+    }
+    .demo-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 10px;
+    }
+    .demo-title {
+      font-family: var(--font-mono); font-size: 0.76rem; color: var(--cyan);
+      letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600;
+    }
+    .demo-mode-pill {
+      font-family: var(--font-mono); font-size: 0.72rem; padding: 3px 10px;
+      border-radius: 999px; background: #122140; border: 1px solid #2d578f; color: #00ffff;
+    }
+    .demo-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .demo-chip {
+      font-family: var(--font-mono); font-size: 0.78rem; padding: 7px 12px;
+      border-radius: 10px; background: var(--surface-2); border: 1px solid #2e487a;
+      color: var(--text); cursor: pointer; transition: border-color 0.18s ease, transform 0.15s ease;
+    }
+    .demo-chip:hover, .demo-chip.active { border-color: var(--cyan); color: var(--cyan); transform: translateY(-1px); }
+    .demo-readout {
+      font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dim);
+      padding: 10px 12px; border-radius: 10px; background: rgba(6, 9, 19, 0.72);
+      border: 1px solid #1e3156; word-break: break-word;
+    }
+
+    /* Live Corner Mini DosCom */
+    #doscom-mini-wrap {
+      position: fixed; bottom: 14px; right: 14px; z-index: 60;
+      display: flex; flex-direction: column; align-items: flex-end; pointer-events: none;
+    }
+    #doscom-mini-bubble {
+      max-width: 210px; padding: 7px 11px; margin-bottom: 6px;
+      border-radius: 12px 12px 4px 12px; background: rgba(14, 22, 41, 0.94);
+      border: 1px solid rgba(0, 229, 255, 0.45); color: var(--text);
+      font-size: 0.76rem; line-height: 1.35; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      opacity: 0; transform: translateY(6px); transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: auto;
+    }
+    #doscom-mini-bubble.visible { opacity: 1; transform: translateY(0); }
+    .doscom-pet-stage {
+      position: relative; pointer-events: auto;
+      display: flex; align-items: center; justify-content: center;
+      filter: drop-shadow(0 6px 14px rgba(0, 229, 255, 0.22));
+      transition: transform 0.12s ease;
+    }
+    #doscom-mini-canvas {
+      width: 92px; height: 92px; cursor: pointer; touch-action: manipulation;
+      user-select: none; -webkit-tap-highlight-color: transparent;
+    }
+    #doscom-mini-dock-btn {
+      position: absolute; top: -4px; right: -4px; width: 22px; height: 22px;
+      border-radius: 999px; background: #141f3a; border: 1px solid #35528a;
+      color: var(--text-dim); font-size: 0.75rem; line-height: 1;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+    #doscom-mini-dock-btn:hover { color: var(--cyan); border-color: var(--cyan); }
+    #doscom-mini-wrap.docked .doscom-pet-stage,
+    #doscom-mini-wrap.docked #doscom-mini-bubble { display: none; }
+    #doscom-reopen-btn {
+      display: none; pointer-events: auto; padding: 8px 12px; border-radius: 999px;
+      background: #10192e; border: 1px solid #2d578f; color: var(--cyan);
+      font-family: var(--font-mono); font-size: 0.74rem; cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+    }
+    #doscom-mini-wrap.docked #doscom-reopen-btn { display: inline-flex; align-items: center; gap: 6px; }
+    @media (max-width: 768px) {
+      #doscom-mini-canvas { width: 76px; height: 76px; }
+      #doscom-mini-bubble { max-width: 175px; font-size: 0.72rem; }
+    }
+
     /* Hero */
     .hero { padding: 54px 0 42px; text-align: center; }
     .pill {
@@ -310,19 +414,24 @@
   </style>
 </head>
 <body>
-  <nav>
+  <nav id="doscom-nav">
     <div class="nav-inner">
       <a href="../index.html" class="brand">
         <span class="brand-dot"></span>
         <span>DosCom</span>
       </a>
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleDosComNav()">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
       <div class="nav-links">
-        <a href="#modes">Modes</a>
-        <a href="#safety">Safety &amp; SNN</a>
-        <a href="#faq">FAQ</a>
-        <a href="../research.html#doscom-snn">Research</a>
-        <a href="https://github.com/DeVenLucaz/DosCom/wiki" target="_blank" rel="noopener noreferrer">Wiki ↗</a>
-        <a href="https://github.com/DeVenLucaz/DosCom" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="#modes" onclick="closeDosComNav()">Modes</a>
+        <a href="#safety" onclick="closeDosComNav()">Safety &amp; SNN</a>
+        <a href="#faq" onclick="closeDosComNav()">FAQ</a>
+        <a href="../research.html#doscom-snn" onclick="closeDosComNav()">Research</a>
+        <a href="https://github.com/DeVenLucaz/DosCom/wiki" target="_blank" rel="noopener noreferrer" onclick="closeDosComNav()">Wiki ↗</a>
+        <a href="https://github.com/DeVenLucaz/DosCom" target="_blank" rel="noopener noreferrer" onclick="closeDosComNav()">GitHub ↗</a>
       </div>
     </div>
   </nav>
@@ -357,6 +466,24 @@
 
       <div class="sha-bar">
         SHA-256 (DosCom-release.apk): <code>fa474a4b80edf019012b9ece30c3c05a26dff8a72391ef0d48ba9a0a410750a8</code> · <a href="https://github.com/DeVenLucaz/DosCom/releases/tag/v5.2.0-rc1" target="_blank" rel="noopener noreferrer">Verify SHA256SUMS.txt</a>
+      </div>
+
+      <!-- Interactive Offline Demo Strip -->
+      <div class="demo-box">
+        <div class="demo-header">
+          <span class="demo-title">Try DosCom Mini Demo (Tap bottom-right mascot too!)</span>
+          <span class="demo-mode-pill" id="demo-mode-pill">MODE: ALIVE · CYAN</span>
+        </div>
+        <div class="demo-chips">
+          <button type="button" class="demo-chip" onclick="runDosComDemo('sword', this)">⚔️ &quot;grab sword&quot;</button>
+          <button type="button" class="demo-chip" onclick="runDosComDemo('nap', this)">😴 &quot;take a nap&quot;</button>
+          <button type="button" class="demo-chip" onclick="runDosComDemo('math', this)">🧮 &quot;25% of 480&quot;</button>
+          <button type="button" class="demo-chip" onclick="runDosComDemo('find', this)">🔍 &quot;find settings&quot;</button>
+          <button type="button" class="demo-chip" onclick="runDosComDemo('bank', this)">🛡️ &quot;transfer money&quot;</button>
+        </div>
+        <div class="demo-readout" id="demo-readout">
+          Spark Core idle · tap a command above or tap the mini DosCom in the bottom-right corner (double-tap switches mode).
+        </div>
       </div>
 
       <div class="hero-banner">
@@ -470,7 +597,38 @@
     </footer>
   </main>
 
+  <!-- Live Corner Mini DosCom -->
+  <div id="doscom-mini-wrap" aria-label="Interactive Mini DosCom">
+    <div id="doscom-mini-bubble" role="status">hi! tap me or double-tap to switch mode</div>
+    <div class="doscom-pet-stage" id="doscom-pet-stage">
+      <canvas id="doscom-mini-canvas" width="192" height="192" title="Tap to wave · Double-tap to switch mode"></canvas>
+      <button type="button" id="doscom-mini-dock-btn" aria-label="Minimize DosCom" title="Hide mini DosCom" onclick="setMiniDosComDocked(true)">×</button>
+    </div>
+    <button type="button" id="doscom-reopen-btn" onclick="setMiniDosComDocked(false)">🐙 Wake DosCom</button>
+  </div>
+
   <script>
+    function toggleDosComNav() {
+      var nav = document.getElementById('doscom-nav');
+      var open = !nav.classList.contains('nav-open');
+      nav.classList.toggle('nav-open', open);
+      var btn = nav.querySelector('.nav-toggle');
+      if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    function closeDosComNav() {
+      var nav = document.getElementById('doscom-nav');
+      nav.classList.remove('nav-open');
+      var btn = nav.querySelector('.nav-toggle');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+    document.addEventListener('click', function (e) {
+      var nav = document.getElementById('doscom-nav');
+      if (nav && nav.classList.contains('nav-open') && !nav.contains(e.target)) closeDosComNav();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeDosComNav();
+    });
+
     function copyObtainium(btn) {
       var text = document.getElementById('obtainium-url').textContent;
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -481,6 +639,231 @@
         });
       }
     }
+
+    (function initMiniDosCom() {
+      var CELL = 384;
+      var ROWS = {
+        '00': { cols: 6, frames: 24, fps: 22 },
+        '02': { cols: 6, frames: 24, fps: 24 },
+        '06': { cols: 6, frames: 24, fps: 24 },
+        '07': { cols: 6, frames: 24, fps: 24 },
+        '09': { cols: 4, frames: 12, fps: 12 },
+        '16': { cols: 4, frames: 16, fps: 18 }
+      };
+      var MODES = [
+        { name: 'ALIVE', color: '#00ffff', label: 'MODE: ALIVE · CYAN (2D Eco)' },
+        { name: 'AWAKE', color: '#00b4ff', label: 'MODE: AWAKE · BLUE (Tools + Chat)' },
+        { name: 'AWARE', color: '#00ff88', label: 'MODE: AWARE · GREEN (Vision + Safety)' }
+      ];
+
+      var modeIdx = 0;
+      var currentRow = '00';
+      var frameIdx = 0;
+      var flipX = false;
+      var lastTick = 0;
+      var resetTimer = null;
+      var bubbleTimer = null;
+      var idleTimer = null;
+      var zzzPhase = 0;
+      var sheets = {};
+
+      var canvas = document.getElementById('doscom-mini-canvas');
+      var stage = document.getElementById('doscom-pet-stage');
+      var bubbleEl = document.getElementById('doscom-mini-bubble');
+      var modePillEl = document.getElementById('demo-mode-pill');
+      var readoutEl = document.getElementById('demo-readout');
+      var wrapEl = document.getElementById('doscom-mini-wrap');
+      if (!canvas || !canvas.getContext) return;
+      var ctx = canvas.getContext('2d');
+      var tintCanvas = document.createElement('canvas');
+      tintCanvas.width = canvas.width;
+      tintCanvas.height = canvas.height;
+      var tintCtx = tintCanvas.getContext('2d');
+
+      function loadRow(row) {
+        if (sheets[row]) return;
+        var entry = { body: new Image(), eyes: new Image(), readyBody: false, readyEyes: false };
+        entry.body.onload = function () { entry.readyBody = true; };
+        entry.eyes.onload = function () { entry.readyEyes = true; };
+        entry.body.src = './sprites/body_r' + row + '.webp';
+        entry.eyes.src = './sprites/eyes_r' + row + '.webp';
+        sheets[row] = entry;
+      }
+      ['00', '06', '07', '09', '16', '02'].forEach(loadRow);
+
+      function showBubble(msg, ms) {
+        if (!bubbleEl) return;
+        bubbleEl.textContent = msg;
+        bubbleEl.classList.add('visible');
+        clearTimeout(bubbleTimer);
+        bubbleTimer = setTimeout(function () {
+          bubbleEl.classList.remove('visible');
+        }, ms || 3400);
+      }
+
+      function syncModeUI() {
+        var m = MODES[modeIdx];
+        if (modePillEl) {
+          modePillEl.textContent = m.label;
+          modePillEl.style.color = m.color;
+          modePillEl.style.borderColor = m.color;
+        }
+        if (stage) {
+          stage.style.filter = 'drop-shadow(0 6px 14px ' + m.color + '44)';
+        }
+      }
+
+      function playTempRow(row, ms, afterRow) {
+        loadRow(row);
+        currentRow = row;
+        frameIdx = 0;
+        clearTimeout(resetTimer);
+        if (ms > 0) {
+          resetTimer = setTimeout(function () {
+            currentRow = afterRow || '00';
+            frameIdx = 0;
+          }, ms);
+        }
+        scheduleAutoNap();
+      }
+
+      function scheduleAutoNap() {
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(function () {
+          if (currentRow === '00' && !wrapEl.classList.contains('docked')) {
+            currentRow = '09';
+            frameIdx = 0;
+          }
+        }, 28000);
+      }
+
+      window.setMiniDosComDocked = function (docked) {
+        if (!wrapEl) return;
+        wrapEl.classList.toggle('docked', docked);
+        if (!docked) {
+          currentRow = '06';
+          frameIdx = 0;
+          playTempRow('06', 1900, '00');
+          showBubble('back! tap or double-tap me ✨', 2400);
+        }
+      };
+
+      var tapCount = 0;
+      var tapTimer = null;
+      canvas.addEventListener('click', function () {
+        tapCount++;
+        clearTimeout(tapTimer);
+        if (tapCount >= 2) {
+          tapCount = 0;
+          modeIdx = (modeIdx + 1) % MODES.length;
+          syncModeUI();
+          playTempRow('07', 2100, '00');
+          showBubble('Switched to ' + MODES[modeIdx].name + ' mode!', 2600);
+          if (readoutEl) {
+            readoutEl.textContent = MODES[modeIdx].name + ' mode active — double-tap anytime to cycle modes.';
+          }
+        } else {
+          tapTimer = setTimeout(function () {
+            tapCount = 0;
+            playTempRow('06', 2100, '00');
+            var greetings = [
+              'hi! i live on your android screen 🐾',
+              'zero ads, zero cloud AI, pure SNN!',
+              'double-tap me to switch mode ✨'
+            ];
+            showBubble(greetings[Math.floor(Math.random() * greetings.length)], 2600);
+          }, 260);
+        }
+      });
+
+      window.runDosComDemo = function (cmd, btn) {
+        if (wrapEl && wrapEl.classList.contains('docked')) {
+          wrapEl.classList.remove('docked');
+        }
+        document.querySelectorAll('.demo-chip').forEach(function (c) { c.classList.remove('active'); });
+        if (btn) btn.classList.add('active');
+
+        if (cmd === 'sword') {
+          playTempRow('16', 2600, '00');
+          showBubble('En garde! Cardboard sword ready ⚔️', 2800);
+          readoutEl.textContent = 'DosCom-Vernux [creature_sword] · GREEN_AUTO (<1 ms) → Bone-tracked prop clip r16';
+        } else if (cmd === 'nap') {
+          clearTimeout(resetTimer);
+          currentRow = '09';
+          frameIdx = 0;
+          showBubble('Curly nap time... zzz 😴', 3200);
+          readoutEl.textContent = 'DosCom-Vernux [creature_nap] · GREEN_AUTO → Lie_Down -> Lie_Idle sleep pose (SleepTimerPolicy)';
+        } else if (cmd === 'math') {
+          if (modeIdx === 0) { modeIdx = 1; syncModeUI(); }
+          playTempRow('07', 2200, '00');
+          showBubble('120! Instant offline math ✓', 3000);
+          readoutEl.textContent = 'DosCom-Vernux [offline_math] · AWAKE · GREEN_AUTO (<1 ms) → Result: 25% of 480 = 120';
+        } else if (cmd === 'find') {
+          modeIdx = 2; syncModeUI();
+          playTempRow('02', 2000, '00');
+          showBubble('Scanning screen locally via OCR 🔍', 3000);
+          readoutEl.textContent = 'DosCom-Vernux [screen_find] · AWARE · Local ML Kit OCR / Accessibility search ready (<120 ms RAM only)';
+        } else if (cmd === 'bank') {
+          modeIdx = 2; syncModeUI();
+          playTempRow('00', 1800, '00');
+          showBubble('Blocked! Banking & PINs stay private 🛡️', 3400);
+          readoutEl.textContent = 'ActionSafetyShield [RED_PROTECTED] · Automated reads/clicks strictly blocked in financial & PIN apps';
+        }
+      };
+
+      function drawLoop(ts) {
+        requestAnimationFrame(drawLoop);
+        if (wrapEl && wrapEl.classList.contains('docked')) return;
+        var cfg = ROWS[currentRow] || ROWS['00'];
+        var interval = 1000 / cfg.fps;
+        if (ts - lastTick >= interval) {
+          lastTick = ts;
+          frameIdx = (frameIdx + 1) % cfg.frames;
+          zzzPhase += 0.08;
+        }
+        var sheet = sheets[currentRow];
+        if (!sheet || !sheet.readyBody) return;
+
+        var w = canvas.width, h = canvas.height;
+        var sx = (frameIdx % cfg.cols) * CELL;
+        var sy = Math.floor(frameIdx / cfg.cols) * CELL;
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.save();
+        if (flipX) {
+          ctx.translate(w, 0);
+          ctx.scale(-1, 1);
+        }
+        ctx.drawImage(sheet.body, sx, sy, CELL, CELL, 0, 0, w, h);
+
+        if (sheet.readyEyes && currentRow !== '09') {
+          tintCtx.clearRect(0, 0, w, h);
+          tintCtx.globalCompositeOperation = 'source-over';
+          tintCtx.drawImage(sheet.eyes, sx, sy, CELL, CELL, 0, 0, w, h);
+          tintCtx.globalCompositeOperation = 'source-in';
+          tintCtx.fillStyle = MODES[modeIdx].color;
+          tintCtx.fillRect(0, 0, w, h);
+          tintCtx.globalCompositeOperation = 'source-over';
+          ctx.drawImage(tintCanvas, 0, 0);
+        }
+        ctx.restore();
+
+        if (currentRow === '09') {
+          var rise = (zzzPhase % 3) * 8;
+          ctx.save();
+          ctx.font = 'bold 20px monospace';
+          ctx.fillStyle = 'rgba(0, 229, 255, ' + (1 - (zzzPhase % 3) / 3).toFixed(2) + ')';
+          ctx.fillText('z', w * 0.68, h * 0.34 - rise);
+          ctx.font = 'bold 14px monospace';
+          ctx.fillText('z', w * 0.78, h * 0.24 - rise * 0.7);
+          ctx.restore();
+        }
+      }
+
+      syncModeUI();
+      scheduleAutoNap();
+      requestAnimationFrame(drawLoop);
+    })();
   </script>
 </body>
 </html>

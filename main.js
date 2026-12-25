@@ -292,6 +292,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
     window.addEventListener('scroll', updateNav, { passive: true });
     updateNav(); // initial check
+
+    const navToggle = mainNav.querySelector('.nav-toggle');
+    if (navToggle) {
+      const setMenuOpen = (open) => {
+        mainNav.classList.toggle('nav-open', open);
+        navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+
+      navToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMenuOpen(!mainNav.classList.contains('nav-open'));
+      });
+
+      mainNav.querySelectorAll('.nav-links a').forEach((link) => {
+        link.addEventListener('click', () => setMenuOpen(false));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (mainNav.classList.contains('nav-open') && !mainNav.contains(e.target)) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setMenuOpen(false);
+      });
+    }
   }
 
 
