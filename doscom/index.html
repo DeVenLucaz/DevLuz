@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Primary SEO -->
-  <title>DosCom — 100% Offline Shimeji &amp; 3D Floating Companion for Android (GPLv3)</title>
-  <meta name="description" content="DosCom is a free, open-source Android Shimeji alternative and 3D floating desktop pet that lives on your screen — reacting to charging, headphones, and your mood, playing with 26 sculpted props, growing from a curious spark into a loyal buddy powered by an offline Spiking Neural Network." />
-  <meta name="keywords" content="Shimeji Android alternative, floating desktop pet Android, offline AI companion Android, virtual pet phone screen, DosCom Android, Spark Core SNN, Kotlin spiking neural network, no ads Shimeji Android, free open source screen pet, Obtainium Android app, privacy first Android companion, local AI companion, llamdrop companion, Android overlay pet, GPLv3 Android app" />
+  <title>DosCom — 100% Offline Shimeji &amp; 3D Floating Companion for Android</title>
+  <meta name="description" content="DosCom is a free, source-available Android Shimeji alternative and 3D floating desktop pet powered offline by Spark Core v3.2.0 (224-neuron Spiking Neural Network), DosCom-Vernux intent tools, 26 vinyl-toy props, and optional 14.2 MB MiniLM INT8 fallback." />
+  <meta name="keywords" content="Shimeji Android alternative, floating desktop pet Android, offline AI companion Android, virtual pet phone screen, DosCom Android, Spark Core v3.2.0 SNN weights download, Kotlin spiking neural network, offline MiniLM INT8 Android TFLite pack, DosCom-Vernux offline intent engine, Vernux CLI Termux Linux, no ads Shimeji Android, privacy first Android companion, PolyForm Noncommercial AI core, GPLv3 Android app" />
   <meta name="author" content="Pruthvi Patole (DeVenLucaz)" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <link rel="canonical" href="https://devenlucaz.github.io/DevLuz/doscom/" />
@@ -16,7 +16,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://devenlucaz.github.io/DevLuz/doscom/" />
   <meta property="og:title" content="DosCom — 100% Offline Shimeji &amp; 3D Living Android Companion" />
-  <meta property="og:description" content="A tiny Astro-ink-drop creature living on your phone screen — climbing bezels, playing with 26 props, reacting to phone life, growing with you via an offline Spiking Neural Network, with zero ads or cloud tracking." />
+  <meta property="og:description" content="A tiny Astro-ink-drop creature living on your phone screen — climbing bezels, playing with 26 props, growing with Spark Core v3.2.0 SNN, plus standalone brain &amp; Vernux downloads with zero cloud tracking." />
   <meta property="og:image" content="https://devenlucaz.github.io/DevLuz/doscom/opengraph.jpg" />
   <meta property="og:image:width" content="1280" />
   <meta property="og:image:height" content="640" />
@@ -26,7 +26,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="DosCom — 100% Offline Shimeji &amp; 3D Living Android Companion" />
-  <meta name="twitter:description" content="Free, open-source GPLv3 Android desktop pet &amp; offline companion powered by Spark Core SNN. Zero cloud spying, zero ads." />
+  <meta name="twitter:description" content="Free Android desktop pet powered offline by Spark Core v3.2.0 SNN &amp; DosCom-Vernux (GPL-3.0 App Shell + PolyForm Noncommercial AI Core)." />
   <meta name="twitter:image" content="https://devenlucaz.github.io/DevLuz/doscom/opengraph.jpg" />
 
   <meta name="theme-color" content="#060913" />
@@ -43,13 +43,16 @@
     "operatingSystem": "Android 8.0+ (API 26+)",
     "softwareVersion": "5.2.0-rc1",
     "dateModified": "2026-12-26",
-    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+    "license": [
+      "https://www.gnu.org/licenses/gpl-3.0.html",
+      "https://github.com/DeVenLucaz/DosCom/blob/main/LICENSE-AI-CORE.md"
+    ],
     "isAccessibleForFree": true,
     "url": "https://devenlucaz.github.io/DevLuz/doscom/",
     "downloadUrl": "https://github.com/DeVenLucaz/DosCom/releases/download/v5.2.0-rc1/DosCom-release.apk",
     "codeRepository": "https://github.com/DeVenLucaz/DosCom",
     "screenshot": "https://devenlucaz.github.io/DevLuz/doscom/opengraph.jpg",
-    "description": "Free, open-source Android Shimeji alternative and 3D floating companion driven offline by a 24-input Leaky Integrate-and-Fire Spiking Neural Network, 33-row 2x-SSAA 2D sprites, 26 bone-tracked vinyl-toy props, 76-clip 3D GLB animations, DosCom-Vernux local voice/text tools, and a 4-tier safety shield.",
+    "description": "Free, source-available Android Shimeji alternative and 3D floating companion driven offline by Spark Core v3.2.0 (24-input 224-neuron Leaky Integrate-and-Fire SNN), 33-row 2x-SSAA 2D sprites, 26 bone-tracked vinyl-toy props, 76-clip 3D GLB animations, DosCom-Vernux v1.0.0 local tools, and a 4-tier safety shield.",
     "author": {
       "@type": "Person",
       "name": "Pruthvi Patole",
@@ -474,8 +477,8 @@
       <div class="nav-links">
         <a href="#soul" onclick="closeDosComNav()">Life &amp; Props</a>
         <a href="#modes" onclick="closeDosComNav()">Modes</a>
-        <a href="#evolution" onclick="closeDosComNav()">16-Phase Story</a>
-        <a href="#safety" onclick="closeDosComNav()">Brain &amp; Safety</a>
+        <a href="#brain-evolution" onclick="closeDosComNav()">Brain v1→v3.2</a>
+        <a href="#downloads" onclick="closeDosComNav()">Module Downloads</a>
         <a href="#faq" onclick="closeDosComNav()">FAQ</a>
         <a href="https://github.com/DeVenLucaz/DosCom/wiki" target="_blank" rel="noopener noreferrer" onclick="closeDosComNav()">Wiki ↗</a>
         <a href="https://github.com/DeVenLucaz/DosCom" target="_blank" rel="noopener noreferrer" onclick="closeDosComNav()">GitHub ↗</a>
@@ -485,7 +488,7 @@
 
   <main class="container">
     <section class="hero">
-      <div class="pill">ANDROID 8.0+ · GPLv3 · 100% OFFLINE · v5.2.0-rc1 FINAL TEST</div>
+      <div class="pill">ANDROID 8.0+ · GPL-3.0 SHELL + POLYFORM-NC AI · 100% OFFLINE · v5.2.0-rc1</div>
       <h1>A tiny living creature inside your phone. <span>Not a cloud chatbot.</span></h1>
       <p class="hero-quote">&ldquo;DosCom spends most of its time entertaining itself, exploring, getting into trouble, and occasionally helping you.&rdquo;</p>
       <p class="hero-sub">
@@ -659,6 +662,122 @@
       </div>
     </section>
 
+    <!-- BRAIN EVOLUTION: v1.0.0 TO v3.2.0 -->
+    <section id="brain-evolution">
+      <div class="section-eyebrow">SPARK CORE LINEAGE · v1.0.0 → v3.2.0</div>
+      <h2 class="section-heading">How His Brain Evolved — From 6 Mock Stubs to 224 Living Spiking Neurons</h2>
+      <p class="section-desc">
+        Tracked straight from git history: every step that turned a bare 48-neuron prototype into <strong>Spark Core <code>v3.2.0</code></strong> (internal save schema <code>v5</code>).
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="mode-badge" style="color:var(--rose);background:rgba(255,122,150,0.1);border:1px solid rgba(255,122,150,0.35);">THEN · Phase 8 Prototype (v1.0.0 · Jun 2026)</span>
+          <h3>Single Flat Core + Placeholder Sensors</h3>
+          <ul>
+            <li><strong>Topology:</strong> 1 flat <code>LIFCore(8, 48)</code> → <code>19</code> raw decision slots.</li>
+            <li><strong>Sensors:</strong> Only battery &amp; clock were real — <strong>6 of 8 inputs were hardcoded <code>0.5f</code> mock stubs</strong>.</li>
+            <li><strong>Firing &amp; Learning:</strong> High <code>vThresh = -50f</code> often stalled near zero spikes; naive <code>+= lr</code> updates saturated easily, with zero decay, no replay, and no Day-1 instincts.</li>
+            <li><strong>Commands:</strong> Zero deterministic offline tool core (<code>DosCom-Vernux</code> did not exist yet).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="mode-badge mode-aware">NOW · Spark Core v3.2.0 (Live in v5.2.0-rc1)</span>
+          <h3>4-Hemisphere Masked SNN + Day-1 Instincts</h3>
+          <ul>
+            <li><strong>Topology:</strong> <code>24</code> live telemetry inputs → <strong>Subconscious (32) + Left Logic (56) + Right Creative (56)</strong> → <strong>Conscious (80)</strong> = <strong>224 neurons</strong> → <code>22</code> actions.</li>
+            <li><strong>Calibrated LIF:</strong> <code>vThresh = -59.5f</code> (<code>20–43/80</code> active spikes), rate-coded baseline-advantage updates, L2 decay, and bounded <code>96</code>-episode replay.</li>
+            <li><strong>Pre-Trained Soul:</strong> Bundled <code>base_brain.json</code> (<code>4,000</code> <code>DosComSim</code> virtual phone scenarios at <code>77.5%</code> accuracy) + <code>BrainAutonomy</code> + <code>LifeLoopEngine</code> (<code>10–25m</code> arcs).</li>
+            <li><strong>Instant Helper Brain:</strong> Paired with <code>&lt;1 ms</code> <code>DosCom-Vernux v1.0.0</code> + optional <code>14.2 MB</code> MiniLM INT8 fallback.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <h3>Git-Verified Brain Changelog (<code>Spark Core v1.0.0</code> → <code>v3.2.0</code>)</h3>
+        <div class="tag-row">
+          <span class="mini-tag">v1.0.0 · 1-Core 8→48→19 (Jun 8)</span>
+          <span class="mini-tag">v1.1.0 · Traits &amp; Hybrid Confidence (Jun 14)</span>
+          <span class="mini-tag">v2.0.0 · 4-Core 16→184→15 + Full Save (Jun 14)</span>
+          <span class="mini-tag">v2.1.0 · Async SNN + 17th OCR Input (Jun 15)</span>
+          <span class="mini-tag">v3.0.0 · Masked 24→224→22 + Quiet Mode (Dec 19)</span>
+          <span class="mini-tag">v3.1.0 · BrainAutonomy + 96-Ep Replay (Dec 25)</span>
+          <span class="mini-tag" style="border-color:var(--mint);color:var(--mint);">v3.2.0 · -59.5f Calib + DosComSim base_brain.json (Dec 26)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULAR OPEN DOWNLOADS FOR DEVELOPERS & CURIOUS EXPLORERS -->
+    <section id="downloads">
+      <div class="section-eyebrow">MODULAR OPEN DOWNLOADS · INSPECT, MODIFY &amp; LEARN</div>
+      <h2 class="section-heading">Download Standalone Brain, Intent Core, Meaning Pack &amp; CLI</h2>
+      <p class="section-desc">
+        Regular Android users only need the main <strong><code>DosCom-release.apk</code> (~12 MB)</strong> — everything below is already built inside (or auto-downloaded inside Settings). These standalone packages let curious developers, students, and hobbyists inspect weights, study SNN math, or embed modules in non-commercial projects.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="mode-badge mode-awake">POLYFORM NONCOMMERCIAL 1.0.0</span>
+          <h3>Spark Core Brain <code>v3.2.0</code></h3>
+          <p>
+            Contains all 7 Kotlin SNN files (<code>DosCombrain.kt</code>, <code>BrainAutonomy.kt</code>, <code>LifeLoopEngine.kt</code>, <code>BrainInput.kt</code>, etc.), the <code>4,000</code>-episode <code>doscom_sim.py</code> trainer, and trained Day-1 weights <code>base_brain.json</code>.
+          </p>
+          <div class="cta-row" style="justify-content:flex-start;margin:14px 0 8px;">
+            <a class="btn btn-primary" style="padding:10px 16px;font-size:0.86rem;" href="https://github.com/DeVenLucaz/DosCom/releases/download/spark-core-v3.2.0/spark-core-v3.2.0.zip">Download Brain Bundle (~125 KB ZIP)</a>
+            <a class="btn btn-secondary" style="padding:10px 14px;font-size:0.84rem;" href="https://github.com/DeVenLucaz/DosCom/releases/download/spark-core-v3.2.0/base_brain.json">Weights Only (~253 KB JSON)</a>
+          </div>
+          <p style="font-size:0.78rem;color:var(--text-muted);">
+            Free for personal, academic, research &amp; hobby projects with credit. No commercial/paid use without written permission · <a href="https://github.com/DeVenLucaz/DosCom/releases/tag/spark-core-v3.2.0" target="_blank" rel="noopener noreferrer">Release &amp; SHA-256 ↗</a>
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="mode-badge mode-awake">POLYFORM NONCOMMERCIAL 1.0.0</span>
+          <h3>DosCom-Vernux <code>v1.0.0</code> (Kotlin)</h3>
+          <p>
+            All 11 pure-Kotlin files of DosCom's deterministic <code>&lt; 1 ms</code> intent core: <code>IntentMatcher</code> (English + Hinglish synonyms, bigram fuzzing), <code>DosComIntentCatalog</code> (34 intents), <code>OfflineMathEvaluator</code>, slang memory &amp; 4-tier <code>ActionSafetyShield</code>.
+          </p>
+          <div class="cta-row" style="justify-content:flex-start;margin:14px 0 8px;">
+            <a class="btn btn-primary" style="padding:10px 16px;font-size:0.86rem;" href="https://github.com/DeVenLucaz/DosCom/releases/download/doscom-vernux-v1.0.0/doscom-vernux-v1.0.0.zip">Download Kotlin Core (~32 KB ZIP)</a>
+            <a class="btn btn-secondary" style="padding:10px 14px;font-size:0.84rem;" href="https://github.com/DeVenLucaz/DosCom/releases/tag/doscom-vernux-v1.0.0" target="_blank" rel="noopener noreferrer">Release &amp; SHA-256 ↗</a>
+          </div>
+          <p style="font-size:0.78rem;color:var(--text-muted);">
+            Android/Kotlin module for app builders; compiled directly inside <code>DosCom-release.apk</code>.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="mode-badge mode-aware">APACHE-2.0 MODEL + POLYFORM-NC ANCHORS</span>
+          <h3>Smart Meaning Pack <code>v1</code></h3>
+          <p>
+            The optional <code>14.2 MB</code> zipped (<code>22.4 MB</code> unpacked) semantic fallback: INT8 quantized <code>all-MiniLM-L6-v2</code> <code>model.tflite</code> + <code>30,522</code>-token BERT <code>vocab.txt</code> (upstream <strong>Apache-2.0</strong>) + DosCom's <code>34</code> precomputed command anchors (<strong>PolyForm NC</strong>).
+          </p>
+          <div class="cta-row" style="justify-content:flex-start;margin:14px 0 8px;">
+            <a class="btn btn-secondary" style="padding:10px 16px;font-size:0.86rem;" href="https://github.com/DeVenLucaz/DosCom/releases/download/meaning-pack-v1/smart-meaning-pack-v1.zip">Download Meaning Pack (14.2 MB ZIP)</a>
+            <a class="btn btn-secondary" style="padding:10px 14px;font-size:0.84rem;" href="https://github.com/DeVenLucaz/DosCom/releases/tag/meaning-pack-v1" target="_blank" rel="noopener noreferrer">Release Info ↗</a>
+          </div>
+          <p style="font-size:0.78rem;color:var(--text-muted);">
+            In normal use, install directly inside DosCom → <em>Settings → Advanced Mind, Packs &amp; Backups</em>. Auto-unloads after 2 mins idle (<code>0 MB</code> RAM).
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="mode-badge mode-alive">GPL-3.0 · STANDALONE TERMUX &amp; LINUX CLI</span>
+          <h3>Sister Tool: Vernux CLI <code>v0.9.2</code></h3>
+          <p>
+            Want DosCom's plain-English offline command brain directly inside <strong>Termux, Linux, or macOS</strong> with zero floating pet? Grab standalone <code>Vernux</code> — <code>2,499</code> safe terminal tasks, <code>747</code> command cards, Python stdlib only.
+          </p>
+          <div class="cta-row" style="justify-content:flex-start;margin:14px 0 8px;">
+            <a class="btn btn-secondary" style="padding:10px 16px;font-size:0.86rem;" href="https://github.com/DeVenLucaz/Vernux/archive/refs/tags/v0.9.2.zip">Download Vernux v0.9.2 ZIP</a>
+            <a class="btn btn-secondary" style="padding:10px 14px;font-size:0.84rem;" href="https://github.com/DeVenLucaz/Vernux" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+          </div>
+          <p style="font-size:0.78rem;color:var(--text-muted);">
+            Standalone Python CLI licensed cleanly under GNU <strong>GPL-3.0</strong> · <a href="../research.html#vernux-engine">Read Vernux Research →</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- 16-PHASE EVOLUTION TIMELINE -->
     <section id="evolution">
       <div class="section-eyebrow">16 PHASES · 1 PHONE · 0 PCS</div>
@@ -716,8 +835,8 @@
       <h2 class="section-heading">Quick answers before you install.</h2>
 
       <details>
-        <summary>Is DosCom really free with no ads or subscriptions?</summary>
-        <p>Yes. DosCom is 100% free and open-source under GNU GPL-3.0. All source code, sprite/GLB pipelines, and CI-signed APKs live publicly on GitHub.</p>
+        <summary>Is DosCom really free, and how does the dual license work?</summary>
+        <p>Yes — DosCom is 100% free with zero ads, subscriptions, or paywalled pets. The Android app shell, overlay physics, sprites, and UI are licensed under <strong>GNU GPL-3.0</strong>, while the Experimental AI Core (<code>Spark Core v3.2.0</code>, <code>DosCom-Vernux v1.0.0</code>, and Meaning Pack tooling) is licensed under <strong>PolyForm Noncommercial 1.0.0</strong> (free for research, hobby, and personal projects; commercial use requires permission; upstream <code>all-MiniLM-L6-v2</code> stays Apache-2.0).</p>
       </details>
       <details>
         <summary>Does DosCom send screen text or voice data anywhere?</summary>
@@ -736,7 +855,8 @@
     <footer>
       <div>© 2026 DosCom · <a href="../index.html">DeVenLucaz</a> · Built on Android in Termux</div>
       <div class="footer-links">
-        <a href="https://github.com/DeVenLucaz/DosCom/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GPL-3.0 License</a>
+        <a href="https://github.com/DeVenLucaz/DosCom/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">App Shell (GPL-3.0)</a>
+        <a href="https://github.com/DeVenLucaz/DosCom/blob/main/LICENSE-AI-CORE.md" target="_blank" rel="noopener noreferrer">AI Core (PolyForm NC)</a>
         <a href="https://github.com/DeVenLucaz/DosCom/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy</a>
         <a href="https://github.com/DeVenLucaz/DosCom/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a>
         <a href="https://github.com/DeVenLucaz/DosCom/wiki" target="_blank" rel="noopener noreferrer">Wiki</a>
