@@ -256,6 +256,19 @@
       background: var(--surface-2); color: var(--text); border: 1px solid #35528a;
     }
     .btn-secondary:hover { border-color: var(--cyan); }
+    .hobby-jump-btn {
+      display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
+      padding: 9px 16px; border-radius: 999px; max-width: 100%;
+      background: rgba(0, 255, 156, 0.08); border: 1px solid rgba(0, 255, 156, 0.34);
+      color: var(--text-dim); font-size: 0.84rem; line-height: 1.4;
+      transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+    }
+    .hobby-jump-btn:hover {
+      border-color: var(--mint); background: rgba(0, 255, 156, 0.14);
+      color: var(--text); transform: translateY(-1px); text-decoration: none;
+    }
+    .hobby-jump-btn strong { color: var(--mint); font-weight: 600; }
+    .hobby-arrow { color: var(--cyan); font-family: var(--font-mono); font-weight: 700; }
 
     /* Interactive Demo & Grooming Box */
     .demo-box {
@@ -334,7 +347,7 @@
     .hero-banner img { display: block; width: 100%; height: auto; }
 
     /* Sections */
-    section { padding: 38px 0; }
+    section { padding: 38px 0; scroll-margin-top: 76px; }
     .section-eyebrow {
       font-family: var(--font-mono); font-size: 0.76rem; color: var(--cyan);
       letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px;
@@ -504,6 +517,14 @@
         </a>
         <a class="btn btn-secondary" href="../research.html#doscom-snn">
           Read SNN Research →
+        </a>
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <a class="hobby-jump-btn" href="#downloads">
+          <span>🧠</span>
+          <span><strong>For Hobbyists &amp; Builders:</strong> Experiment, inspect or modify — jump to <strong>Spark Core Brain</strong>, SNN weights &amp; <strong>Vernux</strong> assets</span>
+          <span class="hobby-arrow">↓</span>
         </a>
       </div>
 
