@@ -504,7 +504,7 @@ if (membrane[j] >= vThresh) -> spike, reset to vRest
 
                 <div class="finding-beat is-open">
                   <span class="finding-beat-label">Live in v5.2.0-rc1 · Spark Core v3.2.0 (v1.0.0 → v3.2.0 Lineage)</span>
-                  <p>Evolved from Phase 8 <code>v1.0.0</code> (1 flat <code>8→48→19</code> LIF core with 6 mock inputs and naive <code>+= lr</code>) → <code>v2.0.0</code> (4 hemispheres) → <strong>Spark Core <code>v3.2.0</code></strong> (<code>24</code> live inputs → <code>224</code> calibrated neurons, <code>BrainAutonomy</code>, <code>LifeLoopEngine</code>, and <code>base_brain.json</code>). Standalone Brain &amp; <code>DosCom-Vernux v1.0.0</code> modules are downloadable for research/hobby inspection under <strong>PolyForm Noncommercial 1.0.0</strong> (paired with the <code>GPL-3.0</code> app shell) alongside <code>61</code> JVM unit tests, <code>0</code> Lint warnings, and <code>SHA256SUMS.txt</code> release artifacts.</p>
+                  <p>Evolved from Phase 8 <code>v1.0.0</code> (1 flat <code>8→48→19</code> LIF core with 6 mock inputs and naive <code>+= lr</code>) → <code>v2.0.0</code> (4 hemispheres) → <strong>Spark Core <code>v3.2.0</code></strong> (<code>24</code> live inputs → <code>224</code> calibrated neurons, <code>BrainAutonomy</code>, <code>LifeLoopEngine</code>, and <code>base_brain.json</code>), paired with <a href="#vernux-engine"><code>DosCom-Vernux</code> (ported from our sister project <code>Vernux</code>)</a> for zero-LLM command handling. Standalone Brain &amp; <code>DosCom-Vernux v1.0.0</code> modules are downloadable for research/hobby inspection under <strong>PolyForm Noncommercial 1.0.0</strong> (paired with the <code>GPL-3.0</code> app shell) alongside <code>61</code> JVM unit tests, <code>0</code> Lint warnings, and <code>SHA256SUMS.txt</code> release artifacts.</p>
                 </div>
               </div>
               <span class="finding-source">Research inside <a href="doscom/">DosCom</a> · <a href="doscom/#brain-evolution">Brain v1→v3.2</a> · <a href="doscom/#downloads">Download Weights &amp; Modules</a> · <a href="https://github.com/DeVenLucaz/DosCom" target="_blank" rel="noopener noreferrer">GitHub</a></span>
@@ -776,8 +776,13 @@ if (membrane[j] >= vThresh) -> spike, reset to vRest
                   <span class="finding-beat-label">What Was Discovered</span>
                   <p>Where failure cost is asymmetric (deleting directories, shell pipes), deterministic matching and explicit safety audits beat probabilistic token prediction on latency, predictability, and trust.</p>
                 </div>
+
+                <div class="finding-beat is-open">
+                  <span class="finding-beat-label">How This Later Powered DosCom</span>
+                  <p>Weeks later inside <a href="doscom/">DosCom</a>, we needed offline voice &amp; text commands (flashlight, timers, math, OCR) without bundling a 500 MB language model into a small floating pet. Instead of reinventing NLP, we ported <code>Vernux</code>&rsquo;s exact matcher into pure Kotlin (<code>DosCom-Vernux</code>) — keeping <code>STOP_WORDS</code>, English + Hinglish synonyms (<code>&quot;batti&quot;</code>, <code>&quot;kholo&quot;</code>), bigram typo recovery, Gestalt <code>SequenceMatcher.ratio</code>, <code>CONFIDENCE_THRESHOLD = 0.42</code>, top-3 <em>&ldquo;Did you mean...?&rdquo;</em> learning, and translating <code>Vernux</code>&rsquo;s 4 CLI safety gates into Android&rsquo;s banking/UPI/PIN <code>ActionSafetyShield</code>.</p>
+                </div>
               </div>
-              <span class="finding-source">Research inside <a href="index.html#projects">Vernux</a></span>
+              <span class="finding-source">Research inside <a href="index.html#projects">Vernux</a> · Also powers <a href="doscom/#craft">DosCom-Vernux</a> (<a href="https://github.com/DeVenLucaz/Vernux" target="_blank" rel="noopener noreferrer">GitHub ↗</a>)</span>
             </div>
           </div>
 
